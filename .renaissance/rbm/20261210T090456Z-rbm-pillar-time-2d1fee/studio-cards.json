@@ -1,0 +1,215 @@
+{
+  "runId": "20261210T090456Z-rbm-pillar-time-2d1fee",
+  "stage": "rbm",
+  "repo": "Transformation-Agency/pillar-time",
+  "skillVersion": "1.1.0",
+  "title": "Pillar Time is a one-person day desk",
+  "subtitle": "v0.2.8 keeps a local day plan and a narrow approval gate; the shared operating system in the architecture paper is not this build.",
+  "aimQuote": "This build is doing its job when one person, on their own computer, can set down the day, see Today's Three, and let only an approved calendar block or Linear change leave the machine.",
+  "recommendation": "Have a human attest that aim, run npm test, and open Today on this commit before choosing desktop-reminder work or a separate workspace effort.",
+  "strongestObjection": "The architecture document describes assistants, shared records, and policy-controlled automation that the implementation note and the onboarding screen both say are not enabled.",
+  "generatedAt": "2026-12-10T09:11:44Z",
+  "cards": [
+    {
+      "id": "rbm-card-1",
+      "section": "overview",
+      "color": "green",
+      "badge": "AIM",
+      "title": "A private desk for one person's day",
+      "summary": "The user manual and the current README describe a local app that opens on Today, keeps a SQLite record, and helps choose what matters. That is the purpose this tree can be tested against.",
+      "bullets": [
+        "User manual: decide what matters today and stop carrying the whole plan in your head.",
+        "README: the current build is the Personal Desktop Mode foundation."
+      ],
+      "evidence": [
+        "docs/USER_MANUAL.md",
+        "README.md",
+        ".renaissance/rbm/20261210T090456Z-rbm-pillar-time-2d1fee/roman-bridge-runs/20261210T090735282989Z-pillar-time-76dfa1e4/12-aim.md"
+      ]
+    },
+    {
+      "id": "rbm-card-2",
+      "section": "findings",
+      "color": "green",
+      "badge": "BUILT",
+      "title": "Today, a local database, and a desktop shell",
+      "summary": "The app is a React UI on a Node server, wrapped by a Tauri shell named Pillar Time 0.2.8. The default page is Today. The database file is pillar-time.sqlite.",
+      "bullets": [
+        "Nav groups: Plan, Context, Configure, System. Empty hash route falls through to today.",
+        "Default port 42818. Bundle id com.pillartime.desktop."
+      ],
+      "evidence": [
+        "src/main.jsx",
+        "server/index.js",
+        "src-tauri/tauri.conf.json",
+        "src-tauri/src/lib.rs"
+      ]
+    },
+    {
+      "id": "rbm-card-3",
+      "section": "overview",
+      "color": "green",
+      "badge": "STORY",
+      "title": "Put the day down, then wait for a yes",
+      "summary": "The short story is that this is a place to set down what is in your head, see a short list for today, and approve before a calendar or Linear change goes out.",
+      "bullets": [
+        "See Today and Generate Day Plan first.",
+        "See the profile step that says this copy is for one local user."
+      ],
+      "evidence": [
+        "docs/USER_MANUAL.md",
+        "src/main.jsx",
+        ".renaissance/rbm/20261210T090456Z-rbm-pillar-time-2d1fee/roman-bridge-runs/20261210T090735282989Z-pillar-time-76dfa1e4/08b-story.md"
+      ]
+    },
+    {
+      "id": "rbm-card-4",
+      "section": "findings",
+      "color": "red",
+      "badge": "GAP",
+      "title": "The shared office is drawn, not built",
+      "summary": "The architecture paper specifies workspace mode, delegation, and a policy engine. The implementation note and the onboarding screen say those are commitments, not this desktop build.",
+      "bullets": [
+        "Authors already listed workspace mode, role support, and shared queues as not implemented.",
+        "Approval execution only creates calendar blocks or Linear issues, updates, and comments."
+      ],
+      "evidence": [
+        "docs/executive-operating-system.md",
+        "docs/pillar-time-implementation.md",
+        "src/main.jsx",
+        "server/index.js"
+      ]
+    },
+    {
+      "id": "rbm-card-5",
+      "section": "risks",
+      "color": "red",
+      "badge": "DRIFT",
+      "title": "Some papers still describe Pillar Brief",
+      "summary": "The security policy and the setup guide still use the predecessor name. The setup guide recommends a different OpenAI model than the screen default.",
+      "bullets": [
+        "SECURITY.md opens by calling the product Pillar Brief.",
+        "Setup guide recommends gpt-5.4-mini. src/main.jsx defaults to gpt-4.1."
+      ],
+      "evidence": [
+        "SECURITY.md",
+        "docs/setup-guide.md",
+        "src/main.jsx"
+      ]
+    },
+    {
+      "id": "rbm-card-6",
+      "section": "risks",
+      "color": "red",
+      "badge": "TRAP",
+      "title": "Desktop reminders are recorded as skipped",
+      "summary": "When a reminder asks for a desktop notification, the scheduler stores a skipped attempt and says the Tauri notification adapter is still pending.",
+      "bullets": [
+        "Telegram text delivery is a separate path in the same scheduler.",
+        "Two calendar email addresses are hardcoded as defaultPrimaryCalendarIds."
+      ],
+      "evidence": [
+        "server/index.js",
+        "server/timeEngine.js",
+        "docs/pillar-time-implementation.md"
+      ]
+    },
+    {
+      "id": "rbm-card-7",
+      "section": "choices",
+      "color": "amber",
+      "badge": "ATTEST",
+      "title": "A person has to sign the aim",
+      "summary": "The purpose sentence is an agent reading of the files. It is not a human attestation. The next product choice is also still open.",
+      "bullets": [
+        "Attest the one-person day, or replace the sentence.",
+        "Choose finishing this desk, or commissioning the shared office as new work."
+      ],
+      "evidence": [
+        ".renaissance/rbm/20261210T090456Z-rbm-pillar-time-2d1fee/roman-bridge-runs/20261210T090735282989Z-pillar-time-76dfa1e4/12-aim.md",
+        ".renaissance/rbm/20261210T090456Z-rbm-pillar-time-2d1fee/roman-bridge-runs/20261210T090735282989Z-pillar-time-76dfa1e4/15-handoff.md"
+      ]
+    },
+    {
+      "id": "rbm-card-8",
+      "section": "choices",
+      "color": "amber",
+      "badge": "NOT RUN",
+      "title": "Tests and the window were left for a human",
+      "summary": "Four test files are in the tree. This research did not install dependencies, run npm test, or open the app. A passing source-text test would still not be a watched session of Today.",
+      "bullets": [
+        "package.json test script is node --test tests/*.test.js.",
+        "Runtime behavior of Today is NOT_TESTED."
+      ],
+      "evidence": [
+        "package.json",
+        "tests/runtimeSeparation.test.js",
+        "tests/timeEngine.test.js"
+      ]
+    },
+    {
+      "id": "rbm-card-9",
+      "section": "plan",
+      "color": "blue",
+      "badge": "DONE WHEN",
+      "title": "Finish the same desk, do not invent another",
+      "summary": "Completion means the one-person app tells the truth in its papers, delivers a desktop reminder it claims to send, and still asks before a calendar or Linear write. The shared office stays a later building.",
+      "bullets": [
+        "Security and setup docs would name Pillar Time.",
+        "A switched-on desktop reminder would notify, not only write a skipped row."
+      ],
+      "evidence": [
+        ".renaissance/rbm/20261210T090456Z-rbm-pillar-time-2d1fee/roman-bridge-runs/20261210T090735282989Z-pillar-time-76dfa1e4/14-when-done.md",
+        "docs/pillar-time-implementation.md"
+      ]
+    },
+    {
+      "id": "rbm-card-10",
+      "section": "handoff",
+      "color": "blue",
+      "badge": "NEXT",
+      "title": "Run the tests, then pick the slice",
+      "summary": "The smallest next human action is to run the test script and open Today on this commit, then say whether the next change is the desk's leftover gaps.",
+      "bullets": [
+        "Local URL named by the README: http://127.0.0.1:42818/#/today.",
+        "Do not treat this research as a merge or a build grant."
+      ],
+      "evidence": [
+        "README.md",
+        ".renaissance/rbm/20261210T090456Z-rbm-pillar-time-2d1fee/roman-bridge-runs/20261210T090735282989Z-pillar-time-76dfa1e4/15-handoff.md"
+      ]
+    },
+    {
+      "id": "rbm-card-11",
+      "section": "risks",
+      "color": "violet",
+      "badge": "GATES",
+      "title": "Inventory passed; live checks did not run",
+      "summary": "The deterministic inventory finished with exit 0 on the clean v0.2.8 tree. Tests, the UI, and a second repository reuse proof were not run. One reader wrote the seat, not four agents.",
+      "bullets": [
+        "294 files included, 7 declared omissions, 0 inventory errors.",
+        "Vendor binaries, lockfiles, and .env.example were not read."
+      ],
+      "evidence": [
+        ".renaissance/rbm/20261210T090456Z-rbm-pillar-time-2d1fee/roman-bridge-runs/20261210T090735282989Z-pillar-time-76dfa1e4/02-inventory.md",
+        ".renaissance/rbm/20261210T090456Z-rbm-pillar-time-2d1fee/roman-bridge-runs/20261210T090735282989Z-pillar-time-76dfa1e4/gates/G2.md"
+      ]
+    },
+    {
+      "id": "rbm-card-12",
+      "section": "handoff",
+      "color": "violet",
+      "badge": "CATCH",
+      "title": "Stop at the human gate",
+      "summary": "This ledger is research. It does not ratify the aim, merge to main, or deploy. The draft pull request is for a person to review.",
+      "bullets": [
+        "Humans attest. Agents do not ratify.",
+        "Full mode, language experts, and a second-repo reuse proof are NOT_RUN."
+      ],
+      "evidence": [
+        ".renaissance/rbm/20261210T090456Z-rbm-pillar-time-2d1fee/roman-bridge-runs/20261210T090735282989Z-pillar-time-76dfa1e4/09-run-report.md",
+        ".renaissance/rbm/20261210T090456Z-rbm-pillar-time-2d1fee/roman-bridge-runs/20261210T090735282989Z-pillar-time-76dfa1e4/gates/G4.md"
+      ]
+    }
+  ]
+}
