@@ -1,0 +1,2866 @@
+{
+  "bytes_read": 12948518,
+  "coverage": "complete_with_declared_exclusions",
+  "entries_seen": 328,
+  "entrypoints": [
+    "README.md",
+    "package.json",
+    "src-tauri/Cargo.toml"
+  ],
+  "errors": [],
+  "files": [
+    {
+      "binary": false,
+      "bytes": 7712,
+      "family": "config",
+      "language": "YAML",
+      "lines": 184,
+      "path": ".github/workflows/macos-release.yml",
+      "sha256": "d81323f1b81a6ae0598b68b18132cb6af0f7758c40c75ccc4147080ebf75c9a5"
+    },
+    {
+      "binary": false,
+      "bytes": 2659,
+      "family": "config",
+      "language": "YAML",
+      "lines": 87,
+      "path": ".github/workflows/publish-updater-manifest.yml",
+      "sha256": "8e27a4118b966f031ee97dffd2d06552543c6af30cdea8d5583cd7c20359a02f"
+    },
+    {
+      "binary": false,
+      "bytes": 3705,
+      "family": "config",
+      "language": "YAML",
+      "lines": 92,
+      "path": ".github/workflows/windows-build.yml",
+      "sha256": "5e750daceebeb4a9acf74aa181bd8626241acaa5cac96b1e623e680a102aec06"
+    },
+    {
+      "binary": false,
+      "bytes": 405,
+      "family": null,
+      "language": null,
+      "lines": 21,
+      "path": ".gitignore",
+      "sha256": "b512fae6a572cdb0a3cf161eaa18d88243ee7f51c6fc83a5677efa1ae7667459"
+    },
+    {
+      "binary": false,
+      "bytes": 1078,
+      "family": null,
+      "language": null,
+      "lines": 21,
+      "path": "LICENSE",
+      "sha256": "cfc27769ab4a697d599c389544b4a09f58c3bf245635461a848285a0d793cb77"
+    },
+    {
+      "binary": false,
+      "bytes": 3511,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 68,
+      "path": "README.md",
+      "sha256": "8a36816a411052822d1e0f916913fe590cdf30f139bca044f56db5f0a5cecba8"
+    },
+    {
+      "binary": false,
+      "bytes": 866,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 32,
+      "path": "SECURITY.md",
+      "sha256": "420f7538395d345541247ea638d908b31c409e6ab3625a7cd3d653137b5cbbf6"
+    },
+    {
+      "binary": false,
+      "bytes": 1586,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 48,
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sha256": "786369f1deb16baf1254bafd699dfbf570cbc074e88df4f15bda3d564cedde6a"
+    },
+    {
+      "binary": false,
+      "bytes": 6278,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 140,
+      "path": "docs/RELEASING.md",
+      "sha256": "591bf921f3bd2fd5c57caf88659276c56dc51d05940a4ff6fabd0f6a9a59179b"
+    },
+    {
+      "binary": false,
+      "bytes": 32810,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 1422,
+      "path": "docs/USER_MANUAL.md",
+      "sha256": "923118e405002d60cd6824549350ef1e1d2087a71fd1ae4f5070df55829328d4"
+    },
+    {
+      "binary": false,
+      "bytes": 17109,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 258,
+      "path": "docs/executive-operating-system.md",
+      "sha256": "b291d7999b4954102642e086d4ab491d3d0e3f6d56b96e73b1897f3e94b14082"
+    },
+    {
+      "binary": false,
+      "bytes": 4360,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 74,
+      "path": "docs/pillar-time-implementation.md",
+      "sha256": "b2c9676c8bb738188be1a84f3e21e3221321170d25884370ac6e14d8ef7cb43e"
+    },
+    {
+      "binary": false,
+      "bytes": 1084,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 18,
+      "path": "docs/release-notes/v0.1.10.md",
+      "sha256": "ee71820130f4cc1fe37c69934b402afebf11e771a038cb1101cae056be61d9d3"
+    },
+    {
+      "binary": false,
+      "bytes": 1208,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 26,
+      "path": "docs/release-notes/v0.1.3.md",
+      "sha256": "74efd533a49dbde5b820e8f682e703122bd6bd31033232d52350954ca38bad44"
+    },
+    {
+      "binary": false,
+      "bytes": 788,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 19,
+      "path": "docs/release-notes/v0.1.4.md",
+      "sha256": "2536a094e23e9065e33dd2841f95772a664bd8482ed73e317fdcbbd49b481d87"
+    },
+    {
+      "binary": false,
+      "bytes": 613,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 17,
+      "path": "docs/release-notes/v0.1.5.md",
+      "sha256": "cddd42e8253d94f3620128675c5621cf3d46566bf7e44b3a5fea597639a32ab3"
+    },
+    {
+      "binary": false,
+      "bytes": 655,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 17,
+      "path": "docs/release-notes/v0.1.6.md",
+      "sha256": "629864b5a350f15baf02ea87fd4c8ade4d66b6c4c60b9fb9c228a41b9a76f6b4"
+    },
+    {
+      "binary": false,
+      "bytes": 960,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 22,
+      "path": "docs/release-notes/v0.1.7.md",
+      "sha256": "85b8b8185db86717d031261ea5fba9d2ce68f32f0236ad0a094f4efcf20feec7"
+    },
+    {
+      "binary": false,
+      "bytes": 512,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 15,
+      "path": "docs/release-notes/v0.1.8.md",
+      "sha256": "b8879fd1987b2dd2446717f9106f37c4b2d899d37b2dc80d0c1b6274a7b482de"
+    },
+    {
+      "binary": false,
+      "bytes": 986,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 17,
+      "path": "docs/release-notes/v0.1.9.md",
+      "sha256": "ba16024d7ebc9e091f36663cf60595a70b1187a537bc39a02e631d42a830cf5f"
+    },
+    {
+      "binary": false,
+      "bytes": 1431,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 20,
+      "path": "docs/release-notes/v0.2.1.md",
+      "sha256": "1c0cd644d58c96a7b0696e0ac7c7925a811241037ac0dca3839c908b1dee1e75"
+    },
+    {
+      "binary": false,
+      "bytes": 892,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 16,
+      "path": "docs/release-notes/v0.2.2.md",
+      "sha256": "c0e656843ffb907f90b61ab14efaa775d8930b2e2bd010aadcc231fb53050589"
+    },
+    {
+      "binary": false,
+      "bytes": 388,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 5,
+      "path": "docs/release-notes/v0.2.3.md",
+      "sha256": "a68fe7bb6840d21d09d51aa919f25136a6cb76309ea724fddd9b918d9c43607c"
+    },
+    {
+      "binary": false,
+      "bytes": 897,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 17,
+      "path": "docs/release-notes/v0.2.4.md",
+      "sha256": "01eed063c140e69981936b749cb1a9b7f5f55dc74117d364488022a1408463b0"
+    },
+    {
+      "binary": false,
+      "bytes": 651,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 15,
+      "path": "docs/release-notes/v0.2.5.md",
+      "sha256": "e169a3718900c8bb4d679b5234c4cb1d3e976a9a030f6e1e7987165e7369b0df"
+    },
+    {
+      "binary": false,
+      "bytes": 739,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 15,
+      "path": "docs/release-notes/v0.2.6.md",
+      "sha256": "d3bbbd31366ed564afc973efc29e0ab51dc8889301fac4b114c803d8b25a543c"
+    },
+    {
+      "binary": false,
+      "bytes": 1078,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 19,
+      "path": "docs/release-notes/v0.2.7.md",
+      "sha256": "e75e54468470980f7d44859d402b2a836d6452fb0403581ed980483d1564e0a4"
+    },
+    {
+      "binary": false,
+      "bytes": 702,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 15,
+      "path": "docs/release-notes/v0.2.8.md",
+      "sha256": "ca7e73b37d825d416c599ed313ef211bc38a911c98b2b6940db5a63832004f99"
+    },
+    {
+      "binary": false,
+      "bytes": 3684,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 105,
+      "path": "docs/release-workflows.md",
+      "sha256": "84a64012b73cfed5dc28634bde82b073a2262d49e30ad45cc71d657c49a9b3f1"
+    },
+    {
+      "binary": false,
+      "bytes": 2888,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 57,
+      "path": "docs/setup-guide.md",
+      "sha256": "ca445aaf018af4c33b47e7d61563ebf113d7aa347d8752ffcb22b29302637505"
+    },
+    {
+      "binary": false,
+      "bytes": 13995,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 300,
+      "path": "docs/trusted-context-architecture.md",
+      "sha256": "cdce3034daea5a08be47b77575a026e69f36ac85361b11d9495116ca38f67152"
+    },
+    {
+      "binary": false,
+      "bytes": 26369,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 933,
+      "path": "docs/trusted-context-contracts.md",
+      "sha256": "ca22a40a685a81de680768515d3094ebccc7a9a23deb63888937510a170ff5e2"
+    },
+    {
+      "binary": false,
+      "bytes": 3300,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 77,
+      "path": "docs/trusted-context-implementation-plan.md",
+      "sha256": "1537f0545677d58ba6f25ff8377688ec10621c68fd0e422aaa774e92d5e859db"
+    },
+    {
+      "binary": false,
+      "bytes": 13387,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 171,
+      "path": "docs/ux-readiness-audit-2026-06-24.md",
+      "sha256": "ad06124e1e9becc510eb67e7ae9366747805a1356354f965d1cab2532130b9a1"
+    },
+    {
+      "binary": false,
+      "bytes": 3249,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 59,
+      "path": "docs/ux-readiness/2026-06-24-pass-1.md",
+      "sha256": "6d2716eb6f485152bd9882292044f6e59cba4e2a21fa9e10599683ffdf89e281"
+    },
+    {
+      "binary": false,
+      "bytes": 1287,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 31,
+      "path": "docs/ux-readiness/2026-06-24-pass-10.md",
+      "sha256": "07bb09f33cd2951433b8c3b243e1a82315737f06c85e906bd38bb8af001bda1c"
+    },
+    {
+      "binary": false,
+      "bytes": 1081,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 31,
+      "path": "docs/ux-readiness/2026-06-24-pass-11.md",
+      "sha256": "725902d9985c15a2949eee41b8c1585917f2822c8c3c97a4ac3425b5d67ffb70"
+    },
+    {
+      "binary": false,
+      "bytes": 1068,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 28,
+      "path": "docs/ux-readiness/2026-06-24-pass-12.md",
+      "sha256": "f8917f154aad4f7185f05ade1140711d06280546f4b739bcbd071737359a9583"
+    },
+    {
+      "binary": false,
+      "bytes": 975,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 26,
+      "path": "docs/ux-readiness/2026-06-24-pass-13.md",
+      "sha256": "53051a00ce659a951fa9e38c3082c31e7dceee3191d1d056b786785ee5e31d5d"
+    },
+    {
+      "binary": false,
+      "bytes": 1100,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 26,
+      "path": "docs/ux-readiness/2026-06-24-pass-14.md",
+      "sha256": "7cd37efd155a21b8af410775be180bb015d35416ceb5e7d0f6e23905c229b1fa"
+    },
+    {
+      "binary": false,
+      "bytes": 1169,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 29,
+      "path": "docs/ux-readiness/2026-06-24-pass-15.md",
+      "sha256": "e5859256a68831ee7220a473e349ca598ae903fe95bd6a518aa29ef457aa0887"
+    },
+    {
+      "binary": false,
+      "bytes": 1041,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 25,
+      "path": "docs/ux-readiness/2026-06-24-pass-16.md",
+      "sha256": "150d5b319ef836d74c9a535ce755a1ab8694a375d01abf14c75c55efa082c2c0"
+    },
+    {
+      "binary": false,
+      "bytes": 1058,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 25,
+      "path": "docs/ux-readiness/2026-06-24-pass-17.md",
+      "sha256": "6e55c2560fcb458bef533de8d9e8dd4c92fd9c29775de140d87a6047481a464a"
+    },
+    {
+      "binary": false,
+      "bytes": 990,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 23,
+      "path": "docs/ux-readiness/2026-06-24-pass-18.md",
+      "sha256": "2eb87250206290321b7eac013064524178c836c37b2627099a6df45c64aadbe7"
+    },
+    {
+      "binary": false,
+      "bytes": 977,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 22,
+      "path": "docs/ux-readiness/2026-06-24-pass-19.md",
+      "sha256": "8a80eeb2026e118cf77c91b2c334515028bb313ad2a6f59ffd7a9dcddbe7b7b3"
+    },
+    {
+      "binary": false,
+      "bytes": 2098,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 47,
+      "path": "docs/ux-readiness/2026-06-24-pass-2.md",
+      "sha256": "63519c142078a1ed90a1a21649bc503e7bf749816b405d54126428869f2ded2d"
+    },
+    {
+      "binary": false,
+      "bytes": 894,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 23,
+      "path": "docs/ux-readiness/2026-06-24-pass-20.md",
+      "sha256": "9f1bec7bbf0aa6a94b3a3d1b74ca7e846af96e91d582e4674eb231b556b33b6c"
+    },
+    {
+      "binary": false,
+      "bytes": 981,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 23,
+      "path": "docs/ux-readiness/2026-06-24-pass-21.md",
+      "sha256": "8a9589e366938390538aaf5885a212c7ffe8293b8a70e9427e97af04e82d7476"
+    },
+    {
+      "binary": false,
+      "bytes": 1122,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 23,
+      "path": "docs/ux-readiness/2026-06-24-pass-22.md",
+      "sha256": "23844b707e65b73ee6118d37ebabcd183cf4dcf85cf02ae9a92711379ce34521"
+    },
+    {
+      "binary": false,
+      "bytes": 1069,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 24,
+      "path": "docs/ux-readiness/2026-06-24-pass-23.md",
+      "sha256": "e93f5fac51017834a6779f9e0d8a1c59cf6bff845a999d3ba542f7efb183a8a6"
+    },
+    {
+      "binary": false,
+      "bytes": 1111,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 24,
+      "path": "docs/ux-readiness/2026-06-24-pass-24.md",
+      "sha256": "2712fe6a607ae818e62fb08907eeae3cb798e2b60e802e541847bba9e587dc90"
+    },
+    {
+      "binary": false,
+      "bytes": 1157,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 24,
+      "path": "docs/ux-readiness/2026-06-24-pass-25.md",
+      "sha256": "b718a0b872097f6afd190728bc31c404fea715d333c20add3d8e74a55fef0a0c"
+    },
+    {
+      "binary": false,
+      "bytes": 794,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 25,
+      "path": "docs/ux-readiness/2026-06-24-pass-26.md",
+      "sha256": "9c2242fa60abb9081bbe665c691df424d5edbae505e06026723bad98c7bdc0cf"
+    },
+    {
+      "binary": false,
+      "bytes": 1186,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 24,
+      "path": "docs/ux-readiness/2026-06-24-pass-27.md",
+      "sha256": "352262b577ba5d605704ed1a4452c0137650e03583916273d959bf69bcdd7613"
+    },
+    {
+      "binary": false,
+      "bytes": 1110,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 24,
+      "path": "docs/ux-readiness/2026-06-24-pass-28.md",
+      "sha256": "54f1ccc1bf73f447182f4d54acbeffa3ade499af3b3c27874a3787190d2f8f19"
+    },
+    {
+      "binary": false,
+      "bytes": 1094,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 24,
+      "path": "docs/ux-readiness/2026-06-24-pass-29.md",
+      "sha256": "4f6c70e187a01eeb7f3fdbc469ba0d2eaa95916620174fa06fb36f0ce9c58924"
+    },
+    {
+      "binary": false,
+      "bytes": 1322,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 32,
+      "path": "docs/ux-readiness/2026-06-24-pass-3.md",
+      "sha256": "e225dd2e837008830c1c2eb4bb3855d82b42d16486b951fd97777a11fdd77557"
+    },
+    {
+      "binary": false,
+      "bytes": 1135,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 24,
+      "path": "docs/ux-readiness/2026-06-24-pass-30.md",
+      "sha256": "25318c8c5460fccc40072824e0e8c7d2eea5e559ece35d93420265a90166c51e"
+    },
+    {
+      "binary": false,
+      "bytes": 1122,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 29,
+      "path": "docs/ux-readiness/2026-06-24-pass-4.md",
+      "sha256": "b4dc0a0c26040c77144bcdac0b84943d446ae0cac304c15177f2b0f0a52448c9"
+    },
+    {
+      "binary": false,
+      "bytes": 1114,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 26,
+      "path": "docs/ux-readiness/2026-06-24-pass-5.md",
+      "sha256": "07c1ac14e4f437d1860a54c645cb4256b4039896490951012a638d95a023f585"
+    },
+    {
+      "binary": false,
+      "bytes": 1156,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 27,
+      "path": "docs/ux-readiness/2026-06-24-pass-6.md",
+      "sha256": "9b420d9297907b2bdd5eae282de13933ec05474c8978cbe11c5eae43d63eeea7"
+    },
+    {
+      "binary": false,
+      "bytes": 971,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 26,
+      "path": "docs/ux-readiness/2026-06-24-pass-7.md",
+      "sha256": "68ab6a44a4b99a2c1cf7ad0347a2e595dccb4e4ceb3b34d188c3e604ef70840f"
+    },
+    {
+      "binary": false,
+      "bytes": 1081,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 25,
+      "path": "docs/ux-readiness/2026-06-24-pass-8.md",
+      "sha256": "50c6035eb262d07b889064f6a1d63bf1d4276ef682f69c908e0b45a5623bf402"
+    },
+    {
+      "binary": false,
+      "bytes": 1190,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 25,
+      "path": "docs/ux-readiness/2026-06-24-pass-9.md",
+      "sha256": "738bec52f9ae54fe2dba7160f8d8edc70113cba9fa4a5425ffb50f23a079bc56"
+    },
+    {
+      "binary": false,
+      "bytes": 1069,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 20,
+      "path": "docs/ux-readiness/2026-06-27-approval-execution-flow.md",
+      "sha256": "14539a9d9543a04eac0064a7a7ac647fc8f1749f5fe0385b15efda3284e058b1"
+    },
+    {
+      "binary": false,
+      "bytes": 2246,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 52,
+      "path": "docs/ux-readiness/2026-06-27-approval-status-feedback.md",
+      "sha256": "e3904d67622abff0c955e4cfa0694d3d8f6e5eba88f85bcd7e234d66fe1439db"
+    },
+    {
+      "binary": false,
+      "bytes": 1401,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 37,
+      "path": "docs/ux-readiness/2026-06-27-archive-remove-feedback.md",
+      "sha256": "405dd2b5f1b1d1e01eb64feaed2ade0dfccd9702def4373158d05816d8b797b5"
+    },
+    {
+      "binary": false,
+      "bytes": 1542,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 34,
+      "path": "docs/ux-readiness/2026-06-27-audio-setup-disabled-reasons.md",
+      "sha256": "f188bf35c6a1bbf8a4e847b82283dd44ef7bd8a45ddb3b8800eab4a45e84b085"
+    },
+    {
+      "binary": false,
+      "bytes": 705,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 17,
+      "path": "docs/ux-readiness/2026-06-27-audio-setup-fallback-errors.md",
+      "sha256": "f55c20914cd86f93d4fda4bb598b17a0fbe2ce8e750d574bb2dbcee6fd7fa2c8"
+    },
+    {
+      "binary": false,
+      "bytes": 1083,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 22,
+      "path": "docs/ux-readiness/2026-06-27-boot-loading-state.md",
+      "sha256": "03f7fffd704685f0aa874b184b3a60c5ea972bac74d4085bd7b12d2eb7952aed"
+    },
+    {
+      "binary": false,
+      "bytes": 1143,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 26,
+      "path": "docs/ux-readiness/2026-06-27-brief-audio-disabled-reasons.md",
+      "sha256": "690d0c0dbfb87b177d33b958ff961c0dd1f8426396faf6c35b70890216b0dbae"
+    },
+    {
+      "binary": false,
+      "bytes": 1028,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 22,
+      "path": "docs/ux-readiness/2026-06-27-brief-setup-analyzer-remove-reason.md",
+      "sha256": "db03eda41b906a2211cb7da2429e934b87cbcf72adabbf3d5984dbeeea64874c"
+    },
+    {
+      "binary": false,
+      "bytes": 1248,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 31,
+      "path": "docs/ux-readiness/2026-06-27-brief-setup-save-error-detail.md",
+      "sha256": "29feed76961b8268e63f3d12bfd8b057f115c5f72b4362a9d46eef29e0585148"
+    },
+    {
+      "binary": false,
+      "bytes": 1229,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 29,
+      "path": "docs/ux-readiness/2026-06-27-brief-setup-section-copy.md",
+      "sha256": "da51b1a27b2ea2189ca1a7dd2c2c40f4700608020e6be575f17859b3e44c6e90"
+    },
+    {
+      "binary": false,
+      "bytes": 1216,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 29,
+      "path": "docs/ux-readiness/2026-06-27-calendar-approval-disabled-reasons.md",
+      "sha256": "e0da7acfbfc94b74b9331a65769875782a46f1c811a65d3cde6d18669263ba89"
+    },
+    {
+      "binary": false,
+      "bytes": 1624,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 33,
+      "path": "docs/ux-readiness/2026-06-27-calendar-disconnect-feedback.md",
+      "sha256": "b15dc9a3bdc69bb76da173e8673e7c1310ae95f0660b8c9b110888134fab3aee"
+    },
+    {
+      "binary": false,
+      "bytes": 1630,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 33,
+      "path": "docs/ux-readiness/2026-06-27-calendar-selection-feedback.md",
+      "sha256": "6efee35695205269d09644e6093ee6f6ba859c91ee545d52b3a59a07554d9d47"
+    },
+    {
+      "binary": false,
+      "bytes": 825,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 18,
+      "path": "docs/ux-readiness/2026-06-27-context-file-import-feedback.md",
+      "sha256": "5b5ce91e7f253659db594c3c880490e0a90455a881aa80b1b47f4ecf4997b021"
+    },
+    {
+      "binary": false,
+      "bytes": 2337,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 52,
+      "path": "docs/ux-readiness/2026-06-27-context-regenerate-guard.md",
+      "sha256": "d11c531cdc9ece4cd39285c11d6afb1869b3efa3127af05b6368e6c24e35906e"
+    },
+    {
+      "binary": false,
+      "bytes": 978,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 23,
+      "path": "docs/ux-readiness/2026-06-27-document-archive-confirmation.md",
+      "sha256": "d7d377fb218ea3387a86d31fd7b8b13016f11caeb0f68b9cb0ec002af0389b6d"
+    },
+    {
+      "binary": false,
+      "bytes": 591,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 16,
+      "path": "docs/ux-readiness/2026-06-27-documents-empty-state-copy.md",
+      "sha256": "c0f76445b32e46daf0589c3469faa04de7cecf961f9da442b51c7691fd62874d"
+    },
+    {
+      "binary": false,
+      "bytes": 2039,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 53,
+      "path": "docs/ux-readiness/2026-06-27-documents-route-feedback.md",
+      "sha256": "674a4cac3feb5b26f46e65b63af0f66c0a55e9f0f855358739568b663d9aefe3"
+    },
+    {
+      "binary": false,
+      "bytes": 2064,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 34,
+      "path": "docs/ux-readiness/2026-06-27-external-link-fallback.md",
+      "sha256": "b080f3b7c91c0450c7beb37844811b4e39ed011c2f75775fe0dbc0406834afa5"
+    },
+    {
+      "binary": false,
+      "bytes": 1180,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 23,
+      "path": "docs/ux-readiness/2026-06-27-generation-running-guard.md",
+      "sha256": "7eeb13b1d8f358f80b33e21ea6d587d0660894ddb1ccb79b28c152688cb47be1"
+    },
+    {
+      "binary": false,
+      "bytes": 1167,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 27,
+      "path": "docs/ux-readiness/2026-06-27-google-calendar-fallback-errors.md",
+      "sha256": "9a6205f52e94c1f9f0c61a7750d5e434a4a6ed99a2988711ae0b79ecb020e3fb"
+    },
+    {
+      "binary": false,
+      "bytes": 659,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 17,
+      "path": "docs/ux-readiness/2026-06-27-google-calendar-test-disabled-reason.md",
+      "sha256": "041926fbbaaf5ede48381970af844ce4fe5be40e0418564e6469aca8ef545e96"
+    },
+    {
+      "binary": false,
+      "bytes": 1387,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 35,
+      "path": "docs/ux-readiness/2026-06-27-linear-create-disabled-reason.md",
+      "sha256": "f0a43621b05e9198ebd198dccf7502f19e6f17c193fa7abe7b927f0aa8e0bacd"
+    },
+    {
+      "binary": false,
+      "bytes": 632,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 17,
+      "path": "docs/ux-readiness/2026-06-27-linear-deliberation-busy-reasons.md",
+      "sha256": "f69894dbf69619de1a9f1a79e2ff456591f3a3e9860c9ed6bfc23d43783a1688"
+    },
+    {
+      "binary": false,
+      "bytes": 1000,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 22,
+      "path": "docs/ux-readiness/2026-06-27-linear-disable-confirmation.md",
+      "sha256": "e616e8ec249f55a7c6b18c212ac0d3aa5f70eec85d6ffd30b8615d7f79ee9ee0"
+    },
+    {
+      "binary": false,
+      "bytes": 1114,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 29,
+      "path": "docs/ux-readiness/2026-06-27-linear-empty-comment-guard.md",
+      "sha256": "805b8d197d74054dc2944ba1cbaf850deef1dfc33e228a02c9b528a2f052e1e9"
+    },
+    {
+      "binary": false,
+      "bytes": 1279,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 27,
+      "path": "docs/ux-readiness/2026-06-27-local-dependency-disabled-reasons.md",
+      "sha256": "dfa80f82f9c190cd184c70f91c211a800b47b92e04a4cb170aece99540bf437b"
+    },
+    {
+      "binary": false,
+      "bytes": 742,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 20,
+      "path": "docs/ux-readiness/2026-06-27-onboarding-access-disabled-reasons.md",
+      "sha256": "fa498c889da6d8df6e5fbae96975203c073a6ba815ece992696da4678cb01414"
+    },
+    {
+      "binary": false,
+      "bytes": 1703,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 35,
+      "path": "docs/ux-readiness/2026-06-27-onboarding-brief-disabled-reasons.md",
+      "sha256": "1987c122a5618b5ef10003a6560c4b134ee36aad6f94d50af5854fe0ee55e13f"
+    },
+    {
+      "binary": false,
+      "bytes": 676,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 19,
+      "path": "docs/ux-readiness/2026-06-27-onboarding-finish-disabled-reason.md",
+      "sha256": "dc3c0fe9e13fb1912cc9e136dd81dd903d2b9dc737780eb0108fa9869b3423a2"
+    },
+    {
+      "binary": false,
+      "bytes": 1018,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 22,
+      "path": "docs/ux-readiness/2026-06-27-onboarding-linear-save-disabled-reason.md",
+      "sha256": "f7a3171f94aaa66064ae5d50c8213588d9a7ac8502509a5f4df25056940b095e"
+    },
+    {
+      "binary": false,
+      "bytes": 1080,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 26,
+      "path": "docs/ux-readiness/2026-06-27-onboarding-model-disabled-reasons.md",
+      "sha256": "9a0c34d4bebea6781c4f05a3ed097f9b00757d8de8766e91f36db57409c09148"
+    },
+    {
+      "binary": false,
+      "bytes": 1152,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 26,
+      "path": "docs/ux-readiness/2026-06-27-onboarding-perspective-disabled-reasons.md",
+      "sha256": "975a648cd8ddc313103418f5f9d06eb9404445d38515175abdcf7d0ab71d810b"
+    },
+    {
+      "binary": false,
+      "bytes": 585,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 17,
+      "path": "docs/ux-readiness/2026-06-27-onboarding-profile-save-busy-reason.md",
+      "sha256": "1d84d121130707f3fd51da3f8652510eccc5c9383eea12c1e8cc1aaca33d3171"
+    },
+    {
+      "binary": false,
+      "bytes": 762,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 17,
+      "path": "docs/ux-readiness/2026-06-27-onboarding-setup-fallback-errors.md",
+      "sha256": "4f8194ac4726dde89c9c66ed190e5711b1f80f02a0986fcd4bcee5d8c9a8ee17"
+    },
+    {
+      "binary": false,
+      "bytes": 980,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 22,
+      "path": "docs/ux-readiness/2026-06-27-onboarding-x-save-disabled-reason.md",
+      "sha256": "859fd778398ffc433af2547c4561563f88b420f30e4c0bf1e4a0c118094a5f72"
+    },
+    {
+      "binary": false,
+      "bytes": 1069,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 23,
+      "path": "docs/ux-readiness/2026-06-27-perspective-lens-remove-confirmation.md",
+      "sha256": "3e6cce448be849f2e7ce2c480c7f439daa609bb61eb6dbef2a1fb6c14fb4d95f"
+    },
+    {
+      "binary": false,
+      "bytes": 802,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 21,
+      "path": "docs/ux-readiness/2026-06-27-perspective-lens-search-label.md",
+      "sha256": "060f220281c45fd838ba96d5d17b103d713fbbe8cf058fa65034ca78df043593"
+    },
+    {
+      "binary": false,
+      "bytes": 742,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 18,
+      "path": "docs/ux-readiness/2026-06-27-perspective-lenses-route.md",
+      "sha256": "3a31f5af2cc7273c4416664557f6c827141a097ca769fe2aa652f0095f077177"
+    },
+    {
+      "binary": false,
+      "bytes": 1527,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 47,
+      "path": "docs/ux-readiness/2026-06-27-planner-task-done-feedback.md",
+      "sha256": "1a540a5a30e918976e3d3a0bc28312d39e08ef8b99ae21fd301c0e225a238248"
+    },
+    {
+      "binary": false,
+      "bytes": 758,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 18,
+      "path": "docs/ux-readiness/2026-06-27-podcast-source-setup-recovery.md",
+      "sha256": "02d3a9d27f3a1aca29b47f2919a57d3db1e838a06935273a509a61b5b58260f1"
+    },
+    {
+      "binary": false,
+      "bytes": 677,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 17,
+      "path": "docs/ux-readiness/2026-06-27-podcast-transcription-fallback-error.md",
+      "sha256": "c9953b29dd4832e0874b2cdc838ebac6d3de79474023909559d1826b437cff13"
+    },
+    {
+      "binary": false,
+      "bytes": 1750,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 47,
+      "path": "docs/ux-readiness/2026-06-27-reminder-list-feedback.md",
+      "sha256": "bee37bbead65b186b839655f5ba25b83f3996f58c6b03e9625bb1342271cde07"
+    },
+    {
+      "binary": false,
+      "bytes": 1345,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 31,
+      "path": "docs/ux-readiness/2026-06-27-reminder-preference-feedback.md",
+      "sha256": "6fcc3526d5ecea762519e4c08d715c8e100072a6584e68bfa2faed7400e98da5"
+    },
+    {
+      "binary": false,
+      "bytes": 1491,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 33,
+      "path": "docs/ux-readiness/2026-06-27-required-capture-guards.md",
+      "sha256": "2f31c386f6e144bbcda4ff0c5712b00dcdf308d59e7157abb373097a066a1d1e"
+    },
+    {
+      "binary": false,
+      "bytes": 1589,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 46,
+      "path": "docs/ux-readiness/2026-06-27-review-toggle-feedback.md",
+      "sha256": "3b0a12d5da2a7503afc130c4d5bf145d1e9f358bb2840961ea109e0dffa31647"
+    },
+    {
+      "binary": false,
+      "bytes": 983,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 18,
+      "path": "docs/ux-readiness/2026-06-27-settings-linear-action-disabled-reasons.md",
+      "sha256": "0fe0481ab5b42fbffce0d86137018d6723c6247b1e472b41b9957905570d660f"
+    },
+    {
+      "binary": false,
+      "bytes": 1102,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 26,
+      "path": "docs/ux-readiness/2026-06-27-settings-model-detect-disabled-reason.md",
+      "sha256": "6f3e9bf303cd331b6ef13e3babc577ab7ed5184cf93fd7f4c3d40081ee1222d6"
+    },
+    {
+      "binary": false,
+      "bytes": 1211,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 30,
+      "path": "docs/ux-readiness/2026-06-27-settings-onboarding-reset-feedback.md",
+      "sha256": "8bd2c255241658feed84b89d293558b47b88d5fb7ae5ab0ab433f45955584b39"
+    },
+    {
+      "binary": false,
+      "bytes": 1007,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 22,
+      "path": "docs/ux-readiness/2026-06-27-settings-reddit-client-disabled-reason.md",
+      "sha256": "f763e644f048543a327a6782c1afd6adcbebf87ff10d238a822b243597e51b65"
+    },
+    {
+      "binary": false,
+      "bytes": 963,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 22,
+      "path": "docs/ux-readiness/2026-06-27-settings-telegram-save-disabled-reason.md",
+      "sha256": "6a5089fe5d884b2ff130c18942dea4558a9df6d544ad620ba0b709e0997350cf"
+    },
+    {
+      "binary": false,
+      "bytes": 991,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 22,
+      "path": "docs/ux-readiness/2026-06-27-settings-x-save-disabled-reason.md",
+      "sha256": "e930e473923d2407787e66006b19489f8543639d5d76275b432b6f9d2bc4d494"
+    },
+    {
+      "binary": false,
+      "bytes": 2107,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 54,
+      "path": "docs/ux-readiness/2026-06-27-source-action-feedback.md",
+      "sha256": "6e9d80646e5a6f960901b5ef3ccf7e951cff7ef199e33d3440117066275a6b2a"
+    },
+    {
+      "binary": false,
+      "bytes": 981,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 29,
+      "path": "docs/ux-readiness/2026-06-27-source-management-settings-copy.md",
+      "sha256": "4c587a8abf28e1d13f5604559df99699480337b5be30c2ee1b287d46dd38f6b8"
+    },
+    {
+      "binary": false,
+      "bytes": 1291,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 30,
+      "path": "docs/ux-readiness/2026-06-27-telegram-command-feedback.md",
+      "sha256": "88596726c2be809d03d1bc8672af6cde725e503ec745a0315f17ec6d6781b37c"
+    },
+    {
+      "binary": false,
+      "bytes": 1044,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 19,
+      "path": "docs/ux-readiness/2026-06-27-telegram-page-disabled-reasons.md",
+      "sha256": "f6805556878c8408bf9a5187cc0e0ae4ae4df2a60708e356800b2a1afb2ad735"
+    },
+    {
+      "binary": false,
+      "bytes": 1258,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 32,
+      "path": "docs/ux-readiness/2026-06-27-telegram-pairing-disabled-reason.md",
+      "sha256": "0efa5c00cf7d8d1a147eb92244d7d2d8a0e01a8992fc9b32e0c5bc26166cf916"
+    },
+    {
+      "binary": false,
+      "bytes": 1589,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 47,
+      "path": "docs/ux-readiness/2026-06-27-today-commitment-done-feedback.md",
+      "sha256": "2a9d9fdac1f979c4f8662a020f7a7735c6c1aa565309c30f43f8a6d923702d78"
+    },
+    {
+      "binary": false,
+      "bytes": 953,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 26,
+      "path": "docs/ux-readiness/2026-06-27-today-view-brief-disabled-reason.md",
+      "sha256": "f0bd190444bfa3339314a0bae27ff406387aa2d93941ba029e5b5dc4a6fcb41d"
+    },
+    {
+      "binary": false,
+      "bytes": 1468,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 31,
+      "path": "docs/ux-readiness/2026-06-27-trusted-context-action-feedback.md",
+      "sha256": "ef8bd06cea0941fb0e8bdbb109bc8e1062fce5e56371ae68c50695da7140f613"
+    },
+    {
+      "binary": false,
+      "bytes": 726,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 18,
+      "path": "docs/ux-readiness/2026-06-27-update-health-disabled-reasons.md",
+      "sha256": "05a04aacd378b9a2855e522900d7931b2d4cb0896fc9d7ce1d199091175b186b"
+    },
+    {
+      "binary": false,
+      "bytes": 1004,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 22,
+      "path": "docs/ux-readiness/2026-06-28-approval-execute-confirmation.md",
+      "sha256": "9984f5bc9b1eacb687b33af93d3f49e330bfc11e071636655b5421234be7c796"
+    },
+    {
+      "binary": false,
+      "bytes": 933,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 22,
+      "path": "docs/ux-readiness/2026-06-28-approval-reject-confirmation.md",
+      "sha256": "96a824f62c75e43f5a7b432efb15c45f07eac6f538cf54dd268835e00976eec7"
+    },
+    {
+      "binary": false,
+      "bytes": 914,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 22,
+      "path": "docs/ux-readiness/2026-06-28-brief-analyzer-remove-confirmation.md",
+      "sha256": "2fc07c5308bdf796be00077a99f9a16378bf349d13c7a4ff6857dddd61a2c263"
+    },
+    {
+      "binary": false,
+      "bytes": 1081,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 30,
+      "path": "docs/ux-readiness/2026-06-28-document-draft-discard-confirmation.md",
+      "sha256": "b44a2263965423da90cddc88f67a296fd6ff6246e1297aa7a42300798b471542"
+    },
+    {
+      "binary": false,
+      "bytes": 888,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 22,
+      "path": "docs/ux-readiness/2026-06-28-google-calendar-save-disabled-reason.md",
+      "sha256": "e69482b867d68e498e7fde95ff7dbe87dd55728f9a627ceacd6c69f5347e5113"
+    },
+    {
+      "binary": false,
+      "bytes": 958,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 25,
+      "path": "docs/ux-readiness/2026-06-28-help-menu-user-manual.md",
+      "sha256": "342ed9c7ea254a60dfbd7631f5442c78356981659eb36981722a8c2f5742c725"
+    },
+    {
+      "binary": false,
+      "bytes": 1177,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 30,
+      "path": "docs/ux-readiness/2026-06-28-linear-draft-discard-confirmation.md",
+      "sha256": "51fb6b842bf712d0a2c0787cf3e168a0fca052713a064ecc27763b23c81d1c56"
+    },
+    {
+      "binary": false,
+      "bytes": 1071,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 26,
+      "path": "docs/ux-readiness/2026-06-28-linear-state-change-confirmation.md",
+      "sha256": "b6f9a626b1d825e16fb30e49bbcbd761410f2789e2dee22beed2749ef0443fd1"
+    },
+    {
+      "binary": false,
+      "bytes": 903,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 22,
+      "path": "docs/ux-readiness/2026-06-28-master-reminders-confirmation.md",
+      "sha256": "8d4e0d6aa4b7643f15d369f39afe5519102893be866c2832dd5efbb74870c3a8"
+    },
+    {
+      "binary": false,
+      "bytes": 1066,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 30,
+      "path": "docs/ux-readiness/2026-06-28-meeting-notes-discard-confirmation.md",
+      "sha256": "926ac3285b5f9b31ffec2b64b258c67e9608702b70f6764904310d369298d813"
+    },
+    {
+      "binary": false,
+      "bytes": 896,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 22,
+      "path": "docs/ux-readiness/2026-06-28-model-provider-save-disabled-reason.md",
+      "sha256": "8522c9e6df19139703f538cd120730fe8f13ebb34f855bf1f66693372a461511"
+    },
+    {
+      "binary": false,
+      "bytes": 1865,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 35,
+      "path": "docs/ux-readiness/2026-06-28-node-sidecar-runtime-library.md",
+      "sha256": "22cb0c746b89a8f1eafba23a067f1ea0a51222c4105bf8bc5cf7e64dd56c0d3e"
+    },
+    {
+      "binary": false,
+      "bytes": 974,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 24,
+      "path": "docs/ux-readiness/2026-06-28-onboarding-progress-save-warning.md",
+      "sha256": "0eb3e3d8f468afdb39497480479f8bf81d19384f0b67860e012ee7d0c5eda986"
+    },
+    {
+      "binary": false,
+      "bytes": 778,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 23,
+      "path": "docs/ux-readiness/2026-06-28-onboarding-rail-current-step.md",
+      "sha256": "6bd66501092c51491f2ba6777e53b3df8db315fbf331be77c5d0deaca6d95202"
+    },
+    {
+      "binary": false,
+      "bytes": 905,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 23,
+      "path": "docs/ux-readiness/2026-06-28-onboarding-rail-persistence.md",
+      "sha256": "5acf8a9e6d409b65d07c9f12e98504f35cd2ba2141dc9ead3618edc12d561b5b"
+    },
+    {
+      "binary": false,
+      "bytes": 1071,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 24,
+      "path": "docs/ux-readiness/2026-06-28-onboarding-skip-discard-confirmation.md",
+      "sha256": "5ed888aea100b59d7a32b19e30e25c48e57cd9eb853ab5b016538cdb2ad701e4"
+    },
+    {
+      "binary": false,
+      "bytes": 1006,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 29,
+      "path": "docs/ux-readiness/2026-06-28-perspective-lens-discard-confirmation.md",
+      "sha256": "17cbc8e38661306572aea53008f5feafe49242962a01ef0098e5d9c976aba69d"
+    },
+    {
+      "binary": false,
+      "bytes": 1104,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 30,
+      "path": "docs/ux-readiness/2026-06-28-planner-draft-discard-confirmation.md",
+      "sha256": "50edf56766ee7ae0a0158d80594faca7aa1e2cc9a250843ff984765051ee176f"
+    },
+    {
+      "binary": false,
+      "bytes": 1000,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 25,
+      "path": "docs/ux-readiness/2026-06-28-reminder-create-enabled-confirmation.md",
+      "sha256": "15a308c4c46ac19cc6311f767d38c12c71cb8989383c1961917a361667ec43c1"
+    },
+    {
+      "binary": false,
+      "bytes": 1114,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 30,
+      "path": "docs/ux-readiness/2026-06-28-reminder-draft-discard-confirmation.md",
+      "sha256": "15b84dfd0b4f0c689fbde47e50472c0822aec6319cbc9f9a97d8cf1ee447df4c"
+    },
+    {
+      "binary": false,
+      "bytes": 1059,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 26,
+      "path": "docs/ux-readiness/2026-06-28-reminder-enable-confirmation.md",
+      "sha256": "b6ec07bd45641bda616fff13cbb9b39e11c3363d24766d3f248be75f175ccf04"
+    },
+    {
+      "binary": false,
+      "bytes": 988,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 23,
+      "path": "docs/ux-readiness/2026-06-28-review-template-enable-confirmation.md",
+      "sha256": "8d8d721cad3a5d5bb73081b2cfa4ee303d10c75d1d370538383530e85904e20e"
+    },
+    {
+      "binary": false,
+      "bytes": 1404,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 28,
+      "path": "docs/ux-readiness/2026-06-28-source-editor-discard-confirmation.md",
+      "sha256": "b563a3486ef30592af59587d4eb605a6534f363535f51a905ecfe2fade6084f7"
+    },
+    {
+      "binary": false,
+      "bytes": 885,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 23,
+      "path": "docs/ux-readiness/2026-06-28-source-pause-confirmation.md",
+      "sha256": "9855800d8a0c20b5e56d3b11c9f2e474f7706a72246668fee6aef393c65f82bb"
+    },
+    {
+      "binary": false,
+      "bytes": 927,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 22,
+      "path": "docs/ux-readiness/2026-06-28-telegram-command-confirmation.md",
+      "sha256": "df6b17f08c0d39ee1c7ec67a43dee949113e3271a1c4d80c0b32110cbbb8e3f2"
+    },
+    {
+      "binary": false,
+      "bytes": 1224,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 30,
+      "path": "docs/ux-readiness/2026-06-28-telegram-page-discard-confirmation.md",
+      "sha256": "71ac743d1c349ea031ffcfc2640dea14807c017df3a5016077c319b6da707d86"
+    },
+    {
+      "binary": false,
+      "bytes": 1059,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 25,
+      "path": "docs/ux-readiness/2026-06-28-today-generate-saves-pending-input.md",
+      "sha256": "9d3429f6c2a5d07ca30f418074865106fe38e322865e047fa0a2c700e8d26eac"
+    },
+    {
+      "binary": false,
+      "bytes": 1259,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 25,
+      "path": "docs/ux-readiness/2026-06-28-today-input-discard-confirmation.md",
+      "sha256": "58d3ec4608b4a1740a43d9d4ff3b397c53539b674b23128a8537e71a24df639c"
+    },
+    {
+      "binary": false,
+      "bytes": 1215,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 30,
+      "path": "docs/ux-readiness/2026-06-28-trusted-context-fact-discard-confirmation.md",
+      "sha256": "b23a8b1134edbb771124393b6eb238955c0c2e59cdc83bede284abd4c4d80c2f"
+    },
+    {
+      "binary": false,
+      "bytes": 1049,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 24,
+      "path": "docs/ux-readiness/2026-06-28-trusted-context-proposal-confirmation.md",
+      "sha256": "6dfb80fba80c88562d47cdfd82b6628831a9ba5ae29410c0fc18a03457749588"
+    },
+    {
+      "binary": false,
+      "bytes": 1269,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 26,
+      "path": "docs/ux-readiness/2026-06-28-update-install-confirmation.md",
+      "sha256": "8bfe8006cba0a4149f3cfc3ff6e0e0c1abc9512a33442a35e0f95316dc3879cf"
+    },
+    {
+      "binary": false,
+      "bytes": 1151,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 22,
+      "path": "docs/ux-readiness/2026-06-29-approval-action-labels.md",
+      "sha256": "51b6d03a714d69eca1914bfc6d6b35048406f497d234e364f379063323660028"
+    },
+    {
+      "binary": false,
+      "bytes": 894,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 20,
+      "path": "docs/ux-readiness/2026-06-29-boot-error-alert.md",
+      "sha256": "c3bbb13f006d776acc678805b792d88d9368aa8255e3dae913ba60e87524f99d"
+    },
+    {
+      "binary": false,
+      "bytes": 1226,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 24,
+      "path": "docs/ux-readiness/2026-06-29-calendar-warning-list.md",
+      "sha256": "db8eecbfc418c53fa1f91acf781cf05c28c5ef186f7d6ec6239c32bf61c77774"
+    },
+    {
+      "binary": false,
+      "bytes": 888,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 23,
+      "path": "docs/ux-readiness/2026-06-29-context-row-action-labels.md",
+      "sha256": "2183a8517494c4010cf694e08a7b9972f77a583829fe2551b1b983b9ce170a5d"
+    },
+    {
+      "binary": false,
+      "bytes": 955,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 23,
+      "path": "docs/ux-readiness/2026-06-29-external-link-copy-fallback.md",
+      "sha256": "ecc9fa8316278b1754b3b3ce2245a2a0c94c7a48a56b4f9b45933bca3ff1f468"
+    },
+    {
+      "binary": false,
+      "bytes": 867,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 18,
+      "path": "docs/ux-readiness/2026-06-29-google-calendar-modal-focus.md",
+      "sha256": "1aa1977d9826b417df0f63180bc3bc29c649ba7b4d2dc1a8301f7103575f3280"
+    },
+    {
+      "binary": false,
+      "bytes": 826,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 18,
+      "path": "docs/ux-readiness/2026-06-29-google-calendar-status-copy.md",
+      "sha256": "10b14f1870d178f1baa1aa44a88016ea403d82b816fd23dcd7f1c426644093ab"
+    },
+    {
+      "binary": false,
+      "bytes": 1117,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 23,
+      "path": "docs/ux-readiness/2026-06-29-header-nav-tail-wrap.md",
+      "sha256": "4d746d1f68c2f789068ac32cad4f06cd0898f9efbabcc6b965bcf4800c6151ab"
+    },
+    {
+      "binary": false,
+      "bytes": 1108,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 24,
+      "path": "docs/ux-readiness/2026-06-29-header-nav-wrap.md",
+      "sha256": "38d68f4d79801d57e8f4b13628661b6dd37cbc536e87032e0c999943b48a9998"
+    },
+    {
+      "binary": false,
+      "bytes": 961,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 20,
+      "path": "docs/ux-readiness/2026-06-29-help-menu-focus-restore.md",
+      "sha256": "0adfb9cb17c4289aaf5bc0fc1fbafb15dfe77ef8667dce92759a3d9ca5589519"
+    },
+    {
+      "binary": false,
+      "bytes": 1183,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 22,
+      "path": "docs/ux-readiness/2026-06-29-loading-status-semantics.md",
+      "sha256": "778b472dec6ee1746c9be3874d250e65821d4c640f239fe9a59c8ee989f53100"
+    },
+    {
+      "binary": false,
+      "bytes": 1903,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 34,
+      "path": "docs/ux-readiness/2026-06-29-local-data-export.md",
+      "sha256": "c78ba1199b4b4ddaf74bc13a38c784572d50009680fb9a402550f9d10791c1e4"
+    },
+    {
+      "binary": false,
+      "bytes": 2577,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 35,
+      "path": "docs/ux-readiness/2026-06-29-local-packaging-determinism.md",
+      "sha256": "c430c00ee8c0e309ea1c132a69b8c21193c5ba6e39113dbfd072b6da076b109b"
+    },
+    {
+      "binary": false,
+      "bytes": 1239,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 21,
+      "path": "docs/ux-readiness/2026-06-29-modal-focus-trap.md",
+      "sha256": "83193ef4ca64c6d797b4586dda20c44a136fa93e9ee9e43d03f698cead0216da"
+    },
+    {
+      "binary": false,
+      "bytes": 1117,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 23,
+      "path": "docs/ux-readiness/2026-06-29-modal-initial-focus.md",
+      "sha256": "59fc3cff65e8e0b6a015c785d4cb2e67a2eefeabc4b4e6965edea9d23a68f471"
+    },
+    {
+      "binary": false,
+      "bytes": 1050,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 26,
+      "path": "docs/ux-readiness/2026-06-29-planning-row-action-labels.md",
+      "sha256": "e74572ab29b9fc37cf800e179d59ccb3284234eeffcc55e8bf5bfc1dc25d1014"
+    },
+    {
+      "binary": false,
+      "bytes": 904,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 19,
+      "path": "docs/ux-readiness/2026-06-29-settings-connector-action-labels.md",
+      "sha256": "f1a972d5ea3e88534414b692656afe0d0cba436113352b0f618ea43d9c6b3acd"
+    },
+    {
+      "binary": false,
+      "bytes": 1185,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 20,
+      "path": "docs/ux-readiness/2026-06-29-settings-modal-escape-dismissal.md",
+      "sha256": "57f26a80d7e06d8278005f9b2474c2b960fc95495c3cd851982ab70b25164d34"
+    },
+    {
+      "binary": false,
+      "bytes": 992,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 20,
+      "path": "docs/ux-readiness/2026-06-29-settings-update-button-titles.md",
+      "sha256": "93f4f416995d9dd7f4e1b2a2379469398a7dba9db94e0134c7de70be9f1c908f"
+    },
+    {
+      "binary": false,
+      "bytes": 1110,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 20,
+      "path": "docs/ux-readiness/2026-06-29-source-preview-modal-escape-dismissal.md",
+      "sha256": "f47ed217137782008dc14ed799ba9ee0c585130da81e16170ff23e9c42b39d44"
+    },
+    {
+      "binary": false,
+      "bytes": 723,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 18,
+      "path": "docs/ux-readiness/2026-06-29-source-row-action-labels.md",
+      "sha256": "ec679f8389f83adaf259aa750f70075583837cdf6e3c079d6285b23736596e6c"
+    },
+    {
+      "binary": false,
+      "bytes": 650,
+      "family": "prose",
+      "language": "Markdown",
+      "lines": 18,
+      "path": "docs/ux-readiness/2026-06-29-today-reminder-edit-labels.md",
+      "sha256": "5f7dcae7d32c3e3905838f4285e161b9e46083086b64395ff555f6b478fdcd3c"
+    },
+    {
+      "binary": false,
+      "bytes": 415,
+      "family": "markup",
+      "language": "HTML",
+      "lines": 14,
+      "path": "index.html",
+      "sha256": "1c6b09e02fd8c32a12989f54787d72670ac488fc0c23520713668d78229a9314"
+    },
+    {
+      "binary": false,
+      "bytes": 1333,
+      "family": "config",
+      "language": "JSON",
+      "lines": 36,
+      "path": "package.json",
+      "sha256": "86fad36d6f0a834df716816da7de9c9407a193a2bd27bef5297480a6e56e70d1"
+    },
+    {
+      "binary": true,
+      "bytes": 2213158,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "public/assets/desk-brief-hero.png",
+      "sha256": "3541b30c5bd07bfd185399b9686a4606b9d82a6839eca06d220e981d8abf5a52"
+    },
+    {
+      "binary": true,
+      "bytes": 76373,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "public/assets/logo.png",
+      "sha256": "0d4202ed1a90d4fd19d7a13cc34ddd083a90ebb3be58155a862edb37633aefe9"
+    },
+    {
+      "binary": true,
+      "bytes": 76373,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "public/assets/pillar-brief-app-icon-512.png",
+      "sha256": "0d4202ed1a90d4fd19d7a13cc34ddd083a90ebb3be58155a862edb37633aefe9"
+    },
+    {
+      "binary": true,
+      "bytes": 76373,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "public/assets/pillar-brief-app-icon.png",
+      "sha256": "0d4202ed1a90d4fd19d7a13cc34ddd083a90ebb3be58155a862edb37633aefe9"
+    },
+    {
+      "binary": false,
+      "bytes": 1932,
+      "family": null,
+      "language": null,
+      "lines": 31,
+      "path": "public/assets/pillar-brief-app-logo.svg",
+      "sha256": "ef2480b20b586ad768539cc3ddd892c285e92fea66948ad36c66c2063687bc2a"
+    },
+    {
+      "binary": true,
+      "bytes": 1022940,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "public/assets/pillar-brief-logo-light.png",
+      "sha256": "69ad896a12cea62f8146f79039ee76ca17c015b113824a7c38293f1a90fca229"
+    },
+    {
+      "binary": false,
+      "bytes": 1126,
+      "family": null,
+      "language": null,
+      "lines": 20,
+      "path": "public/assets/pillar-brief-mark.svg",
+      "sha256": "0c9a5faa2e61baa32e432471e2caf6eb7ef20e6a8d070e2937a4d47b3e3d0576"
+    },
+    {
+      "binary": true,
+      "bytes": 253091,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "public/assets/pillar-brief-wordmark-pillar.png",
+      "sha256": "a16bbff2616e1bd334bf2a11688f4abe4460907c742fbf4773fe3c3b5660dde7"
+    },
+    {
+      "binary": true,
+      "bytes": 1164584,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "public/assets/pillar-time-app-icon-1024.png",
+      "sha256": "3288a2f2652c7baa23b2dd30168fcdb5fefa85855e73ddf6b23244e4f13e7a94"
+    },
+    {
+      "binary": true,
+      "bytes": 279756,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "public/assets/pillar-time-app-icon.png",
+      "sha256": "ee5f222a9f54d4a5b321472fdb3b50b40a275fe21f00b3d5093518445e1f7492"
+    },
+    {
+      "binary": false,
+      "bytes": 2052,
+      "family": null,
+      "language": null,
+      "lines": 32,
+      "path": "public/assets/readme-logo-banner.svg",
+      "sha256": "047d75b8aa567f49ea13508f85b9faec63be0ce2de2ef6c4b4f6e038926b173a"
+    },
+    {
+      "binary": true,
+      "bytes": 8656,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "public/assets/ta-logo.png",
+      "sha256": "5d0da1dd90268c21a6cfc099da9628e5ad34b711309842e271e89ef74807760f"
+    },
+    {
+      "binary": true,
+      "bytes": 279756,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "public/favicon.png",
+      "sha256": "ee5f222a9f54d4a5b321472fdb3b50b40a275fe21f00b3d5093518445e1f7492"
+    },
+    {
+      "binary": false,
+      "bytes": 575,
+      "family": null,
+      "language": null,
+      "lines": 9,
+      "path": "public/favicon.svg",
+      "sha256": "a0e39ed5af797a68bdb792766c1c0b3dbc82656a1374a94d7b40d6e5b3497fcd"
+    },
+    {
+      "binary": false,
+      "bytes": 346,
+      "family": "code",
+      "language": "JavaScript",
+      "lines": 9,
+      "path": "scripts/assert-node-runtime.mjs",
+      "sha256": "343758fcdca9c8ec7ec4a18a778e58ea115c88e392ff6e36bb0b73f9d71a6bee"
+    },
+    {
+      "binary": false,
+      "bytes": 4190,
+      "family": "code",
+      "language": "JavaScript",
+      "lines": 121,
+      "path": "scripts/generate-tray-template-icon.mjs",
+      "sha256": "3970ce6a7edeff3902c5feaa22f49cb49d8f12d016418f1c7489cb1700d986f6"
+    },
+    {
+      "binary": false,
+      "bytes": 1675,
+      "family": "code",
+      "language": "JavaScript",
+      "lines": 47,
+      "path": "scripts/generate-updater-manifest.mjs",
+      "sha256": "590ab3a22f4c92e46927e7774e057198dcc4728ade1ac36dc270b88b41f7f93e"
+    },
+    {
+      "binary": false,
+      "bytes": 11117,
+      "family": "code",
+      "language": "JavaScript",
+      "lines": 288,
+      "path": "scripts/prepare-tauri-sidecar.mjs",
+      "sha256": "dc5cfe791af171a3146281bcd8b5adce08271f45c10380a5519f194a3d7dc9db"
+    },
+    {
+      "binary": false,
+      "bytes": 1593,
+      "family": "code",
+      "language": "JavaScript",
+      "lines": 39,
+      "path": "scripts/sign-local-macos-app.mjs",
+      "sha256": "396109f4434a5eea135c574a281ed6d2a92551ed6bd57882dd1e9af80ae99a58"
+    },
+    {
+      "binary": false,
+      "bytes": 2054,
+      "family": "code",
+      "language": "JavaScript",
+      "lines": 40,
+      "path": "scripts/validate-updater-manifest.mjs",
+      "sha256": "0c73b0befa078f92ad32efc10a8bd3d6e0123f4d502b4655d4185a59b37e7cae"
+    },
+    {
+      "binary": false,
+      "bytes": 452519,
+      "family": "code",
+      "language": "JavaScript",
+      "lines": 8551,
+      "path": "server/index.js",
+      "sha256": "ee2b45e84a97d4cf5e30c169851636c6b7b106bfdf7badd7db495d2e143e790d"
+    },
+    {
+      "binary": false,
+      "bytes": 9545,
+      "family": "code",
+      "language": "JavaScript",
+      "lines": 275,
+      "path": "server/linearClient.js",
+      "sha256": "5cdc2cd2525d23f49f6eff7770ef75253b1e513f3e49e53b64ec7c7911d0eb6d"
+    },
+    {
+      "binary": false,
+      "bytes": 21631,
+      "family": "code",
+      "language": "JavaScript",
+      "lines": 408,
+      "path": "server/timeEngine.js",
+      "sha256": "3a500761edd83b694796dff26ab11840e7ba17d453212762c6d447075253c500"
+    },
+    {
+      "binary": false,
+      "bytes": 8200,
+      "family": "code",
+      "language": "JavaScript",
+      "lines": 186,
+      "path": "server/trustedContext.js",
+      "sha256": "0e6927fab91fb6c865fd4247f8eebd6fade6126cfdb0b0b24b20fcdaa069a380"
+    },
+    {
+      "binary": false,
+      "bytes": 699,
+      "family": "config",
+      "language": "TOML",
+      "lines": 29,
+      "path": "src-tauri/Cargo.toml",
+      "sha256": "d657bbaefbe258968f06498a3e1a9b22aba11462ab6f1f4b098d982a278fc09c"
+    },
+    {
+      "binary": false,
+      "bytes": 315,
+      "family": null,
+      "language": null,
+      "lines": 8,
+      "path": "src-tauri/Info.plist",
+      "sha256": "ba017e19554cc9e667da688b654f03483ac340b5a74e521253828370e11446eb"
+    },
+    {
+      "binary": false,
+      "bytes": 39,
+      "family": "code",
+      "language": "Rust",
+      "lines": 3,
+      "path": "src-tauri/build.rs",
+      "sha256": "487059eaf8a947b80f20a9aacac038a5047b2ad69d2401b827376c67d6fe847f"
+    },
+    {
+      "binary": false,
+      "bytes": 394,
+      "family": "config",
+      "language": "JSON",
+      "lines": 10,
+      "path": "src-tauri/capabilities/default.json",
+      "sha256": "1acf3d454c96ea168fd2ad112f0543c0d246088d2f57cd7ff94d78a96fdda831"
+    },
+    {
+      "binary": false,
+      "bytes": 399,
+      "family": null,
+      "language": null,
+      "lines": 11,
+      "path": "src-tauri/entitlements.plist",
+      "sha256": "52428f89e45cf044f5ab8acd353ae55b95800b98e42e2649255a580a937bac63"
+    },
+    {
+      "binary": false,
+      "bytes": 77017,
+      "family": "config",
+      "language": "JSON",
+      "lines": 1,
+      "path": "src-tauri/gen/schemas/acl-manifests.json",
+      "sha256": "5ac33d8b158a1cb0a0ea62a8428d8e1ae488e1286f98a1082de27d1f01c03cc0"
+    },
+    {
+      "binary": false,
+      "bytes": 349,
+      "family": "config",
+      "language": "JSON",
+      "lines": 1,
+      "path": "src-tauri/gen/schemas/capabilities.json",
+      "sha256": "3d2911ac0182b76d19d367b2d673686f8af01179f4a03fa4aedf30c423fa32d6"
+    },
+    {
+      "binary": false,
+      "bytes": 134491,
+      "family": "config",
+      "language": "JSON",
+      "lines": 2616,
+      "path": "src-tauri/gen/schemas/desktop-schema.json",
+      "sha256": "07586fa4d52f387f519558282f37baef7fb53159af6a6073c97081aea0be718f"
+    },
+    {
+      "binary": false,
+      "bytes": 134491,
+      "family": "config",
+      "language": "JSON",
+      "lines": 2616,
+      "path": "src-tauri/gen/schemas/macOS-schema.json",
+      "sha256": "07586fa4d52f387f519558282f37baef7fb53159af6a6073c97081aea0be718f"
+    },
+    {
+      "binary": true,
+      "bytes": 21900,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/128x128.png",
+      "sha256": "5207b473fcf03a4b9f3a999f1807c0a7cbd97c5b86d44613ca15592043de4e47"
+    },
+    {
+      "binary": true,
+      "bytes": 70702,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/128x128@2x.png",
+      "sha256": "105bc22addb2bc0f66169892ae556bc51a29c733a6f951f7ad31ce802981e7d5"
+    },
+    {
+      "binary": true,
+      "bytes": 2412,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/32x32.png",
+      "sha256": "8b1c3350547d5b7d4c5b7de2463b95f28495c5a7f4d9bfbd7c8516d7f580f13a"
+    },
+    {
+      "binary": true,
+      "bytes": 7072,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/64x64.png",
+      "sha256": "73043717784795187522682a812e99a93d858fb98e731d563d3a35d97433c078"
+    },
+    {
+      "binary": true,
+      "bytes": 16276,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/Square107x107Logo.png",
+      "sha256": "c545db92150b836e568c80d8e08edda04ef18e88205845ea0c75cf36a6b693f7"
+    },
+    {
+      "binary": true,
+      "bytes": 25935,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/Square142x142Logo.png",
+      "sha256": "8452cefa36e00cf76f89c11484a2347db9b71464556d1ab58189dcb1d2d28a46"
+    },
+    {
+      "binary": true,
+      "bytes": 28439,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/Square150x150Logo.png",
+      "sha256": "455bd86d89255f92cda01f8fab2e73878b6b81b673609bc294aa8b4f5ef4083f"
+    },
+    {
+      "binary": true,
+      "bytes": 84932,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/Square284x284Logo.png",
+      "sha256": "4d258d15034a56270f4f98d684b5401dacca004d6ef4ffaae46b225fe63c90b9"
+    },
+    {
+      "binary": true,
+      "bytes": 2176,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/Square30x30Logo.png",
+      "sha256": "6b7b89110e0995beca47235e9403cd5cd56aae12b4c4c9db556f11c104cb75ee"
+    },
+    {
+      "binary": true,
+      "bytes": 100220,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/Square310x310Logo.png",
+      "sha256": "f7f81cd80258c2c35cb527e936b4165019fcf1da83eece9114538cc4b9df1b7c"
+    },
+    {
+      "binary": true,
+      "bytes": 3896,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/Square44x44Logo.png",
+      "sha256": "453554baae595c3dd13f98e383a6ad24d5312c17d2120468ff467e87e3fa16b9"
+    },
+    {
+      "binary": true,
+      "bytes": 8266,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/Square71x71Logo.png",
+      "sha256": "f939ff1f924e9176db50c7b45943f817720beeb830c8fca984a9fec68947c1e8"
+    },
+    {
+      "binary": true,
+      "bytes": 12015,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/Square89x89Logo.png",
+      "sha256": "87a737212fbd48902f5c977c980b8b6ed5158b01d09161edcac18bd48b5408e8"
+    },
+    {
+      "binary": true,
+      "bytes": 4868,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/StoreLogo.png",
+      "sha256": "58cf5c1ab39347bb095845733920f32f99fb1264f181261a59b098131f757570"
+    },
+    {
+      "binary": false,
+      "bytes": 261,
+      "family": "config",
+      "language": "XML",
+      "lines": 5,
+      "path": "src-tauri/icons/android/mipmap-anydpi-v26/ic_launcher.xml",
+      "sha256": "760d4b8a06bf7163dd010c33ad2cac9e4a75fa0177afaba042f83e311eef0c3e"
+    },
+    {
+      "binary": true,
+      "bytes": 3937,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/android/mipmap-hdpi/ic_launcher.png",
+      "sha256": "990cf614a8a9523007ebcdbb01d62c1c14c26cc9df6ef2b32c2eb92e4b93bd42"
+    },
+    {
+      "binary": true,
+      "bytes": 32403,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/android/mipmap-hdpi/ic_launcher_foreground.png",
+      "sha256": "cb88aa61e81640a5dd75a7fe97e1d586465a5e6e125f95842f2e6dfb3633a424"
+    },
+    {
+      "binary": true,
+      "bytes": 3872,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/android/mipmap-hdpi/ic_launcher_round.png",
+      "sha256": "aef3edffa9b3b073ac3dbc85e46c47884cce3f02b0a964ab7dc53811f25a7c56"
+    },
+    {
+      "binary": true,
+      "bytes": 3836,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/android/mipmap-mdpi/ic_launcher.png",
+      "sha256": "0e15e414f54310658fa64c0e3505f4b8f6a5749d2bf2350789442841454eb2ec"
+    },
+    {
+      "binary": true,
+      "bytes": 16423,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/android/mipmap-mdpi/ic_launcher_foreground.png",
+      "sha256": "6a02d40cb8a35f23dcefd3416e04950c020b047529c9ce46fad872b77774e6a6"
+    },
+    {
+      "binary": true,
+      "bytes": 3789,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/android/mipmap-mdpi/ic_launcher_round.png",
+      "sha256": "9262e1c75f7b063bf2c378b06c98cb6eb59877150aacbd66490b77b0112a4d18"
+    },
+    {
+      "binary": true,
+      "bytes": 10923,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/android/mipmap-xhdpi/ic_launcher.png",
+      "sha256": "75315932971802e5de0669baae94835aceb6d3249e42e40f8c5c8ea47489eee8"
+    },
+    {
+      "binary": true,
+      "bytes": 52381,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/android/mipmap-xhdpi/ic_launcher_foreground.png",
+      "sha256": "f464210abd89c9eb17f5616b51b8f900eb2ee09b5c84d397388bfbedbebf8d29"
+    },
+    {
+      "binary": true,
+      "bytes": 11402,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/android/mipmap-xhdpi/ic_launcher_round.png",
+      "sha256": "857582f41da012dd4e0568078ffb25b3ccf8d55691e158cc54ddbc8eff7d9bb0"
+    },
+    {
+      "binary": true,
+      "bytes": 21161,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/android/mipmap-xxhdpi/ic_launcher.png",
+      "sha256": "2c7963800057f99b19227f5b015f6d7bad0c3415c43791257978e2583a18cf58"
+    },
+    {
+      "binary": true,
+      "bytes": 108792,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/android/mipmap-xxhdpi/ic_launcher_foreground.png",
+      "sha256": "87092f13b38a6cbb16af58b3c28e55eeeacd6eaff86573816e2393f59c5fe106"
+    },
+    {
+      "binary": true,
+      "bytes": 22180,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/android/mipmap-xxhdpi/ic_launcher_round.png",
+      "sha256": "d3813d05540dc4bb8f993922bb07939e30f3ed990d001b852595166982832525"
+    },
+    {
+      "binary": true,
+      "bytes": 33929,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/android/mipmap-xxxhdpi/ic_launcher.png",
+      "sha256": "3270596d551cdade0dbbb64a1d812f04f6386d8b41c5d225e83c14ef102af004"
+    },
+    {
+      "binary": true,
+      "bytes": 191922,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/android/mipmap-xxxhdpi/ic_launcher_foreground.png",
+      "sha256": "1a13f1fdf62d1521ed8a7195f8bec01048360fa60d9dd0ef8b55d04f83322838"
+    },
+    {
+      "binary": true,
+      "bytes": 35633,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/android/mipmap-xxxhdpi/ic_launcher_round.png",
+      "sha256": "48c3d1970324922b86dacc0f32b9a9f9e37521d40c0aac7b91abc6bcfb9844bf"
+    },
+    {
+      "binary": false,
+      "bytes": 115,
+      "family": "config",
+      "language": "XML",
+      "lines": 4,
+      "path": "src-tauri/icons/android/values/ic_launcher_background.xml",
+      "sha256": "0687336f0ccc6f7ee09c7c95110667c63b75931238df779a21af401fb864cd34"
+    },
+    {
+      "binary": true,
+      "bytes": 1853514,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/icon.icns",
+      "sha256": "1844fb5031540721cf77b156945dcf7cf57339d6ec59319fc0c28d1ff4b5fd9a"
+    },
+    {
+      "binary": true,
+      "bytes": 87572,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/icon.ico",
+      "sha256": "b780fb5a990b3b03051044501956208166ac449d18265a5faba201809ff9283d"
+    },
+    {
+      "binary": true,
+      "bytes": 14524,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/icon.iconset/icon_128x128.png",
+      "sha256": "92f0099d5dd5c20d4f2ac36f56d66bed748447eba0bab6bb508f513f580ecff8"
+    },
+    {
+      "binary": true,
+      "bytes": 33846,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/icon.iconset/icon_128x128@2x.png",
+      "sha256": "304e85326abf9a72268d4c750944b54b35ff6283c7e708c8601d4d2ca7123d61"
+    },
+    {
+      "binary": true,
+      "bytes": 801,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/icon.iconset/icon_16x16.png",
+      "sha256": "9fd0640aa55d7b8fdf8b16f5fb4dfff14443cfbc5e13efb29034c303e25314a3"
+    },
+    {
+      "binary": true,
+      "bytes": 2310,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/icon.iconset/icon_16x16@2x.png",
+      "sha256": "a0108b7d86857c0ca227ee211191b143d820e8795b04b73fcf90592a30915bab"
+    },
+    {
+      "binary": true,
+      "bytes": 33846,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/icon.iconset/icon_256x256.png",
+      "sha256": "304e85326abf9a72268d4c750944b54b35ff6283c7e708c8601d4d2ca7123d61"
+    },
+    {
+      "binary": true,
+      "bytes": 76373,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/icon.iconset/icon_256x256@2x.png",
+      "sha256": "0d4202ed1a90d4fd19d7a13cc34ddd083a90ebb3be58155a862edb37633aefe9"
+    },
+    {
+      "binary": true,
+      "bytes": 2310,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/icon.iconset/icon_32x32.png",
+      "sha256": "a0108b7d86857c0ca227ee211191b143d820e8795b04b73fcf90592a30915bab"
+    },
+    {
+      "binary": true,
+      "bytes": 5958,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/icon.iconset/icon_32x32@2x.png",
+      "sha256": "e4b8a50c518025ec383b03bcd3c2fcc3a3d35cc2e8b90e0d5e1494affe398a25"
+    },
+    {
+      "binary": true,
+      "bytes": 76373,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/icon.iconset/icon_512x512.png",
+      "sha256": "0d4202ed1a90d4fd19d7a13cc34ddd083a90ebb3be58155a862edb37633aefe9"
+    },
+    {
+      "binary": true,
+      "bytes": 59836,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/icon.iconset/icon_512x512@2x.png",
+      "sha256": "cc72f9397f561d82309722d88585be265f48b32322f791c6c4dbae2d2698c777"
+    },
+    {
+      "binary": true,
+      "bytes": 272070,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/icon.png",
+      "sha256": "88cd1d78da72b47317cd77aa62aee7fe83a3a3f1ced95d25c2de2a510fdc71de"
+    },
+    {
+      "binary": true,
+      "bytes": 1115,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/ios/AppIcon-20x20@1x.png",
+      "sha256": "09e2f0fe20986a836996273d1472b26d49cace676f83adacf082c80f89bd9eae"
+    },
+    {
+      "binary": true,
+      "bytes": 3217,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/ios/AppIcon-20x20@2x-1.png",
+      "sha256": "d6e73e7a953460bd1c33fee808b6f4b1eccdeb152bef176712074fe08d974382"
+    },
+    {
+      "binary": true,
+      "bytes": 3217,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/ios/AppIcon-20x20@2x.png",
+      "sha256": "d6e73e7a953460bd1c33fee808b6f4b1eccdeb152bef176712074fe08d974382"
+    },
+    {
+      "binary": true,
+      "bytes": 6134,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/ios/AppIcon-20x20@3x.png",
+      "sha256": "c3573d5da300f61169ae7b896b13710ac19c5f5d84b544aae0de0c4edfc8c521"
+    },
+    {
+      "binary": true,
+      "bytes": 1982,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/ios/AppIcon-29x29@1x.png",
+      "sha256": "46fd9612e917cfbc86ffc7674cac68b8f8efac902e595e82b244f59e1310d254"
+    },
+    {
+      "binary": true,
+      "bytes": 5856,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/ios/AppIcon-29x29@2x-1.png",
+      "sha256": "b6f42302cbca59f4f1b26b5f85d505fdf70d2400bd69b0dfc3df8f709a354e5e"
+    },
+    {
+      "binary": true,
+      "bytes": 5856,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/ios/AppIcon-29x29@2x.png",
+      "sha256": "b6f42302cbca59f4f1b26b5f85d505fdf70d2400bd69b0dfc3df8f709a354e5e"
+    },
+    {
+      "binary": true,
+      "bytes": 11209,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/ios/AppIcon-29x29@3x.png",
+      "sha256": "dad3b3a90590a325ec06cb4cf4b3d0fbc2eec6db48f5195f6bd27cba5fbd8113"
+    },
+    {
+      "binary": true,
+      "bytes": 3217,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/ios/AppIcon-40x40@1x.png",
+      "sha256": "d6e73e7a953460bd1c33fee808b6f4b1eccdeb152bef176712074fe08d974382"
+    },
+    {
+      "binary": true,
+      "bytes": 9766,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/ios/AppIcon-40x40@2x-1.png",
+      "sha256": "a9fd2ca523356954c0cccfcc027a8dccd3e74669112cefc2b9ba15a7e7576547"
+    },
+    {
+      "binary": true,
+      "bytes": 9766,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/ios/AppIcon-40x40@2x.png",
+      "sha256": "a9fd2ca523356954c0cccfcc027a8dccd3e74669112cefc2b9ba15a7e7576547"
+    },
+    {
+      "binary": true,
+      "bytes": 19170,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/ios/AppIcon-40x40@3x.png",
+      "sha256": "8e72500364254edc8c81fa5f2e17b34d96c7adf23c27c2e58d35f964a4e633e6"
+    },
+    {
+      "binary": true,
+      "bytes": 1134407,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/ios/AppIcon-512@2x.png",
+      "sha256": "e76326306bba238473d050d87f52b6900ea55a650add6b39a085ca6c0e7b7df2"
+    },
+    {
+      "binary": true,
+      "bytes": 19170,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/ios/AppIcon-60x60@2x.png",
+      "sha256": "8e72500364254edc8c81fa5f2e17b34d96c7adf23c27c2e58d35f964a4e633e6"
+    },
+    {
+      "binary": true,
+      "bytes": 38071,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/ios/AppIcon-60x60@3x.png",
+      "sha256": "d19cebc0ab39fd2f0a215dcf5db0f6f4f728eb8e4416c9481a000eb027b546da"
+    },
+    {
+      "binary": true,
+      "bytes": 9046,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/ios/AppIcon-76x76@1x.png",
+      "sha256": "5ecd0b5786983eec125348fb4742b45d969b5d11ad0812d6f6b57857a6d343e3"
+    },
+    {
+      "binary": true,
+      "bytes": 28549,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/ios/AppIcon-76x76@2x.png",
+      "sha256": "283f347ce504814eb51a7dd84a0c67c564456221ef3634379db02da6bd87659b"
+    },
+    {
+      "binary": true,
+      "bytes": 33392,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/ios/AppIcon-83.5x83.5@2x.png",
+      "sha256": "516196889950aa7804f94c80a713ae4d5b0f61233be32f3d006a8fdfe48741f6"
+    },
+    {
+      "binary": true,
+      "bytes": 899094,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/tray-template-imagegen-source.png",
+      "sha256": "2c85f82b82fc45e0734020b7007f3ee418180ce51fe5e3713bc740f2009fb32c"
+    },
+    {
+      "binary": true,
+      "bytes": 178,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/tray-template.png",
+      "sha256": "deb4357e2bf68b679214087a2468de4ba51e736a189c946f0e41b1fb6e5354eb"
+    },
+    {
+      "binary": true,
+      "bytes": 5184,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/tray-template.rgba",
+      "sha256": "2b9d85ef6a045b730dd4217a5d519cf94f051c574b056369e4851b5c2490ffc2"
+    },
+    {
+      "binary": false,
+      "bytes": 233,
+      "family": null,
+      "language": null,
+      "lines": 4,
+      "path": "src-tauri/icons/tray-template.svg",
+      "sha256": "fccb75451921f01eb38d41d3613a0c54753cbefb1c09781430f16ba51cdd7168"
+    },
+    {
+      "binary": true,
+      "bytes": 156,
+      "family": null,
+      "language": null,
+      "lines": null,
+      "path": "src-tauri/icons/tray-template@1x.png",
+      "sha256": "05603623ea79535a7b755e3e1395315e853e366999dd55a94d502b3f4ea40cf6"
+    },
+    {
+      "binary": false,
+      "bytes": 20150,
+      "family": "code",
+      "language": "Rust",
+      "lines": 553,
+      "path": "src-tauri/src/lib.rs",
+      "sha256": "8f05c6342cae6386550f5538fc49a337c8bac940434711509d78d357def9a7c7"
+    },
+    {
+      "binary": false,
+      "bytes": 41,
+      "family": "code",
+      "language": "Rust",
+      "lines": 3,
+      "path": "src-tauri/src/main.rs",
+      "sha256": "c478c039f5d43c94214637ea5950a04287590e82b1de6f5e1246bbb59eb9b1e4"
+    },
+    {
+      "binary": false,
+      "bytes": 1960,
+      "family": "config",
+      "language": "JSON",
+      "lines": 66,
+      "path": "src-tauri/tauri.conf.json",
+      "sha256": "19c35f41607b6c793ca88f8a3384df8c9c6f9122623e7ac7b20b05a47241c3ea"
+    },
+    {
+      "binary": false,
+      "bytes": 189,
+      "family": "config",
+      "language": "JSON",
+      "lines": 8,
+      "path": "src-tauri/tauri.windows.conf.json",
+      "sha256": "b443411dc77ed339a554aa4ae96fded2fc97ab07ff5e439c6266e805bc78fd3f"
+    },
+    {
+      "binary": false,
+      "bytes": 8763,
+      "family": "code",
+      "language": "JavaScript",
+      "lines": 244,
+      "path": "src/FeedbackWidget.jsx",
+      "sha256": "6fc2ebe9fe37487241483df8fa1eda89a976b1627e8bb8d705ff0e066933b980"
+    },
+    {
+      "binary": false,
+      "bytes": 1234,
+      "family": "code",
+      "language": "JavaScript",
+      "lines": 46,
+      "path": "src/desktopRuntime.js",
+      "sha256": "515c2fa353dd5dcb84e6e0528ebd43b872ebc1c4e349ec77f2a74692375b229f"
+    },
+    {
+      "binary": false,
+      "bytes": 1218,
+      "family": "code",
+      "language": "JavaScript",
+      "lines": 47,
+      "path": "src/feedbackClient.js",
+      "sha256": "8b5085edeeeb9fcbc11b2435e631e254ee7ad8d9188cd369af90a66863e6b896"
+    },
+    {
+      "binary": false,
+      "bytes": 351855,
+      "family": "code",
+      "language": "JavaScript",
+      "lines": 5541,
+      "path": "src/main.jsx",
+      "sha256": "c8a90498a4c2dc03e8ca764bd21fddbae56e952b2a719d65fe1a89ba70749299"
+    },
+    {
+      "binary": false,
+      "bytes": 67861,
+      "family": "markup",
+      "language": "CSS",
+      "lines": 3112,
+      "path": "src/styles.css",
+      "sha256": "22bfd1c585447ed8d7d8d483abb3861510b0a1cd76f5db523b70aa7ba5dfe5ee"
+    },
+    {
+      "binary": false,
+      "bytes": 6656,
+      "family": "code",
+      "language": "JavaScript",
+      "lines": 137,
+      "path": "tests/linearClient.test.js",
+      "sha256": "ae5a7ae59972554c2cd79e0074aae3bccaface889ba93d2bc4a20c9daee78aa8"
+    },
+    {
+      "binary": false,
+      "bytes": 118599,
+      "family": "code",
+      "language": "JavaScript",
+      "lines": 1139,
+      "path": "tests/runtimeSeparation.test.js",
+      "sha256": "9c19b752491d208f6508d2023004b6284ac8a1415ef1084fb8d91ee9f2fa7951"
+    },
+    {
+      "binary": false,
+      "bytes": 5803,
+      "family": "code",
+      "language": "JavaScript",
+      "lines": 110,
+      "path": "tests/timeEngine.test.js",
+      "sha256": "dc295b2d8cfb4bea880f2d8026b28ab494eae65d22616157aac517dd85e648bb"
+    },
+    {
+      "binary": false,
+      "bytes": 9810,
+      "family": "code",
+      "language": "JavaScript",
+      "lines": 303,
+      "path": "tests/trustedContext.test.js",
+      "sha256": "eb5f50ec1f017b6325b2d514f960f67e0aef668d50ac2d31a96d316158a7f54a"
+    },
+    {
+      "binary": false,
+      "bytes": 238,
+      "family": "code",
+      "language": "JavaScript",
+      "lines": 13,
+      "path": "vite.config.js",
+      "sha256": "54a3ab3fbb05023cef07760afeb5c4778957ed2a276cef6dca7c9b7657315d56"
+    }
+  ],
+  "fingerprint_scope": "included regular-file bytes, relative names, exclusions, errors, and policy; not a Git commit",
+  "git_ref_verified": false,
+  "languages": [
+    {
+      "expert_eligible": false,
+      "family": "prose",
+      "file_count": 173,
+      "lines": 7780,
+      "loc_band": "l",
+      "name": "Markdown",
+      "role": "support",
+      "sample_paths": [
+        "README.md",
+        "SECURITY.md",
+        "THIRD_PARTY_NOTICES.md",
+        "docs/RELEASING.md",
+        "docs/USER_MANUAL.md"
+      ]
+    },
+    {
+      "expert_eligible": true,
+      "family": "code",
+      "file_count": 19,
+      "lines": 17544,
+      "loc_band": "xl",
+      "name": "JavaScript",
+      "role": "product",
+      "sample_paths": [
+        "scripts/assert-node-runtime.mjs",
+        "scripts/generate-tray-template-icon.mjs",
+        "scripts/generate-updater-manifest.mjs",
+        "scripts/prepare-tauri-sidecar.mjs",
+        "scripts/sign-local-macos-app.mjs"
+      ]
+    },
+    {
+      "expert_eligible": false,
+      "family": "config",
+      "file_count": 8,
+      "lines": 5354,
+      "loc_band": "l",
+      "name": "JSON",
+      "role": "support",
+      "sample_paths": [
+        "package.json",
+        "src-tauri/capabilities/default.json",
+        "src-tauri/gen/schemas/acl-manifests.json",
+        "src-tauri/gen/schemas/capabilities.json",
+        "src-tauri/gen/schemas/desktop-schema.json"
+      ]
+    },
+    {
+      "expert_eligible": true,
+      "family": "code",
+      "file_count": 3,
+      "lines": 559,
+      "loc_band": "m",
+      "name": "Rust",
+      "role": "product",
+      "sample_paths": [
+        "src-tauri/build.rs",
+        "src-tauri/src/lib.rs",
+        "src-tauri/src/main.rs"
+      ]
+    },
+    {
+      "expert_eligible": false,
+      "family": "config",
+      "file_count": 3,
+      "lines": 363,
+      "loc_band": "m",
+      "name": "YAML",
+      "role": "support",
+      "sample_paths": [
+        ".github/workflows/macos-release.yml",
+        ".github/workflows/publish-updater-manifest.yml",
+        ".github/workflows/windows-build.yml"
+      ]
+    },
+    {
+      "expert_eligible": false,
+      "family": "config",
+      "file_count": 2,
+      "lines": 9,
+      "loc_band": "xs",
+      "name": "XML",
+      "role": "support",
+      "sample_paths": [
+        "src-tauri/icons/android/mipmap-anydpi-v26/ic_launcher.xml",
+        "src-tauri/icons/android/values/ic_launcher_background.xml"
+      ]
+    },
+    {
+      "expert_eligible": false,
+      "family": "markup",
+      "file_count": 1,
+      "lines": 3112,
+      "loc_band": "l",
+      "name": "CSS",
+      "role": "support",
+      "sample_paths": [
+        "src/styles.css"
+      ]
+    },
+    {
+      "expert_eligible": false,
+      "family": "markup",
+      "file_count": 1,
+      "lines": 14,
+      "loc_band": "xs",
+      "name": "HTML",
+      "role": "support",
+      "sample_paths": [
+        "index.html"
+      ]
+    },
+    {
+      "expert_eligible": false,
+      "family": "config",
+      "file_count": 1,
+      "lines": 29,
+      "loc_band": "xs",
+      "name": "TOML",
+      "role": "support",
+      "sample_paths": [
+        "src-tauri/Cargo.toml"
+      ]
+    }
+  ],
+  "omitted": [
+    {
+      "path": ".env.example",
+      "reason": "credential_like_name"
+    },
+    {
+      "path": ".git",
+      "reason": "metadata_vendor_or_generated_directory"
+    },
+    {
+      "path": ".npmrc",
+      "reason": "credential_like_name"
+    },
+    {
+      "path": "package-lock.json",
+      "reason": "generated_or_lockfile"
+    },
+    {
+      "path": "public/assets/generated",
+      "reason": "metadata_vendor_or_generated_directory"
+    },
+    {
+      "path": "src-tauri/Cargo.lock",
+      "reason": "generated_or_lockfile"
+    },
+    {
+      "path": "vendor",
+      "reason": "metadata_vendor_or_generated_directory"
+    }
+  ],
+  "policy": {
+    "classification": "filename/extension/shebang heuristic; expert eligibility requires domain review",
+    "credential_name_filter_is_secret_scanner": false,
+    "excluded_directories": [
+      ".aws",
+      ".azure",
+      ".cache",
+      ".git",
+      ".gnupg",
+      ".gradle",
+      ".idea",
+      ".kube",
+      ".next",
+      ".nuxt",
+      ".pnpm-store",
+      ".secrets",
+      ".ssh",
+      ".tox",
+      ".turbo",
+      ".venv",
+      ".vscode",
+      ".yarn",
+      "Carthage",
+      "Pods",
+      "__pycache__",
+      "bower_components",
+      "build",
+      "coverage",
+      "dist",
+      "generated",
+      "node_modules",
+      "out",
+      "secrets",
+      "target",
+      "third_party",
+      "vendor",
+      "venv"
+    ],
+    "gitignore_evaluated": false,
+    "links_followed": false,
+    "max_entries": 50000,
+    "max_file_bytes": 4194304,
+    "max_total_bytes": 134217728
+  },
+  "schema_version": "1.1.0",
+  "scope": ".",
+  "snapshot_fingerprint_sha256": "fc3341ff536dc9cf0c771b8f93f716164a8fb2daa1cf1f5f903feac3c5e7b764",
+  "source_kind": "bounded-local-snapshot"
+}

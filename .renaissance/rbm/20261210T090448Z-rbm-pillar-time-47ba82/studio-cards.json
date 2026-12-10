@@ -1,0 +1,144 @@
+{
+  "runId": "20261210T090448Z-rbm-pillar-time-47ba82",
+  "stage": "rbm",
+  "repo": "Transformation-Agency/pillar-time",
+  "skillVersion": "1.1.0",
+  "title": "Pillar Time is a private day desk",
+  "subtitle": "v0.2.8 already opens on Today; the shared executive office in the architecture note is not built.",
+  "aimQuote": "A stranger can test the purpose by entering one real obligation on Today, generating a day plan, and seeing proposals that stay put until a person approves them.",
+  "recommendation": "Attest that aim, then finish the personal desk: deliver desktop reminders and replace leftover Pillar Brief setup pages before any workspace-mode build.",
+  "strongestObjection": "The architecture document describes a multi-user operating system the implementation note and the database tables say this release does not claim.",
+  "generatedAt": "2026-12-10T09:12:00Z",
+  "cards": [
+    {
+      "id": "rbm-card-1",
+      "section": "overview",
+      "color": "green",
+      "badge": "AIM",
+      "title": "The purpose test is a day on Today",
+      "summary": "The README says the current build is Personal Desktop Mode. The user manual's fast path is Today, a generated day plan, Today's Three, and an approval before calendar changes go out.",
+      "bullets": [
+        "Pinned product commit is main at v0.2.8, and the tree was clean when it was bound.",
+        "The aim sentence is drafted and still needs a person to attest it."
+      ],
+      "evidence": ["README.md", "docs/USER_MANUAL.md", ".renaissance/rbm/20261210T090448Z-rbm-pillar-time-47ba82/12-aim.md"]
+    },
+    {
+      "id": "rbm-card-2",
+      "section": "findings",
+      "color": "green",
+      "badge": "DESK",
+      "title": "The local desk already has rooms",
+      "summary": "The app shell lists Today, Planner, Reminders, Reviews, meetings, Linear, trusted context, and approvals. SQLite tables for those local records are created in the backend.",
+      "bullets": [
+        "Tauri product name is Pillar Time 0.2.8, with a local backend on port 42818.",
+        "Inventory hashed 294 files and reported zero read errors."
+      ],
+      "evidence": ["src/main.jsx", "server/index.js", "src-tauri/tauri.conf.json", ".renaissance/rbm/20261210T090448Z-rbm-pillar-time-47ba82/02-inventory.md"]
+    },
+    {
+      "id": "rbm-card-3",
+      "section": "findings",
+      "color": "red",
+      "badge": "GAP",
+      "title": "The big operating-system drawing is ahead of the code",
+      "summary": "The architecture file specifies assistants, a policy engine, and a ten-step loop across mail, chat, and files. The implementation note says workspace mode and that connector breadth are not claimed.",
+      "bullets": [
+        "No policy, workspace, delegation, people, or trip tables were found in the server migration.",
+        "Calling v0.2.8 the finished executive operating system contradicts the project's own implementation note."
+      ],
+      "evidence": ["docs/executive-operating-system.md", "docs/pillar-time-implementation.md", "server/index.js"]
+    },
+    {
+      "id": "rbm-card-4",
+      "section": "risks",
+      "color": "red",
+      "badge": "TRAP",
+      "title": "Reminders skip, and some pages still say Pillar Brief",
+      "summary": "A due desktop reminder is stored as skipped until notification wiring exists. The security policy and the setup guide still introduce Pillar Brief.",
+      "bullets": [
+        "The skip reason is written in the reminder scheduler.",
+        "An operator can follow the old product's setup steps by mistake."
+      ],
+      "evidence": ["server/index.js", "SECURITY.md", "docs/setup-guide.md"]
+    },
+    {
+      "id": "rbm-card-5",
+      "section": "choices",
+      "color": "amber",
+      "badge": "ATTEST",
+      "title": "A person has to accept the aim",
+      "summary": "The purpose-test sentence is an agent draft. This run does not ratify it, and it does not treat agent agreement as a human signature.",
+      "bullets": [
+        "Accept, narrow, or replace the sentence in the aim page.",
+        "Tests and the live UI were not run, so attestation cannot lean on a green suite."
+      ],
+      "evidence": [".renaissance/rbm/20261210T090448Z-rbm-pillar-time-47ba82/12-aim.md", ".renaissance/rbm/20261210T090448Z-rbm-pillar-time-47ba82/09-run-report.md"]
+    },
+    {
+      "id": "rbm-card-6",
+      "section": "choices",
+      "color": "amber",
+      "badge": "FORK",
+      "title": "Choose the desk or the shared office",
+      "summary": "Finishing notifications and the old-name pages completes the product the manual already teaches. Starting workspace mode builds rooms the schema does not have.",
+      "bullets": [
+        "Daily commitments are titles for a date, not the architecture's full commitment lifecycle.",
+        "Default calendar ids are hardcoded; this ledger does not repeat the addresses."
+      ],
+      "evidence": ["server/timeEngine.js", "server/index.js", ".renaissance/rbm/20261210T090448Z-rbm-pillar-time-47ba82/14-when-done.md"]
+    },
+    {
+      "id": "rbm-card-7",
+      "section": "plan",
+      "color": "blue",
+      "badge": "DONE",
+      "title": "Done means the same desk, finished",
+      "summary": "Completion of this release is the local app opening on Today, with real reminder delivery, Pillar Time named on the setup pages, and external writes still waiting for a yes.",
+      "bullets": [
+        "The shared office stays a labeled later mode.",
+        "Separate architect, operator, historian, and child letters were not written; one combined letter was."
+      ],
+      "evidence": [".renaissance/rbm/20261210T090448Z-rbm-pillar-time-47ba82/14-when-done.md", "docs/USER_MANUAL.md"]
+    },
+    {
+      "id": "rbm-card-8",
+      "section": "plan",
+      "color": "blue",
+      "badge": "NEXT",
+      "title": "Smallest build after a yes",
+      "summary": "If the aim stands, the next product change is the skipped desktop notification path and the Pillar Brief wording in security and setup. This research run does not make that change.",
+      "bullets": [
+        "Approval execution already covers calendar blocks and Linear create, update, and comment.",
+        "Other approval actions are rejected as unsupported."
+      ],
+      "evidence": ["server/index.js", "docs/pillar-time-implementation.md"]
+    },
+    {
+      "id": "rbm-card-9",
+      "section": "handoff",
+      "color": "violet",
+      "badge": "GATES",
+      "title": "What was checked, and what was not",
+      "summary": "Source identity, a deterministic inventory, and a sanctum reading ran. The test script, the packaged app, and live connector accounts did not.",
+      "bullets": [
+        "Inventory left vendor, lockfiles, and credential-like filenames out on purpose.",
+        "The seal hashes the ledger. It is not a signature and not a passing test."
+      ],
+      "evidence": [".renaissance/rbm/20261210T090448Z-rbm-pillar-time-47ba82/02-inventory.md", ".renaissance/rbm/20261210T090448Z-rbm-pillar-time-47ba82/01-source.md", ".renaissance/rbm/20261210T090448Z-rbm-pillar-time-47ba82/09-run-report.md"]
+    },
+    {
+      "id": "rbm-card-10",
+      "section": "risks",
+      "color": "violet",
+      "badge": "CATCH",
+      "title": "A narrow approval gate is not a policy engine",
+      "summary": "The backend can execute an approved calendar or Linear action. That contradicts both 'nothing can be executed' and 'the general policy engine is done.'",
+      "bullets": [
+        "The implementation note still lists typed external action execution as not yet implemented.",
+        "The handler that exists is a short allow-list, not the architecture's policy book."
+      ],
+      "evidence": ["server/index.js", "docs/pillar-time-implementation.md", "docs/executive-operating-system.md"]
+    }
+  ]
+}
