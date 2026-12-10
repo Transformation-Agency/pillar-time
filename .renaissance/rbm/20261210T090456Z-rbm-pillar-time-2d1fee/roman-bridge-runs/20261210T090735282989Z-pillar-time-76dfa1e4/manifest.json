@@ -1,0 +1,136 @@
+{
+  "attestation": "None; structural hashes only, not semantic verification or a human signature",
+  "files": [
+    {
+      "bytes": 1889,
+      "path": "00-intake.md",
+      "sha256": "cc9bc07b9d04097121da30d7b484543887f73c4f1a6dd7f257fc0c3211b659e8"
+    },
+    {
+      "bytes": 2435,
+      "path": "00b-preflight.md",
+      "sha256": "5c971bb38529b013d4899ac4694a25591fa281c5775ce5632ce9f2cd0060cd1b"
+    },
+    {
+      "bytes": 1014,
+      "path": "01-source.md",
+      "sha256": "cac6588613b8ee3fc2c77fee6e6254644df07e17dac4bfe80367d1602839fa97"
+    },
+    {
+      "bytes": 85988,
+      "path": "02-inventory.json",
+      "sha256": "d387f82ea0434d2a2cd4660bde6fae604dc765367ef9e8817bbb47922e15c101"
+    },
+    {
+      "bytes": 1263,
+      "path": "02-inventory.md",
+      "sha256": "613766fe0d931c05e8030ab3ad77e35a07e07599f1f6255ec96155d1433891a7"
+    },
+    {
+      "bytes": 4482,
+      "path": "03-context-pack.md",
+      "sha256": "0c7aa61cc39dc30013341b98a48e4571003387a87abf5731a009acdd410ccb38"
+    },
+    {
+      "bytes": 4826,
+      "path": "03-ecosystem.md",
+      "sha256": "36843ce66ffbcb79c48bce9ecd29ebeb28a382648d784abfbbc2df2f83adcc30"
+    },
+    {
+      "bytes": 7073,
+      "path": "04-seat.md",
+      "sha256": "1badea98be7f41362d9c9abbf560c804b1086e37afbab6fbaf619746654cfca8"
+    },
+    {
+      "bytes": 4736,
+      "path": "08-canon.md",
+      "sha256": "8faf3d70f0b974c104b04cdaa90236736a798cfa438be78382ac0d902cc09d1b"
+    },
+    {
+      "bytes": 1607,
+      "path": "08b-story.md",
+      "sha256": "301ab52adf4080be360169524dc9a6c598e7bc827ddd69c1db7c15ee6b7c4223"
+    },
+    {
+      "bytes": 3663,
+      "path": "09-run-report.md",
+      "sha256": "f01c6e0ddb7afa22a8511d7b8c8a6522e423eea8a1348474071a0e4447810905"
+    },
+    {
+      "bytes": 1067,
+      "path": "10-publish.md",
+      "sha256": "95c652b37ffc18ccaee017c87265ec32d34c8a0d4b6d370c802872b149cb32d7"
+    },
+    {
+      "bytes": 854,
+      "path": "12-aim.md",
+      "sha256": "81c57ce6dd6e96a6486f6cb1363e29b943a623529dd551181d224407b32f4a37"
+    },
+    {
+      "bytes": 3224,
+      "path": "14-when-done.md",
+      "sha256": "aa7710754b5778dc8d4495fe3206c08a0666935cb12cc638bee9dfdb5f635879"
+    },
+    {
+      "bytes": 1912,
+      "path": "15-handoff.md",
+      "sha256": "0275943e01f221e068490c58d1c7410ef534f976fbef009427282f130aaf1b21"
+    },
+    {
+      "bytes": 3158,
+      "path": "evidence-index.md",
+      "sha256": "ad97fc6a9307a16c80167a893073071d3fb6c0bf92ffeb9256c2622a3721f5ec"
+    },
+    {
+      "bytes": 1524,
+      "path": "gates/G0.md",
+      "sha256": "f2fa79e6ce60dec42e925a9bbbb21bd089954413f9380daa755db3075ac13816"
+    },
+    {
+      "bytes": 1430,
+      "path": "gates/G1.md",
+      "sha256": "66347596cc32421a1780d0a7e6624a6e96f044227dba9fc0b18dc08988dbfd0f"
+    },
+    {
+      "bytes": 1422,
+      "path": "gates/G2.md",
+      "sha256": "fd945e87649214a8c334c8bb7efa9120a21670ecddcb16798b64dd6d05716385"
+    },
+    {
+      "bytes": 1513,
+      "path": "gates/G3.md",
+      "sha256": "f71fcd93a2452f7c7b7f1cc3af08809907485561732d799153a8440ffd7fd2bd"
+    },
+    {
+      "bytes": 1402,
+      "path": "gates/G4.md",
+      "sha256": "dc1f755e3a71db149acdedd435557a64ad253eb728cdd19d8cafff9228c1d7ab"
+    },
+    {
+      "bytes": 1153,
+      "path": "gates/G5.md",
+      "sha256": "f440675b944925ead8fad316f87e20769ef531cbef10f92aa8f147eebee7a94c"
+    },
+    {
+      "bytes": 1278,
+      "path": "gates/G6.md",
+      "sha256": "51810b1a09082e417ddadda3c14f7ec9c2e354384ca90a4326eb224b33333ead"
+    },
+    {
+      "bytes": 1379,
+      "path": "gates/G7.md",
+      "sha256": "1909d354af52ebbfc6fba51d70108029c376f0767b0914336ba4c41fada7e7d9"
+    },
+    {
+      "bytes": 1573,
+      "path": "gates/G8.md",
+      "sha256": "4e0f6f674cd765080c8ac70ede6fcc1b4036e9f77d95cb51950fbc2ef07249c9"
+    },
+    {
+      "bytes": 194,
+      "path": "run.json",
+      "sha256": "5d8fccd376ab0a0f850868d2d615fd8b0f02bff4232ae5051cdb75d657010804"
+    }
+  ],
+  "schema_version": "1.1.0"
+}
