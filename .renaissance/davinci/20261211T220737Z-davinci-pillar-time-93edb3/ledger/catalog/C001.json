@@ -1,0 +1,9 @@
+{
+  "bytes": 10838,
+  "id": "C001",
+  "kind": "reference",
+  "path": "artifacts/studio/studio-cards.json",
+  "privacy": "publishable_derivative",
+  "schema": "davinci.record.v3",
+  "sha256": "e775cf59bf372200a61d8291e166ff663fe19eafad7501ba0eea2c1011ffe5a6"
+}

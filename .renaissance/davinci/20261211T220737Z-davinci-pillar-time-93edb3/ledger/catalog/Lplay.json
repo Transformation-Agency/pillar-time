@@ -1,0 +1,9 @@
+{
+  "bytes": 745,
+  "id": "Lplay",
+  "kind": "reference",
+  "path": "artifacts/lenses/playmaker.json",
+  "privacy": "private",
+  "schema": "davinci.record.v3",
+  "sha256": "820578d0855d7b78da2084b29a4f0d265ffee92f373fb3cd49b8e106de26da0a"
+}

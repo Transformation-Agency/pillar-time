@@ -1,0 +1,31 @@
+{
+  "schema": "davinci.run-report.v1",
+  "dispatch_run_id": "20261211T220737Z-davinci-pillar-time-93edb3",
+  "writer_run_id": "bc-134e3724-e7e4-4ffa-863d-2f2b6ee114e7",
+  "target": "Transformation-Agency/pillar-time",
+  "source_identity": {
+    "kind": "git_commit",
+    "value": "61e576afec97d07a1601ae10166a6d5bc16f602f"
+  },
+  "inventory_fingerprint": "fc3341ff536dc9cf0c771b8f93f716164a8fb2daa1cf1f5f903feac3c5e7b764",
+  "brief_id": "B001",
+  "brief_sha256": "04744755a0c35fd12f13269d31d6508ca444e4d20a01a3e656a5564eee11310c",
+  "ready_as": "discussion_packet",
+  "implementation_authorized": false,
+  "experiment_status": "NOT_TESTED",
+  "review_execution": "sequential_fallback_preparatory_only",
+  "rbm_candidates": [
+    {
+      "run_id": "20261210T090448Z-rbm-pillar-time-47ba82",
+      "validation": "ok",
+      "manifest_sha256": "7cb38cc0c48fbd86a9064b9b814165f93a5c0ba8e1939a569d5ee7f8a440311f",
+      "pull_request": 171
+    },
+    {
+      "run_id": "20261210T090735282989Z-pillar-time-76dfa1e4",
+      "validation": "ok",
+      "manifest_sha256": "7a3f118fabb767b09df13ff756eeec5aeb96b4605cda54ddd9270ba90809b16a",
+      "pull_request": 170
+    }
+  ]
+}

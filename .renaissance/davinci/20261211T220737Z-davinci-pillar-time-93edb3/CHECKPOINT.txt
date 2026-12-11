@@ -1,0 +1,8 @@
+checkpoint_sha256: 1429ac96369a59ea52a01116a57a0e82882b4ca3df628a6d30f6c511fe7d27e9
+ledger_run_id: 20261211T221357069912Z-ed1b6cdf86
+ledger_path: .renaissance/davinci/20261211T220737Z-davinci-pillar-time-93edb3/ledger
+stage: blocked
+ready_as: discussion_packet
+implementation_authorized: false
+experiment_status: NOT_TESTED
+assurance: structural change detection only; not a human signature and not permission to build

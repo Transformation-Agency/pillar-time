@@ -1,0 +1,9 @@
+{
+  "bytes": 85988,
+  "id": "I001",
+  "kind": "inventory",
+  "path": "artifacts/inventory/02-inventory.json",
+  "privacy": "private",
+  "schema": "davinci.record.v3",
+  "sha256": "d387f82ea0434d2a2cd4660bde6fae604dc765367ef9e8817bbb47922e15c101"
+}

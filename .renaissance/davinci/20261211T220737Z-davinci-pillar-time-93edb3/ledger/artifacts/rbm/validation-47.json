@@ -1,0 +1,165 @@
+{
+  "aim_path": "12-aim.md",
+  "assurance": "Internal packet coherence only; connector evidence and human authority must be verified separately.",
+  "files": [
+    {
+      "bytes": 2110,
+      "path": "00-intake.md",
+      "sha256": "355ed9da4a67852f85436bb6e4e47994d8bcd2d82f3312d33cf72b8695b4e170"
+    },
+    {
+      "bytes": 1805,
+      "path": "00b-preflight.md",
+      "sha256": "e69efed2bd3708be3708ee06ea04f992b12bb42425340f48b363b9953dbb13c6"
+    },
+    {
+      "bytes": 1483,
+      "path": "01-source.md",
+      "sha256": "2960af32dbb81bf2c4ea4b9c4b6a5e4e6ffad122a0210090c5958e3d92451fc4"
+    },
+    {
+      "bytes": 85988,
+      "path": "02-inventory.json",
+      "sha256": "d387f82ea0434d2a2cd4660bde6fae604dc765367ef9e8817bbb47922e15c101"
+    },
+    {
+      "bytes": 1263,
+      "path": "02-inventory.md",
+      "sha256": "613766fe0d931c05e8030ab3ad77e35a07e07599f1f6255ec96155d1433891a7"
+    },
+    {
+      "bytes": 6512,
+      "path": "03-context-pack.md",
+      "sha256": "4a315bb71a7eb6fadf4c8cbc74d8391db66d2c050ff7de8275e9a8c4cb60332c"
+    },
+    {
+      "bytes": 6140,
+      "path": "03-ecosystem.md",
+      "sha256": "e2ff2a1794babbf4c63279f03d3f1f8d3732aef9392065b68afd3f8e8b1ca027"
+    },
+    {
+      "bytes": 8091,
+      "path": "04-seat.md",
+      "sha256": "d2a07711e96273690a1709c50543bb0fa01e4056e54302b19bb20037c8b0dde3"
+    },
+    {
+      "bytes": 4475,
+      "path": "08-canon.md",
+      "sha256": "cdbcfb8fc117b1543ce45a299e1ccdd0c8a1f8dc215c561cb5047e087fcba63a"
+    },
+    {
+      "bytes": 1647,
+      "path": "08b-story.md",
+      "sha256": "cdb214fba421623b0c6fba6227a12acf03b8922be3e319dfb6f68d8d3f6bb3f6"
+    },
+    {
+      "bytes": 3860,
+      "path": "09-run-report.md",
+      "sha256": "8825954adbba1473e76394f2416251f98a6663272467f6d909460f06002a33a3"
+    },
+    {
+      "bytes": 900,
+      "path": "10-publish.md",
+      "sha256": "1b28bbfecadde961a1760f75306f2f51bf2b0e725db3cc64c9e5b3560afe1ca9"
+    },
+    {
+      "bytes": 717,
+      "path": "12-aim.md",
+      "sha256": "2f1f4786c5a8771e44d4a10a7e20affe714a7d9b6504b997148db839e700d6c1"
+    },
+    {
+      "bytes": 3312,
+      "path": "14-when-done.md",
+      "sha256": "ec42c7252dc73b6bcfaeb4710246cc94659692410f349c3922f474e3385c39b5"
+    },
+    {
+      "bytes": 2126,
+      "path": "15-handoff.md",
+      "sha256": "afcbac1217697d2f8b9922816d8c670ee6c9a1fdaacddcee882699fcd84f3854"
+    },
+    {
+      "bytes": 4046,
+      "path": "evidence-index.md",
+      "sha256": "6e17e1533516a405ba7e2c9904848a3fd50d8fb33dcdca4854fc809a881b9af6"
+    },
+    {
+      "bytes": 1197,
+      "path": "gates/G0.md",
+      "sha256": "2efe288fdfd586c0bd51f3dfb7192b3c10c4044947f49b332c35de5f194ab845"
+    },
+    {
+      "bytes": 1140,
+      "path": "gates/G1.md",
+      "sha256": "5dbaaa54c228fb22b5ccc38697ca1442ec0fe19b9334cc0cafbfe31656c0c57f"
+    },
+    {
+      "bytes": 1371,
+      "path": "gates/G2.md",
+      "sha256": "f08168fcb43b94d2bc71aebc5d7a8cd2764584e61b4a2a9f86d10160908e26a5"
+    },
+    {
+      "bytes": 1298,
+      "path": "gates/G3.md",
+      "sha256": "278ecc0c95720661172e0bb507e7eb0838d28c695de195bf58d526e6fd28fee8"
+    },
+    {
+      "bytes": 1154,
+      "path": "gates/G4.md",
+      "sha256": "75f49aaa4ab3deec41571e5afd4ed62e7f0b7648ffecd5eb966c9c6b8ca48211"
+    },
+    {
+      "bytes": 1099,
+      "path": "gates/G5.md",
+      "sha256": "2e2bcf65dc9442319cc58b6341b571e2dfc2753d011a20fc66350664d5279748"
+    },
+    {
+      "bytes": 1220,
+      "path": "gates/G6.md",
+      "sha256": "6d21ae9f8cea32cc09b0c45abd18c019b40e21ee0ad07c8deca1397f74c7bbb8"
+    },
+    {
+      "bytes": 1187,
+      "path": "gates/G7.md",
+      "sha256": "0da958ca2abc33f395b47bc1bde008823d5c5bee4402ce8bc256f593f24e54d5"
+    },
+    {
+      "bytes": 1380,
+      "path": "gates/G8.md",
+      "sha256": "188a86d31e6be5429e33f4bb4e85be8eb1b13b59bb3b924f402aad6adcf4ede7"
+    },
+    {
+      "bytes": 190,
+      "path": "run.json",
+      "sha256": "666c31a0f47ad18ebd35bce6e78549ea72a289f03756dc8245a65901d859ae29"
+    },
+    {
+      "bytes": 7795,
+      "path": "studio-cards.json",
+      "sha256": "01f6ea6a5593003b0d563bf61f6a22bdf4fd30977b44acf60cbc31832a2f3741"
+    }
+  ],
+  "ok": true,
+  "rbm_manifest_sha256": "7cb38cc0c48fbd86a9064b9b814165f93a5c0ba8e1939a569d5ee7f8a440311f",
+  "run_id": "20261210T090448Z-rbm-pillar-time-47ba82",
+  "schema": "davinci.rbm-validation.v1",
+  "source_binding": {
+    "access_verified": true,
+    "evidence_reference": "local git rev-parse HEAD matched origin/main at 61e576afec97d07a1601ae10166a6d5bc16f602f; working tree clean before deliverables; file reads of README.md, package.json, docs/USER_MANUAL.md, docs/pillar-time-implementation.md, SECURITY.md, docs/setup-guide.md, server/index.js, server/timeEngine.js, src/main.jsx",
+    "identity": {
+      "kind": "git_commit",
+      "value": "61e576afec97d07a1601ae10166a6d5bc16f602f"
+    },
+    "inventory_sha256": "d387f82ea0434d2a2cd4660bde6fae604dc765367ef9e8817bbb47922e15c101",
+    "retrieved_utc": "2026-12-11T22:20:00Z",
+    "schema": "davinci.source.v1",
+    "scope": ".",
+    "target": "Transformation-Agency/pillar-time"
+  },
+  "source_identity": {
+    "kind": "git_commit",
+    "value": "61e576afec97d07a1601ae10166a6d5bc16f602f"
+  },
+  "source_quote": "- repository: Transformation-Agency/pillar-time\n- requested ref: none supplied; default branch `main` used\n- resolved commit: 61e576afec97d07a1601ae10166a6d5bc16f602f",
+  "story_path": "08b-story.md",
+  "target": "Transformation-Agency/pillar-time"
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "davinci.source.v1",
+  "target": "Transformation-Agency/pillar-time",
+  "identity": {
+    "kind": "git_commit",
+    "value": "61e576afec97d07a1601ae10166a6d5bc16f602f"
+  },
+  "scope": ".",
+  "retrieved_utc": "2026-12-11T22:20:00Z",
+  "evidence_reference": "local git rev-parse HEAD matched origin/main at 61e576afec97d07a1601ae10166a6d5bc16f602f; working tree clean before deliverables; file reads of README.md, package.json, docs/USER_MANUAL.md, docs/pillar-time-implementation.md, SECURITY.md, docs/setup-guide.md, server/index.js, server/timeEngine.js, src/main.jsx",
+  "access_verified": true,
+  "inventory_sha256": "d387f82ea0434d2a2cd4660bde6fae604dc765367ef9e8817bbb47922e15c101"
+}

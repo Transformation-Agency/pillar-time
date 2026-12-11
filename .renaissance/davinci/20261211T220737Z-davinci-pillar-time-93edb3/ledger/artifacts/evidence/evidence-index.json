@@ -1,0 +1,29 @@
+{
+  "schema": "davinci.evidence-index.v1",
+  "grades": [
+    {
+      "claim": "Personal desk is described and implemented at v0.2.8",
+      "grade": "SUPPORTED"
+    },
+    {
+      "claim": "Executive Workspace Mode is current behavior",
+      "grade": "CONTRADICTED"
+    },
+    {
+      "claim": "Desktop text reminders notify",
+      "grade": "CONTRADICTED"
+    },
+    {
+      "claim": "Approval executor is limited to calendar blocks and Linear create, update, and comment",
+      "grade": "SUPPORTED"
+    },
+    {
+      "claim": "Tests and Today were exercised in this workshop",
+      "grade": "NOT_TESTED"
+    },
+    {
+      "claim": "Aim sentence is human-attested",
+      "grade": "UNKNOWN"
+    }
+  ]
+}

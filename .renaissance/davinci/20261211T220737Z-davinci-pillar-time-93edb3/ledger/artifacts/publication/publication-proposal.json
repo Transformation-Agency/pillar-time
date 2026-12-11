@@ -1,0 +1,20 @@
+{
+  "schema": "davinci.publication-proposal.v1",
+  "rbm_draft_update": "blocked",
+  "rbm_reason": "PR 170 and PR 171 are both open draft Roman Bridge pull requests. No single destination was designated.",
+  "stage_draft": {
+    "authorized_by": "dispatch 20261211T220737Z-davinci-pillar-time-93edb3",
+    "branch": "renaissance/davinci/20261211T220737Z-davinci-pillar-time",
+    "base": "main",
+    "draft": true,
+    "includes": [
+      "docs/renaissance/02-design-doc.md",
+      ".renaissance/davinci/20261211T220737Z-davinci-pillar-time-93edb3/"
+    ],
+    "excludes": [
+      "application source",
+      "package manifests",
+      "CI configs"
+    ]
+  }
+}

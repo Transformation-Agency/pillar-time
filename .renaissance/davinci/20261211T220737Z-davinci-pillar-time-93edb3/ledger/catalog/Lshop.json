@@ -1,0 +1,9 @@
+{
+  "bytes": 706,
+  "id": "Lshop",
+  "kind": "reference",
+  "path": "artifacts/lenses/shopkeeper.json",
+  "privacy": "private",
+  "schema": "davinci.record.v3",
+  "sha256": "5d9d73c9744c198338d4ba4bdde4afdb3de42901a6031e06fffd9bc57a4ceb6c"
+}

@@ -1,0 +1,9 @@
+{
+  "bytes": 411,
+  "id": "M001",
+  "kind": "recommendation",
+  "path": "artifacts/recommendation/recommendation.json",
+  "privacy": "publishable_derivative",
+  "schema": "davinci.record.v3",
+  "sha256": "012af3b14ae7b805804d82a55f0a64e09a53b9e6a6f05e0c7d744b5e3f2f33ed"
+}

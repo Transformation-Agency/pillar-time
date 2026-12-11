@@ -1,0 +1,12 @@
+{
+  "schema": "davinci.exploration.v1",
+  "track": "optional",
+  "items": [
+    "Executive Workspace Mode",
+    "Commitment object unification",
+    "Audio reminder synthesis",
+    "Automatic meeting prep",
+    "Rename PillarBriefLockup"
+  ],
+  "required_before_necessary_work": "A separate human scope decision"
+}
