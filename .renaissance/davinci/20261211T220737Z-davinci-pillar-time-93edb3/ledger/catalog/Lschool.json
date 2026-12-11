@@ -1,0 +1,9 @@
+{
+  "bytes": 701,
+  "id": "Lschool",
+  "kind": "reference",
+  "path": "artifacts/lenses/schoolteacher.json",
+  "privacy": "private",
+  "schema": "davinci.record.v3",
+  "sha256": "6df2506cb4d4e98b4abc843d71f63a7b87cfecf41dfa461180392f747fc3f4ca"
+}

@@ -1,0 +1,228 @@
+{
+  "assurance": "Change detection only. Claims, execution and human records require external evidence.",
+  "files": [
+    {
+      "bytes": 20776,
+      "path": "artifacts/briefs/B001.md",
+      "sha256": "04744755a0c35fd12f13269d31d6508ca444e4d20a01a3e656a5564eee11310c"
+    },
+    {
+      "bytes": 709,
+      "path": "artifacts/evidence/evidence-index.json",
+      "sha256": "8113c38ccd8fcf24dadb9d513a93188be4c97ef2e5d065f8389631bbe208eade"
+    },
+    {
+      "bytes": 315,
+      "path": "artifacts/exploration/exploration.json",
+      "sha256": "5e8eb50e0308fac83b0baafcf12b85fd84c0afa18c3326c94d11932d01ab3372"
+    },
+    {
+      "bytes": 2447,
+      "path": "artifacts/gates/gates.json",
+      "sha256": "8c6675708f10349299d180417597898147ef050f8e969aef14224c831893e3f9"
+    },
+    {
+      "bytes": 1585,
+      "path": "artifacts/handoff/15-handoff.md",
+      "sha256": "2587372396dc4c174aa71e6eecbfe6555cd9953da5fbcd5dc46862383935e0ce"
+    },
+    {
+      "bytes": 85988,
+      "path": "artifacts/inventory/02-inventory.json",
+      "sha256": "d387f82ea0434d2a2cd4660bde6fae604dc765367ef9e8817bbb47922e15c101"
+    },
+    {
+      "bytes": 826,
+      "path": "artifacts/lenses/mason.json",
+      "sha256": "e612053e2aa82171fb8cd7bb7ce4d80f0c2052983e36caa38e70de2b7eea06df"
+    },
+    {
+      "bytes": 745,
+      "path": "artifacts/lenses/playmaker.json",
+      "sha256": "820578d0855d7b78da2084b29a4f0d265ffee92f373fb3cd49b8e106de26da0a"
+    },
+    {
+      "bytes": 701,
+      "path": "artifacts/lenses/schoolteacher.json",
+      "sha256": "6df2506cb4d4e98b4abc843d71f63a7b87cfecf41dfa461180392f747fc3f4ca"
+    },
+    {
+      "bytes": 706,
+      "path": "artifacts/lenses/shopkeeper.json",
+      "sha256": "5d9d73c9744c198338d4ba4bdde4afdb3de42901a6031e06fffd9bc57a4ceb6c"
+    },
+    {
+      "bytes": 37711,
+      "path": "artifacts/presentation/walkthrough.html",
+      "sha256": "b73c05927ac236537e9d0bfac7368b45e71551934b658f30953314d1187f502d"
+    },
+    {
+      "bytes": 24942,
+      "path": "artifacts/presentation/walkthrough.json",
+      "sha256": "efca2cfbba1a33f04fcb69d5b2f019acc0f432a56036b11ab42185ac1e0ac91d"
+    },
+    {
+      "bytes": 660,
+      "path": "artifacts/publication/publication-proposal.json",
+      "sha256": "ae0da52d6c8525476057b177ed7c9d8eca84689e3db74c80dc8048095f3617f5"
+    },
+    {
+      "bytes": 549,
+      "path": "artifacts/publication/receipt-pr-172.json",
+      "sha256": "7c3ec900f2e105d9fbafcb5ca8765c7c3497bca2128d72df206245931285e5f3"
+    },
+    {
+      "bytes": 5485,
+      "path": "artifacts/rbm/validation-47.json",
+      "sha256": "0db92d9a635d632f18da973377386f9aefec5509a8b8d75e0aa88e6487b52955"
+    },
+    {
+      "bytes": 5282,
+      "path": "artifacts/rbm/validation-76.json",
+      "sha256": "ebfa57f883437eef217f8221cddcfd7408ede864e18abba68c6eb3a1428b5a98"
+    },
+    {
+      "bytes": 411,
+      "path": "artifacts/recommendation/recommendation.json",
+      "sha256": "012af3b14ae7b805804d82a55f0a64e09a53b9e6a6f05e0c7d744b5e3f2f33ed"
+    },
+    {
+      "bytes": 1168,
+      "path": "artifacts/report/run-report.json",
+      "sha256": "92da0f53f53d4d98e5dfc3ae20277a65d7c86b259f88c863fe2523cf0f5d5074"
+    },
+    {
+      "bytes": 703,
+      "path": "artifacts/source/source.json",
+      "sha256": "f3f8ddd79157c532d1faf592bd26a055b9da54065166549a0e483e5e630a56ca"
+    },
+    {
+      "bytes": 10838,
+      "path": "artifacts/studio/studio-cards.json",
+      "sha256": "e775cf59bf372200a61d8291e166ff663fe19eafad7501ba0eea2c1011ffe5a6"
+    },
+    {
+      "bytes": 246,
+      "path": "catalog/B001.json",
+      "sha256": "3cd65077645bb0a889afd7e56f9b0447dc09a3f91968e853d2d14406b35bb73d"
+    },
+    {
+      "bytes": 260,
+      "path": "catalog/C001.json",
+      "sha256": "41b180bb0b1a80d2bb7647fe6aca154de7a83d37edd6e364901107a75549ba7e"
+    },
+    {
+      "bytes": 261,
+      "path": "catalog/E001.json",
+      "sha256": "86461dd5a77131def38edfb1454e3ecb589b600590af1e51ee50ced75337e26d"
+    },
+    {
+      "bytes": 253,
+      "path": "catalog/G001.json",
+      "sha256": "6253216a3c5dfb1264d91993039e3517b21ad954f77d113ea3e1e1f98b90a1f9"
+    },
+    {
+      "bytes": 254,
+      "path": "catalog/H001.json",
+      "sha256": "967f43a61cc578dd4611a192b390c04428daf15992503853b37159b0276fb4c1"
+    },
+    {
+      "bytes": 248,
+      "path": "catalog/I001.json",
+      "sha256": "18d7dda83286d1057a97078fb6a78c79aa2811d1ba0369bff9ed7c250e82623f"
+    },
+    {
+      "bytes": 275,
+      "path": "catalog/K001.json",
+      "sha256": "b1819b96389b8dec1e20f7615194e6e75945854d4ba1f6b2261fb1723f60bb8a"
+    },
+    {
+      "bytes": 238,
+      "path": "catalog/Lmason.json",
+      "sha256": "7e33bfcb4fc257e0311bc952347771b6bbc7f7cdc1fa0faadb774b6f837ada4a"
+    },
+    {
+      "bytes": 241,
+      "path": "catalog/Lplay.json",
+      "sha256": "3e4dd990154868dba4696407cc4824a828da40bb10d973068061ca429a4c243a"
+    },
+    {
+      "bytes": 247,
+      "path": "catalog/Lschool.json",
+      "sha256": "140bc8bddfb353deb7efcb156e6795c41c8a706d154b81d78e0ed70183f59d75"
+    },
+    {
+      "bytes": 242,
+      "path": "catalog/Lshop.json",
+      "sha256": "fdf19f5282ce0e639b0e7a3bc36e57a2b3fdcb92e5efafcabb83ea5640059295"
+    },
+    {
+      "bytes": 273,
+      "path": "catalog/M001.json",
+      "sha256": "2d29debe582a5e96473e6f2ebdeb49d56776ebb6dadc3c3b80d17cc302d6db8b"
+    },
+    {
+      "bytes": 268,
+      "path": "catalog/P001.json",
+      "sha256": "02e2ed22d735d75ad2f7243a31533bd2611ea77206e2b0005fbe01883ef53745"
+    },
+    {
+      "bytes": 247,
+      "path": "catalog/R047.json",
+      "sha256": "ca239e082dc731b81327f74fe4a94c368389fff3cbdfbdbddd6e52cbf0b7628d"
+    },
+    {
+      "bytes": 247,
+      "path": "catalog/R076.json",
+      "sha256": "481de803d8ea46c014bba87fb9b630d6a0f21eff0834591411918b33940c3c30"
+    },
+    {
+      "bytes": 234,
+      "path": "catalog/S001.json",
+      "sha256": "ef16ab100ca45a4863c652e7597f74b1bb2598f3d3bffc870d499d8328f46d40"
+    },
+    {
+      "bytes": 258,
+      "path": "catalog/U001.json",
+      "sha256": "8c764964a92c9d8023158da99cbb934330ea84496b5cd01c89ce11cf3ed06a0d"
+    },
+    {
+      "bytes": 268,
+      "path": "catalog/V001.json",
+      "sha256": "d4d5e6e16b0fc4446ddae54c9fb9706d3579607523655e3b49bafda616dca30f"
+    },
+    {
+      "bytes": 264,
+      "path": "catalog/X001.json",
+      "sha256": "c887c803395d23ddd80bf8fafcc28e15d28b41d5d2834e64ad6c22a2dde3c246"
+    },
+    {
+      "bytes": 282,
+      "path": "catalog/Z001.json",
+      "sha256": "a1a1bc231944eb59d097082ac1190de480e34ca6f99923150749177de3587142"
+    },
+    {
+      "bytes": 519,
+      "path": "run.json",
+      "sha256": "55786084f18acd41a0c1f1ae66aa7dc906b9c8853a7c509bc602a27ceeafc3ee"
+    }
+  ],
+  "index_sha256": "b7ea6973a90bfff1b2a53583c5f6f3dd1d2db6cb10125c6988e62abf4ba72423",
+  "previous_sha256": "1429ac96369a59ea52a01116a57a0e82882b4ca3df628a6d30f6c511fe7d27e9",
+  "run_id": "20261211T221357069912Z-ed1b6cdf86",
+  "schema": "davinci.checkpoint.v3",
+  "sequence": 2,
+  "state": {
+    "blocker": "Two valid Roman Bridge 1.1.0 packets exist for commit 61e576afec97d07a1601ae10166a6d5bc16f602f and neither aim is human-attested. A single-run workshop cannot be sealed until Paul designates one packet and attests or replaces the aim.",
+    "brief_sha256": "04744755a0c35fd12f13269d31d6508ca444e4d20a01a3e656a5564eee11310c",
+    "open_decisions": [
+      "aim-sentence",
+      "next-slice",
+      "canonical-packet"
+    ],
+    "publication": "proposal_only",
+    "ready_as": "discussion_packet",
+    "stage": "blocked",
+    "summary": "Conditional design brief B001 is saved for discussion. Ready for discussion only. Implementation is not authorized."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "davinci.publication-receipt.v1",
+  "destination": "https://github.com/Transformation-Agency/pillar-time/pull/172",
+  "number": 172,
+  "draft": true,
+  "opened_at_commit": "36f2a346a7a04f4003538448813a12a57e77697d",
+  "branch": "renaissance/davinci/20261211T220737Z-davinci-pillar-time",
+  "base": "main",
+  "scope": "Design documents only. Application source was not changed.",
+  "implementation_authorized": false,
+  "experiment_authorized": false,
+  "rbm_draft_update": "not performed; PR 170 and PR 171 both remained candidates"
+}

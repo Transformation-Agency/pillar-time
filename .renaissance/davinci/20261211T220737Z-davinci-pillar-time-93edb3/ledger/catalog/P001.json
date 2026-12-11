@@ -1,0 +1,9 @@
+{
+  "bytes": 24942,
+  "id": "P001",
+  "kind": "presentation",
+  "path": "artifacts/presentation/walkthrough.json",
+  "privacy": "publishable_derivative",
+  "schema": "davinci.record.v3",
+  "sha256": "efca2cfbba1a33f04fcb69d5b2f019acc0f432a56036b11ab42185ac1e0ac91d"
+}

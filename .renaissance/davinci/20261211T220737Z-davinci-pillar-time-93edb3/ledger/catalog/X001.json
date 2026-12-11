@@ -1,0 +1,9 @@
+{
+  "bytes": 315,
+  "id": "X001",
+  "kind": "exploration",
+  "path": "artifacts/exploration/exploration.json",
+  "privacy": "publishable_derivative",
+  "schema": "davinci.record.v3",
+  "sha256": "5e8eb50e0308fac83b0baafcf12b85fd84c0afa18c3326c94d11932d01ab3372"
+}

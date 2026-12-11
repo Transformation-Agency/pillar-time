@@ -1,0 +1,9 @@
+{
+  "bytes": 1168,
+  "id": "U001",
+  "kind": "run-report",
+  "path": "artifacts/report/run-report.json",
+  "privacy": "publishable_derivative",
+  "schema": "davinci.record.v3",
+  "sha256": "92da0f53f53d4d98e5dfc3ae20277a65d7c86b259f88c863fe2523cf0f5d5074"
+}

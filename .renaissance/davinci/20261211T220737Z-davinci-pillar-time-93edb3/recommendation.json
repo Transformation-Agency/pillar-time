@@ -1,0 +1,9 @@
+{
+  "schema": "davinci.recommendation.v1",
+  "status": "PROPOSED",
+  "direction": "Finish the personal desk under constraint N5.",
+  "strongest_objection": "README.md leads with an Executive Operating System. That alternative is preferable if Paul attests the architecture paper as the current purpose.",
+  "experiment": "desk-stands check",
+  "experiment_status": "NOT_TESTED",
+  "human_adoption": "pending"
+}

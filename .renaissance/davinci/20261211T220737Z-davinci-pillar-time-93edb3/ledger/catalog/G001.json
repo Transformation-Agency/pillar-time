@@ -1,0 +1,9 @@
+{
+  "bytes": 2447,
+  "id": "G001",
+  "kind": "gate-report",
+  "path": "artifacts/gates/gates.json",
+  "privacy": "publishable_derivative",
+  "schema": "davinci.record.v3",
+  "sha256": "8c6675708f10349299d180417597898147ef050f8e969aef14224c831893e3f9"
+}

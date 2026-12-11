@@ -1,0 +1,9 @@
+{
+  "bytes": 660,
+  "id": "Z001",
+  "kind": "publication-proposal",
+  "path": "artifacts/publication/publication-proposal.json",
+  "privacy": "publishable_derivative",
+  "schema": "davinci.record.v3",
+  "sha256": "ae0da52d6c8525476057b177ed7c9d8eca84689e3db74c80dc8048095f3617f5"
+}

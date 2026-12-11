@@ -1,0 +1,67 @@
+{
+  "schema": "davinci.gate-report.v1",
+  "run_id": "20261211T220737Z-davinci-pillar-time-93edb3",
+  "writer_run_id": "bc-134e3724-e7e4-4ffa-863d-2f2b6ee114e7",
+  "gates": {
+    "D0": {
+      "status": "PASS",
+      "reason": "Target, workshop mode, research-only authority, and the dispatch run id are recorded."
+    },
+    "D1": {
+      "status": "BLOCKED",
+      "reason": "Two RBM 1.1.0 packets validate for the same commit and neither aim is attested. This workshop does not pick one."
+    },
+    "D2": {
+      "status": "PASS",
+      "reason": "Clean git pin 61e576afec97d07a1601ae10166a6d5bc16f602f matches both packet source records. Inventory fingerprint matches both packets."
+    },
+    "D3": {
+      "status": "PASS",
+      "reason": "inventory.py exit 0, 294 files, 7 declared omissions, 0 errors, coverage complete_with_declared_exclusions."
+    },
+    "D4": {
+      "status": "BLOCKED",
+      "reason": "Conditional brief B001 is saved. It is not a completed inheritance from one chosen packet."
+    },
+    "D4a": {
+      "status": "NOT_RUN",
+      "reason": "Workshop mode. Creative questionnaire was not selected."
+    },
+    "D5": {
+      "status": "NOT_RUN",
+      "reason": "No ready_for_lenses checkpoint. Four sequential notes by one writer are preparatory only."
+    },
+    "D6": {
+      "status": "NOT_RUN",
+      "reason": "Depends on a single ingested packet and a completed four-lens gate."
+    },
+    "D6b": {
+      "status": "NOT_RUN",
+      "reason": "No revised brief superseding B001. B001 is the conditional proposal."
+    },
+    "D6c": {
+      "status": "NOT_RUN",
+      "reason": "walkthrough.html was rendered. Browser verification was not run."
+    },
+    "D6d": {
+      "status": "NOT_RUN",
+      "reason": "No human feedback yet. Absence of a reply is not absence of comments."
+    },
+    "D7": {
+      "status": "NOT_RUN",
+      "reason": "No feedback round."
+    },
+    "D8": {
+      "status": "NOT_RUN",
+      "reason": "Open decisions remain on the amber cards. They are not permissions."
+    },
+    "D9": {
+      "status": "PASS",
+      "reason": "Incomplete handoff of the blocked workshop is saved. It is ready for discussion, not for planning."
+    },
+    "D10": {
+      "status": "BLOCKED",
+      "reason": "An update to the existing RBM draft is blocked because PR 170 and PR 171 both match. The dispatch separately authorizes a new draft PR of these design files on the named branch."
+    }
+  }
+}

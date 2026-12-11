@@ -1,0 +1,9 @@
+{
+  "bytes": 709,
+  "id": "E001",
+  "kind": "evidence",
+  "path": "artifacts/evidence/evidence-index.json",
+  "privacy": "publishable_derivative",
+  "schema": "davinci.record.v3",
+  "sha256": "8113c38ccd8fcf24dadb9d513a93188be4c97ef2e5d065f8389631bbe208eade"
+}

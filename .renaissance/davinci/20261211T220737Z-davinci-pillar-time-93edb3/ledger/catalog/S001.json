@@ -1,0 +1,9 @@
+{
+  "bytes": 703,
+  "id": "S001",
+  "kind": "source",
+  "path": "artifacts/source/source.json",
+  "privacy": "private",
+  "schema": "davinci.record.v3",
+  "sha256": "f3f8ddd79157c532d1faf592bd26a055b9da54065166549a0e483e5e630a56ca"
+}

@@ -1,0 +1,9 @@
+{
+  "bytes": 5485,
+  "id": "R047",
+  "kind": "rbm-validation",
+  "path": "artifacts/rbm/validation-47.json",
+  "privacy": "private",
+  "schema": "davinci.record.v3",
+  "sha256": "0db92d9a635d632f18da973377386f9aefec5509a8b8d75e0aa88e6487b52955"
+}

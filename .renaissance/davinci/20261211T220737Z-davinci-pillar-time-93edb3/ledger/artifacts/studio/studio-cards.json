@@ -1,0 +1,261 @@
+{
+  "runId": "20261211T220737Z-davinci-pillar-time-93edb3",
+  "stage": "davinci",
+  "repo": "Transformation-Agency/pillar-time",
+  "skillVersion": "3.0.0-pilot.1",
+  "title": "Finish the personal desk",
+  "subtitle": "Today already holds the day; the desktop ping, the old-name pages, and the calendar defaults are the unfinished part.",
+  "aimQuote": "Pillar Time helps you decide what matters today, put it on your calendar, and stop carrying the whole plan in your head.",
+  "recommendation": "Attest the one-person desk, then plan desktop reminders, Pillar Time naming, a Today-first first run, and caller-owned calendars. Leave Executive Workspace Mode on the shelf.",
+  "strongestObjection": "The README leads with an Executive Operating System, so a desk-only finish is the wrong slice if that paper is the purpose to build.",
+  "generatedAt": "2026-12-11T22:13:49Z",
+  "cards": [
+    {
+      "id": "davinci-card-1",
+      "section": "overview",
+      "color": "green",
+      "badge": "AIM",
+      "title": "The manual already states the job",
+      "summary": "The user manual says Pillar Time helps one person decide what matters today, put it on the calendar, and stop carrying the plan in their head. Both Roman Bridge aim sentences are still unattested drafts of that job.",
+      "bullets": [
+        "User manual daily loop: open Today, generate a day plan, read Today's Three, approve",
+        "Two valid aim drafts exist, and neither packet says a human signed it"
+      ],
+      "evidence": [
+        "docs/USER_MANUAL.md",
+        "docs/renaissance/02-design-doc.md"
+      ]
+    },
+    {
+      "id": "davinci-card-2",
+      "section": "findings",
+      "color": "green",
+      "badge": "STANDING",
+      "title": "The one-person desk is in the tree",
+      "summary": "Pillar Time 0.2.8 opens on Today, keeps the day in local SQLite, and sends calendar blocks or Linear changes only through an approval that is already approved.",
+      "bullets": [
+        "Shell name Pillar Time, version 0.2.8, backend on 127.0.0.1:42818",
+        "Execute allowlist is calendar blocks plus Linear create, update, and comment",
+        "Profile step says workspace mode is not enabled in this build"
+      ],
+      "evidence": [
+        "src/main.jsx",
+        "server/index.js",
+        "src-tauri/tauri.conf.json",
+        "src-tauri/src/lib.rs"
+      ]
+    },
+    {
+      "id": "davinci-card-3",
+      "section": "findings",
+      "color": "red",
+      "badge": "GAP",
+      "title": "Desktop reminders are saved and then skipped",
+      "summary": "When a desktop text reminder comes due, the scheduler writes a skipped attempt and the error says the Tauri notification adapter is still pending. Telegram text can still send when it is configured.",
+      "bullets": [
+        "Master reminders and each reminder start off",
+        "The skip string is Desktop notification adapter pending Tauri notification permission wiring."
+      ],
+      "evidence": [
+        "server/index.js",
+        "docs/pillar-time-implementation.md"
+      ]
+    },
+    {
+      "id": "davinci-card-4",
+      "section": "risks",
+      "color": "red",
+      "badge": "DRIFT",
+      "title": "Some pages still introduce Pillar Brief",
+      "summary": "The security note and the setup guide still tell an operator they are installing Pillar Brief. The guide recommends gpt-5.4-mini while the app's default OpenAI model is gpt-4.1. Two personal calendars are hardcoded as primary.",
+      "bullets": [
+        "SECURITY.md and docs/setup-guide.md open on the Pillar Brief name",
+        "defaultPrimaryCalendarIds names pjacooper@gmail.com and paul@transformationagency.com"
+      ],
+      "evidence": [
+        "SECURITY.md",
+        "docs/setup-guide.md",
+        "server/timeEngine.js",
+        "src/main.jsx"
+      ]
+    },
+    {
+      "id": "davinci-card-5",
+      "section": "risks",
+      "color": "red",
+      "badge": "OBJECTION",
+      "title": "The brochure is larger than the build",
+      "summary": "The README's first sentence describes an Executive Operating System with policy-controlled automation. The implementation note and the profile screen say that office is not this build. Planning the desk treats the brochure as a later building.",
+      "bullets": [
+        "Personal desk in source: supported",
+        "Workspace mode as current behavior: contradicted by the note and the allowlist",
+        "If the brochure is the purpose, this recommendation is the wrong slice"
+      ],
+      "evidence": [
+        "README.md",
+        "docs/pillar-time-implementation.md",
+        "docs/executive-operating-system.md"
+      ]
+    },
+    {
+      "id": "davinci-card-6",
+      "section": "choices",
+      "color": "amber",
+      "badge": "ATTEST",
+      "title": "Which aim sentence stands?",
+      "summary": "Both research packets drafted a purpose test and both say a human has not accepted it. Pick one, or write a replacement. This agent does not ratify either sentence.",
+      "bullets": [
+        "47ba82: a stranger puts in one obligation and sees a short list plus calendar proposals that stay local until approval",
+        "76dfa1e4: one person sets down the day, sees Today's Three, and only an approved calendar block or Linear change leaves the machine"
+      ],
+      "evidence": [
+        "docs/renaissance/02-design-doc.md"
+      ],
+      "forkMode": "single",
+      "forkChoices": [
+        {
+          "id": "aim-76",
+          "label": "Attest the Today's Three sentence from packet 76dfa1e4"
+        },
+        {
+          "id": "aim-47",
+          "label": "Attest the stranger's purpose-test sentence from packet 47ba82"
+        },
+        {
+          "id": "aim-other",
+          "label": "Replace both sentences with different words"
+        }
+      ]
+    },
+    {
+      "id": "davinci-card-7",
+      "section": "choices",
+      "color": "amber",
+      "badge": "SCOPE",
+      "title": "Finish the desk, or commission the office?",
+      "summary": "The necessary track in the design doc is desktop reminders, truthful names, a Today-first first run, and calendars the person chooses. The shared office stays exploration until you commission it.",
+      "bullets": [
+        "Desk slice keeps the approve-then-execute allowlist as it is",
+        "Workspace mode needs its own scope decision and is not implied by this brief"
+      ],
+      "evidence": [
+        "docs/renaissance/02-design-doc.md",
+        "docs/pillar-time-implementation.md"
+      ],
+      "forkMode": "single",
+      "forkChoices": [
+        {
+          "id": "scope-desk",
+          "label": "Plan the personal-desk finish and leave the shared office on the shelf"
+        },
+        {
+          "id": "scope-workspace",
+          "label": "Commission Executive Workspace Mode as new work instead"
+        },
+        {
+          "id": "scope-discuss",
+          "label": "Discuss the slice before either one is planned"
+        }
+      ]
+    },
+    {
+      "id": "davinci-card-8",
+      "section": "choices",
+      "color": "amber",
+      "badge": "PACKET",
+      "title": "Which Roman Bridge packet is canonical?",
+      "summary": "Both packets are schema 1.1.0, both pin v0.2.8, and both inventories match this tree. Their prose differs. Later stages need one packet, and this workshop did not choose.",
+      "bullets": [
+        "Draft PR 171 carries run 20261210T090448Z-rbm-pillar-time-47ba82",
+        "Draft PR 170 carries run 20261210T090735282989Z-pillar-time-76dfa1e4",
+        "No comments on either pull request attested an aim"
+      ],
+      "evidence": [
+        "docs/renaissance/02-design-doc.md"
+      ],
+      "forkMode": "single",
+      "forkChoices": [
+        {
+          "id": "packet-76",
+          "label": "Bind packet 76dfa1e4 (draft PR 170) for later stages"
+        },
+        {
+          "id": "packet-47",
+          "label": "Bind packet 47ba82 (draft PR 171) for later stages"
+        },
+        {
+          "id": "packet-both",
+          "label": "Keep both quotes until one aim sentence is attested"
+        }
+      ]
+    },
+    {
+      "id": "davinci-card-9",
+      "section": "plan",
+      "color": "blue",
+      "badge": "NEXT",
+      "title": "Plan the desk only after the three choices",
+      "summary": "The proposed build track is N1 desktop ping, N2 Pillar Time names and one model string, N3 a first run that teaches Today, and N4 calendars that start unowned. N5 keeps the narrow approval gate.",
+      "bullets": [
+        "Quiet-by-default stays, including during the ping work",
+        "Brunelleschi should wait until the amber cards are answered",
+        "This document does not authorize implementation"
+      ],
+      "evidence": [
+        "docs/renaissance/02-design-doc.md",
+        "server/index.js"
+      ]
+    },
+    {
+      "id": "davinci-card-10",
+      "section": "plan",
+      "color": "blue",
+      "badge": "TEST",
+      "title": "The smallest check was not run",
+      "summary": "The proposed experiment is npm test and one look at Today, stopping before Execute so calendar and Linear stay unchanged. Outcome: NOT_TESTED. Permission to run it was not granted.",
+      "bullets": [
+        "A source-text test can pass without anyone watching Today",
+        "If Today cannot hold one obligation, pause the desk-finish plan"
+      ],
+      "evidence": [
+        "README.md",
+        "package.json",
+        "tests/runtimeSeparation.test.js"
+      ]
+    },
+    {
+      "id": "davinci-card-11",
+      "section": "handoff",
+      "color": "violet",
+      "badge": "GATE",
+      "title": "The workshop stops at the human gate",
+      "summary": "D1 is blocked because two credible packets validate. The checkpoint is blocked and ready for discussion. It is not ready for planning and it is not permission to build.",
+      "bullets": [
+        "D0, D2, and D3 passed on this clean v0.2.8 pin",
+        "D4a, D5, and a fresh-reader test are NOT_RUN",
+        "Updating PR 170 or PR 171 was not done, because both drafts match"
+      ],
+      "evidence": [
+        "docs/renaissance/02-design-doc.md"
+      ]
+    },
+    {
+      "id": "davinci-card-12",
+      "section": "handoff",
+      "color": "violet",
+      "badge": "LIMIT",
+      "title": "What this pass did not watch",
+      "summary": "Inventory covered 294 files with declared omissions. The two large sources were sampled, not read line by line. No browser, no npm test, and no second reviewer ran. The HTML walkthrough is a file, not a viewing.",
+      "bullets": [
+        "Vendor, lockfiles, and .env.example were omitted by the inventory helper",
+        "Sequential notes are one writer, not a four-agent council",
+        "Skill 3.0.0-pilot.1 is a pilot candidate"
+      ],
+      "evidence": [
+        "docs/renaissance/02-design-doc.md",
+        "server/index.js",
+        "src/main.jsx"
+      ]
+    }
+  ]
+}

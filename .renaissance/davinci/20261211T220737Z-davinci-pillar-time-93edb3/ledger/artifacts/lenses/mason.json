@@ -1,0 +1,15 @@
+{
+  "packet_sha256": "04744755a0c35fd12f13269d31d6508ca444e4d20a01a3e656a5564eee11310c",
+  "writer_run_id": "bc-134e3724-e7e4-4ffa-863d-2f2b6ee114e7",
+  "execution": "sequential_same_assistant",
+  "formal_gate": "NOT_RUN",
+  "what_was_not_read": [
+    "full server/index.js",
+    "full src/main.jsx",
+    "vendor",
+    "UX readiness bodies",
+    "live tests"
+  ],
+  "lens": "mason",
+  "response": "The reliable path is the local server, SQLite day tables, Today, and the narrow executor. Do not add workspace services to make the story match the README. The smallest slice is the desktop notification the scheduler already records as missing. Keep approve-then-execute. Failure recovery for reminders is the existing attempt row; change the skipped desktop status into a real delivery without turning the master switch on."
+}
