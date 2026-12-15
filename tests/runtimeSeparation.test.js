@@ -86,8 +86,8 @@ test("Today generation defaults to executive day planning instead of intelligenc
   assert.match(serverSource, /executeExecutiveDayWorkflow/);
   assert.match(serverSource, /req\.body\?\.runType === "intelligence" \? "intelligence" : "executive_day"/);
   assert.match(mainSource, /Generate Day Plan/);
-  assert.match(mainSource, /runWorkflow\(\{ runType: "executive_day" \}\)/);
-  assert.match(mainSource, /runWorkflow\(\{ runType: "intelligence" \}\)/);
+  assert.match(mainSource, /runWorkflow\(\{ runType: "executive_day", reviewAI \}\)/);
+  assert.match(mainSource, /runWorkflow\(\{ runType: "intelligence", reviewAI \}\)/);
 });
 
 test("Executive day runs and Today view stay separated from intelligence artifacts", () => {
@@ -99,21 +99,18 @@ test("Executive day runs and Today view stay separated from intelligence artifac
   assert.match(mainSource, /runType === "executive_day" \? "today" : "briefs"/);
 });
 
-test("Executive calendar proposals are approval-gated and surfaced in Today", () => {
-  assert.match(serverSource, /calendar\.proposed_schedule/);
+test("Today checks availability without proposing any calendar write operation", () => {
+  assert.match(serverSource, /Calendar planning is read-only/);
   assert.match(serverSource, /app\.post\("\/api\/approvals\/:id\/execute"/);
-  assert.match(serverSource, /Reconnect Google Calendar to allow approved schedule writes/);
+  assert.doesNotMatch(serverSource, /createGoogleCalendarBlock/);
   assert.match(mainSource, /ProposedCalendarTiles/);
-  assert.match(mainSource, /Approve Calendar/);
-  assert.match(mainSource, /Retry Calendar Write/);
-  assert.match(mainSource, /Approved, but not written to Google Calendar/);
-  assert.match(mainSource, /Open Settings/);
+  assert.match(mainSource, /Private time suggestions/);
+  assert.match(mainSource, /Leave open/);
+  assert.doesNotMatch(mainSource, /Approve Calendar|Retry Calendar Write|Approved, but not written to Google Calendar/);
   assert.match(mainSource, /<ul className="context-warning" aria-label="Calendar planning warnings">/);
   assert.match(mainSource, /artifact\.classificationWarnings\.map\(\(warning, index\) => <li key=\{`\$\{index\}-\$\{warning\}`\}>\{warning\}<\/li>\)/);
   assert.doesNotMatch(mainSource, /artifact\.classificationWarnings\.join\(" "\)/);
-  assert.match(mainSource, /Read ready · reconnect to write/);
-  assert.match(mainSource, /Reconnect required for approved calendar writes/);
-  assert.match(mainSource, /Reconnect for Calendar Writes/);
+  assert.doesNotMatch(mainSource, /reconnect to write|approved calendar writes|Reconnect for Calendar Writes/i);
   assert.match(mainSource, /Add Context & Regenerate/);
   assert.match(mainSource, /identity\.self_statement/);
   assert.match(mainSource, /type: "standingCommitment"/);
@@ -121,13 +118,17 @@ test("Executive calendar proposals are approval-gated and surfaced in Today", ()
 });
 
 test("Today suggestion and quick-capture actions expose save feedback", () => {
-  assert.match(mainSource, /function TimeSuggestionCard\(\{ suggestion, mutate, onDismiss \}\) \{\n\s+const \[message, setMessage\] = React\.useState\(""\);/);
+  assert.match(mainSource, /function TimeSuggestionCard\(\{ suggestion, mutate, full \}\) \{\n\s+const \[message, setMessage\] = React\.useState\(""\);/);
   assert.match(mainSource, /const \[expanded, setExpanded\] = React\.useState\(false\);/);
   assert.match(mainSource, /const accept = async \(\) => \{\n\s+setMessage\(""\);\n\s+try \{\n\s+await mutate\("\/api\/time\/commitments"/);
   assert.match(mainSource, /setMessage\("Accepted into Today’s Three\."\);/);
   assert.match(mainSource, /catch \(error\) \{\n\s+setMessage\(error\.message \|\| "Could not accept this suggestion\."\);/);
   assert.match(mainSource, /const feedback = async \(value\) => \{\n\s+setMessage\(""\);\n\s+try \{\n\s+await mutate\(`\/api\/time\/suggestions\/\$\{encodeURIComponent/);
-  assert.match(mainSource, /onDismiss\?\.\(suggestion\.feedbackKey \|\| suggestion\.id \|\| suggestion\.title\);/);
+  assert.match(mainSource, /feedback\("never"\)/);
+  assert.match(mainSource, /feedback: "undo"/);
+  assert.match(mainSource, /item\.needsReconfirmation \? "Task changed\./);
+  assert.match(mainSource, /taskRevision: suggestion\.taskRevision/);
+  assert.match(mainSource, /task\.updatedAt !== suggestion\.taskRevision/);
   assert.match(mainSource, /setMessage\(value === "notToday" \? "Moved out of today\." : "Feedback saved\."\);/);
   assert.match(mainSource, /catch \(error\) \{\n\s+setMessage\(error\.message \|\| "Could not save suggestion feedback\."\);/);
   assert.match(mainSource, /\{message && <p className=\{message\.includes\("Could not"\) \? "warn-text" : "ok-text"\}>\{message\}<\/p>\}/);
@@ -161,7 +162,7 @@ test("Today commitments dedupe accepted suggestions and duplicate removals", () 
   assert.match(serverSource, /notes\.match\(/);
   assert.match(serverSource, /linear\\\.app/);
   assert.match(serverSource, /function duplicateDailyCommitmentRows\(input = \{\}\) \{/);
-  assert.match(serverSource, /const duplicateRows = duplicateDailyCommitmentRows\(\{ title, notes, sourceSuggestionId \}\);/);
+  assert.match(serverSource, /const duplicateRows = duplicateDailyCommitmentRows\(\{ title, notes, sourceSuggestionId \}\)\.filter\(row\s*=>\s*row\.local_date\s*===\s*dateKey\);/);
   assert.match(serverSource, /const existing = duplicateRows\.find\(\(row\) => row\.status === "active"\) \|\| duplicateRows\[0\];/);
   assert.match(serverSource, /ON CONFLICT\(id\) DO UPDATE SET local_date=\$date, timezone=\$timezone, title=\$title, notes=\$notes, source_suggestion_id=\$sourceSuggestionId, rank=\$rank, status='active', completed_at=NULL, updated_at=\$t/);
   assert.match(serverSource, /res\.json\(\{ state: state\(\), commitmentId, mergedDuplicates: duplicateRows\.length \}\);/);
@@ -175,8 +176,8 @@ test("Today context regenerate stops when context save fails", () => {
   assert.match(mainSource, /if \(!value\) \{\n\s+setContextMessage\("Add context before saving\."\);\n\s+return false;\n\s+\}/);
   assert.match(mainSource, /setContextMessage\(contextType === "identity" \? "Saved to Trusted Context\." : contextType === "standing" \? "Saved as a recurring Planner commitment\." : "Saved to Planner\."\);\n\s+return true;/);
   assert.match(mainSource, /catch \(error\) \{\n\s+setContextMessage\(error\.message \|\| "Could not save context\."\);\n\s+return false;\n\s+\}/);
-  assert.match(mainSource, /const regenerateWithContext = async \(\) => \{\n\s+if \(contextText\.trim\(\)\) \{\n\s+const saved = await saveContext\(\);\n\s+if \(!saved\) return;\n\s+\}\n\s+await runWorkflow\(\);/);
-  assert.doesNotMatch(mainSource, /if \(contextText\.trim\(\)\) await saveContext\(\{ preventDefault\(\) \{\} \}\);\n\s+await runWorkflow\(\);/);
+  assert.match(mainSource, /const regenerateWithContext = async \(\) => \{\n\s+if \(contextText\.trim\(\)\) \{\n\s+const saved = await saveContext\(\);\n\s+if \(!saved\) return;\n\s+\}\n\s+setReviewAI\(false\);\n\s+await runWorkflow\(reviewAI\);/);
+  assert.doesNotMatch(mainSource, /if \(contextText\.trim\(\)\) await saveContext\(\{ preventDefault\(\) \{\} \}\);\n\s+await runWorkflow\(reviewAI\);/);
 });
 
 test("Today generate saves pending input before running", () => {
@@ -367,8 +368,8 @@ test("Modal entry points place initial focus inside the active modal", () => {
   assert.match(mainSource, /label="Client ID" value=\{redditConnector\.clientId\}[\s\S]*?autoFocus \/>/);
   assert.match(mainSource, /label="Linear personal API key" type="password"[\s\S]*?autoFocus \/>/);
   assert.match(mainSource, /aria-label="Close Google Calendar setup" onClick=\{closeGoogleCalendarModal\} autoFocus/);
-  assert.match(mainSource, /<Button icon="save" kind="primary">\{googleCalendarNeedsWriteReconnect \? "Reconnect for Calendar Writes"/);
-  assert.doesNotMatch(mainSource, /<Button icon="save" kind="primary" autoFocus>\{googleCalendarNeedsWriteReconnect \? "Reconnect for Calendar Writes"/);
+  assert.match(mainSource, /<Button icon="save" kind="primary">\{googleCalendarConnected \? "Reconnect Google"/);
+  assert.doesNotMatch(mainSource, /<Button icon="save" kind="primary" autoFocus>\{googleCalendarConnected \? "Reconnect Google"/);
 });
 
 test("Modal dialogs trap Tab focus while active", () => {
@@ -397,7 +398,7 @@ test("Planning removal actions ask for confirmation before hiding active items",
   assert.match(mainSource, /onClick=\{\(\) => removeDailyCommitment\(item\)\}/);
   assert.match(mainSource, /Archive "\$\{title\}"\? It will leave the active planning backlog and stop showing as a Today candidate\./);
   assert.match(mainSource, /const archiveTask = async \(item\) => \{\n\s+const title = item\.title \|\| "this task";/);
-  assert.match(mainSource, /await mutate\(`\/api\/time\/tasks\/\$\{item\.id\}`, \{ status: "archived" \}, "PATCH"\);\n\s+setPlannerMessage\(`\$\{title\} archived\.`\);/);
+  assert.match(mainSource, /await mutate\(`\/api\/time\/tasks\/\$\{item\.id\}`, \{ status: "archived", updatedAt: item\.updatedAt \}, "PATCH"\);\n\s+setPlannerMessage\(`\$\{title\} archived\.`\);/);
   assert.match(mainSource, /catch \(error\) \{\n\s+setPlannerMessage\(error\.message \|\| "Could not archive task\."\);/);
   assert.match(mainSource, /onClick=\{\(\) => archiveTask\(item\)\}/);
   assert.match(mainSource, /Archive "\$\{title\}"\? It will disappear from your active reminder list and stop scheduling future nudges\./);
@@ -406,7 +407,7 @@ test("Planning removal actions ask for confirmation before hiding active items",
   assert.match(mainSource, /catch \(error\) \{\n\s+setReminderMessage\(error\.message \|\| "Could not archive reminder\."\);/);
   assert.match(mainSource, /onClick=\{\(\) => archiveReminder\(reminder\)\}/);
   assert.doesNotMatch(mainSource, /onClick=\{\(\) => mutate\(`\/api\/time\/commitments\/\$\{item\.id\}`, \{ \.\.\.item, status: "removed" \}, "PATCH"\)\}/);
-  assert.doesNotMatch(mainSource, /onClick=\{\(\) => mutate\(`\/api\/time\/tasks\/\$\{item\.id\}`, \{ status: "archived" \}, "PATCH"\)\}/);
+  assert.doesNotMatch(mainSource, /onClick=\{\(\) => mutate\(`\/api\/time\/tasks\/\$\{item\.id\}`, \{ status: "archived", updatedAt: item\.updatedAt \}, "PATCH"\)\}/);
   assert.doesNotMatch(mainSource, /onClick=\{\(\) => mutate\(`\/api\/time\/reminders\/\$\{reminder\.id\}`, \{ archive: true \}, "PATCH"\)\}/);
 });
 
@@ -558,7 +559,7 @@ test("Planner capture saves expose local success and failure messages", () => {
   assert.match(mainSource, /if \(route === "planner" && next !== "planner" && window\.__pillarTimeUnsavedPlannerDraft\) \{\n\s+const leave = window\.confirm\("Discard unsaved planner draft\? Task details or important-date edits will not be saved\."\);/);
   assert.match(mainSource, /const \[plannerMessage, setPlannerMessage\] = React\.useState\(""\);/);
   assert.match(mainSource, /const createTask = async \(event\) => \{\n\s+event\.preventDefault\(\);\n\s+if \(!task\.title\.trim\(\)\) return;\n\s+setPlannerMessage\(""\);/);
-  assert.match(mainSource, /await mutate\("\/api\/time\/tasks", task\);\n\s+setTask\(emptyTaskForm\);\n\s+setTaskBaseline\(emptyTaskForm\);\n\s+window\.__pillarTimeUnsavedPlannerDraft = false;\n\s+setPlannerMessage\("Task added\."\);/);
+  assert.match(mainSource, /await mutate\("\/api\/time\/tasks", \{ \.\.\.task, estimateMinutes: Number\(task\.estimateMinutes\) \}\);\n\s+setTask\(emptyTaskForm\);\n\s+setTaskBaseline\(emptyTaskForm\);\n\s+window\.__pillarTimeUnsavedPlannerDraft = false;\n\s+setPlannerMessage\("Task added\."\);/);
   assert.match(mainSource, /catch \(error\) \{\n\s+setPlannerMessage\(error\.message \|\| "Could not add task\."\);/);
   assert.match(mainSource, /const createDate = async \(event\) => \{\n\s+event\.preventDefault\(\);\n\s+if \(!importantDate\.title\.trim\(\) \|\| !importantDate\.startDate\) return;\n\s+setPlannerMessage\(""\);/);
   assert.match(mainSource, /await mutate\("\/api\/time\/important-dates", importantDate\);\n\s+setImportantDate\(emptyImportantDateForm\);\n\s+setImportantDateBaseline\(emptyImportantDateForm\);\n\s+window\.__pillarTimeUnsavedPlannerDraft = false;\n\s+setPlannerMessage\("Important date added\."\);/);
@@ -569,13 +570,13 @@ test("Planner capture saves expose local success and failure messages", () => {
 });
 
 test("Planner task completion exposes local success and failure messages", () => {
-  assert.match(mainSource, /const completeTask = async \(item\) => \{\n\s+setPlannerMessage\(""\);\n\s+try \{\n\s+await mutate\(`\/api\/time\/tasks\/\$\{item\.id\}`, \{ status: "done" \}, "PATCH"\);/);
+  assert.match(mainSource, /const completeTask = async \(item\) => \{\n\s+setPlannerMessage\(""\);\n\s+try \{\n\s+await mutate\(`\/api\/time\/tasks\/\$\{item\.id\}`, \{ status: "done", updatedAt: item\.updatedAt \}, "PATCH"\);/);
   assert.match(mainSource, /setPlannerMessage\(`\$\{item\.title \|\| "Task"\} marked done\.`\);/);
   assert.match(mainSource, /catch \(error\) \{\n\s+setPlannerMessage\(error\.message \|\| "Could not mark task done\."\);/);
   assert.match(mainSource, /aria-label=\{`Mark \$\{item\.title \|\| "task"\} done`\}/);
   assert.match(mainSource, /aria-label=\{`Archive \$\{item\.title \|\| "task"\}`\}/);
   assert.match(mainSource, /onClick=\{\(\) => completeTask\(item\)\}/);
-  assert.doesNotMatch(mainSource, /onClick=\{\(\) => mutate\(`\/api\/time\/tasks\/\$\{item\.id\}`, \{ status: "done" \}, "PATCH"\)\}/);
+  assert.doesNotMatch(mainSource, /onClick=\{\(\) => mutate\(`\/api\/time\/tasks\/\$\{item\.id\}`, \{ status: "done", updatedAt: item\.updatedAt \}, "PATCH"\)\}/);
 });
 
 test("Reminder and meeting captures expose local success and failure messages", () => {
@@ -648,11 +649,11 @@ test("Approval status actions expose local success and failure messages", () => 
   assert.doesNotMatch(mainSource, /onClick=\{\(\) => mutate\(`\/api\/approvals\/\$\{a\.id\}`, \{ status: "rejected" \}, "PATCH"\)\}/);
 });
 
-test("Approvals page exposes explicit execution after approval", () => {
-  assert.match(mainSource, /const executeApproval = async \(approval\) => \{\n\s+if \(!window\.confirm\(`Execute "\$\{approval\.title \|\| "this approved action"\}" now\? Pillar Time may write to Google Calendar or Linear, then record the result in the audit log\.`\)\) return;\n\s+setApprovalMessage\(""\);\n\s+try \{\n\s+await mutate\(`\/api\/approvals\/\$\{approval\.id\}\/execute`, \{\}, "POST"\);/);
+test("Approvals page preserves explicit execution for non-calendar actions", () => {
+  assert.match(mainSource, /const executeApproval = async \(approval\) => \{\n\s+if \(!window\.confirm\(`Execute "\$\{approval\.title \|\| "this approved action"\}" now\? This may update Linear and record the result in the audit log\.`\)\) return;\n\s+setApprovalMessage\(""\);\n\s+try \{\n\s+await mutate\(`\/api\/approvals\/\$\{approval\.id\}\/execute`, \{\}, "POST"\);/);
   assert.match(mainSource, /setApprovalMessage\(`\$\{approval\.title \|\| "Approval"\} executed\.`\);/);
   assert.match(mainSource, /setApprovalMessage\(error\.message \|\| "Could not execute approval\."\);/);
-  assert.match(mainSource, /desc="Human review is the center of the console\. Approve first, then execute to write to Calendar or Linear\."/);
+  assert.match(mainSource, /desc="Calendar proposals are historical only\. No calendar events can be created\."/);
   assert.match(mainSource, /a\.status === "approved" \? <Button icon="run" kind="primary" aria-label=\{`Execute \$\{a\.title \|\| "approved action"\} now`\} title=\{`Execute \$\{a\.title \|\| "this approved action"\} now`\} onClick=\{\(\) => executeApproval\(a\)\}>Execute<\/Button> : null/);
   assert.match(mainSource, /a\.status === "approved" \|\| a\.status === "executed" \? "ok"/);
   assert.match(mainSource, /\{a\.resolutionNote && <small>\{a\.resolutionNote\}<\/small>\}/);
@@ -853,7 +854,7 @@ test("Google Calendar selection explains why the final selected calendar cannot 
 });
 
 test("Google Calendar disconnect failures stay visible in the connector modal", () => {
-  assert.match(mainSource, /const disconnectGoogleCalendar = async \(\) => \{\n\s+if \(!window\.confirm\("Disconnect Google Calendar\? Pillar Time will stop reading your agenda and cannot create approved schedule blocks until you reconnect\."\)\) return;\n\s+setGoogleCalendarMessage\(""\);\n\s+try \{\n\s+await mutate\("\/api\/google-calendar\/disconnect", \{\}, "POST"\);/);
+  assert.match(mainSource, /const disconnectGoogleCalendar = async \(\) => \{\n\s+if \(!window\.confirm\("Disconnect Google Calendar\? Availability will remain unknown until you reconnect\."\)\) return;\n\s+setGoogleCalendarMessage\(""\);\n\s+try \{\n\s+await mutate\("\/api\/google-calendar\/disconnect", \{\}, "POST"\);/);
   assert.match(mainSource, /setGoogleCalendarMessage\("Google Calendar disconnected\."\);\n\s+\} catch \(error\) \{\n\s+setGoogleCalendarMessage\(error\.message \|\| "Could not disconnect Google Calendar\."\);/);
   assert.doesNotMatch(mainSource, /setGoogleCalendarMessage\(""\);\n\s+await mutate\("\/api\/google-calendar\/disconnect", \{\}, "POST"\);\n\s+setGoogleCalendarSelection\(\["primary"\]\);/);
 });
@@ -874,8 +875,8 @@ test("Google Calendar setup test action explains missing connection", () => {
 });
 
 test("Google Calendar setup status copy matches connection state", () => {
-  assert.match(mainSource, /const googleCalendarStatusMessage = googleCalendarNeedsWriteReconnect\n\s+\? "Read access is connected\. Choose the calendars that should feed daily planning, then reconnect when you are ready to approve calendar writes\."/);
-  assert.match(mainSource, /: googleCalendarConnected\n\s+\? "Read\/write access is connected\. Choose the calendars that should feed daily planning, then save any selection changes\."\n\s+: "Connect Google, then choose which calendars should feed your daily brief\.";/);
+  assert.match(mainSource, /const googleCalendarStatusMessage = googleCalendarConnected\n\s+\? "Choose the calendars to check, then save any selection changes\."\n\s+: "Connect Google, then choose which calendars should feed your daily brief\.";/);
+  assert.doesNotMatch(mainSource, /googleCalendarNeedsWriteReconnect|Read\/write access is connected/);
   assert.match(mainSource, /\{state\.connectors\?\.googleCalendar\?\.lastError \|\| googleCalendarMessage \|\| googleCalendarStatusMessage\}/);
   assert.doesNotMatch(mainSource, /\|\| "Connect Google, then choose which calendars should feed your daily brief\."\}<\/span>/);
 });
@@ -965,7 +966,7 @@ test("Settings credential save failures stay visible in the setup modal", () => 
 });
 
 test("Telegram command tool exposes success and failure feedback", () => {
-  assert.match(mainSource, /const runCmd = async \(\) => \{\n\s+if \(!window\.confirm\(`Run Telegram command "\$\{cmd\}" now\? This may approve or change local workflow state just like a Telegram message\.`\)\) return;\n\s+setTelegramMessage\(""\);\n\s+setResult\(""\);\n\s+try \{\n\s+const r = await mutate\("\/api\/telegram\/commands", \{ command: cmd \}\);\n\s+setResult\(r\.result\);\n\s+setTelegramMessage\(`\$\{cmd\} command completed\.`\);/);
+  assert.match(mainSource, /const runCmd = async \(\) => \{\n\s+if \(!window\.confirm\(`Run Telegram command "\$\{cmd\}" now\? This records the result locally\. Calendar commands cannot book events\.`\)\) return;\n\s+setTelegramMessage\(""\);\n\s+setResult\(""\);\n\s+try \{\n\s+const r = await mutate\("\/api\/telegram\/commands", \{ command: cmd \}\);\n\s+setResult\(r\.result\);\n\s+setTelegramMessage\(`\$\{cmd\} command completed\.`\);/);
   assert.match(mainSource, /catch \(error\) \{\n\s+setTelegramMessage\(error\.message \|\| "Could not run Telegram command\."\);/);
   assert.match(mainSource, /setTelegramMessage\(error\.message \|\| "Could not save Telegram settings\."\);/);
   assert.match(mainSource, /setTelegramMessage\(error\.message \|\| "Could not send Telegram test\."\);/);
@@ -983,7 +984,7 @@ test("Telegram page advanced actions explain missing credentials", () => {
 
 test("Backend connection errors offer retry and clear after recovery", () => {
   assert.match(mainSource, /setState\(\{ \.\.\.nextState, runtime: \{ \.\.\.\(nextState\.runtime \|\| \{\}\), ffmpeg: ffmpegRuntime\.ffmpeg, stt: sttRuntime\.stt \} \}\);\n\s+setError\(""\);/);
-  assert.match(mainSource, /catch \{\n\s+setState\(nextState\);\n\s+setError\(""\);/);
+  assert.match(mainSource, /catch \{\n\s+if \(sequence < requests\.current\.applied\) return;\n\s+requests\.current\.applied = sequence;\n\s+setState\(nextState\);\n\s+setError\(""\);/);
   assert.match(mainSource, /if \(error\) return <div className="boot boot-error" role="alert" aria-live="assertive">/);
   assert.match(mainSource, /Pillar Time could not reach its local backend\./);
   assert.match(mainSource, /<button type="button" onClick=\{refresh\} title="Retry local backend connection">Retry connection<\/button>/);
@@ -1069,10 +1070,33 @@ test("Perspective deliberation regeneration explains busy state", () => {
   assert.match(mainSource, /disabled=\{!!regenerateDisabledReason\} title=\{regenerateDisabledReason \|\| "Regenerate deliberation"\}/);
 });
 
-test("Calendar approval disabled action explains proposal state", () => {
-  assert.match(mainSource, /const approvalDisabledReason = canExecute\n\s+\? ""\n\s+: status === "executed"\n\s+\? "Calendar blocks have already been added"\n\s+: status === "rejected"\n\s+\? "This calendar proposal was rejected"\n\s+: "Generate a day plan with a calendar proposal first";/);
-  assert.match(mainSource, /disabled=\{!canExecute \|\| !draftBlocks\.length\} title=\{approvalDisabledReason \|\| actionLabel\}/);
-  assert.doesNotMatch(mainSource, /disabled=\{!canExecute\}>\{actionLabel\}<\/Button>/);
+test("Calendar history and changed or expired plans cannot trigger actions", () => {
+  assert.match(mainSource, /calendarHistory\(a\) \? <span>History only<\/span> : a\.status/);
+  assert.match(mainSource, /artifact\.planning\.revision !== time\.planningRevision/);
+  assert.match(mainSource, /!\(expires > Date\.now\(\)\)/);
+  assert.match(mainSource, /current && state === "current" \? \(artifact\.proposedCalendarBlocks/);
+  const tiles = mainSource.slice(mainSource.indexOf("function ProposedCalendarTiles("), mainSource.indexOf("function Today("));
+  assert.doesNotMatch(tiles, /mutate\(|\/api\/approvals|canExecute/);
+});
+
+test("Planner saves explicit goal order, numeric margins and revisions", () => {
+  assert.match(mainSource, /workHours: \{ \.\.\.workHours, weekdays, goals: chosen, travelMinutes: Number\(workHours\.travelMinutes \?\? 0\), prepMinutes: Number\(workHours\.prepMinutes \?\? 0\) \}/);
+  assert.match(mainSource, /meetingBufferMinutes: Number\(meetingBufferMinutes\)/);
+  assert.match(mainSource, /draft\.updatedAt !== preferences\.updatedAt/);
+  assert.match(mainSource, /goal, updatedAt: item\.updatedAt/);
+  assert.match(mainSource, /estimateMinutes: Number\(standingRecurrence\.estimateMinutes\)/);
+});
+
+test("Model review is optional and consent is scoped to one request", () => {
+  assert.equal(mainSource.match(/const \[reviewAI, setReviewAI\] = React\.useState\(false\)/g)?.length, 2);
+  assert.equal(mainSource.match(/setReviewAI\(false\)/g)?.length, 2);
+  assert.match(mainSource, /reviewAI === true \? \{ reviewAI: true \} : \{\}/);
+  assert.match(mainSource, /if \(!confirmSetupReview\(true\)\) \{\n\s+setBriefDraft\(localBriefSetupDraft/);
+  assert.match(mainSource, /if \(!confirmSetupReview\(\)\) return;/);
+  assert.equal(mainSource.match(/JSON\.stringify\(\{ reviewAI: true, briefPrompt/g)?.length, 2);
+  assert.match(mainSource, /setSuggestions\(nextSuggestions\);\n\s+setSelected\(new Set\(\)\);/);
+  assert.match(mainSource, /Up to 3 model calls/);
+  assert.match(mainSource, /Up to 12 model calls/);
 });
 
 test("Today view brief action explains empty first-run state", () => {

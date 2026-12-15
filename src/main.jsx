@@ -159,7 +159,7 @@ const sourceDefinitions = {
     },
   },
   Calendar: {
-    credential: "Requires Google Calendar OAuth. Pillar Time reads today's agenda and can create approved schedule blocks after you reconnect with calendar write scope.",
+    credential: "Requires Google Calendar OAuth. Pillar Time reads the selected calendars to suggest private windows.",
     modes: {
       google: { label: "Selected Google calendars", fields: [] },
     },
@@ -476,7 +476,10 @@ async function openExternalUrl(url) {
 function useConsoleState() {
   const [state, setState] = React.useState(null);
   const [error, setError] = React.useState("");
+  // Never restore an earlier availability check after a mutation or a faster refresh.
+  const requests = React.useRef({ next: 0, applied: 0 });
   const refresh = React.useCallback(async () => {
+    const sequence = ++requests.current.next;
     try {
       const nextState = await api("/api/state");
       try {
@@ -484,13 +487,19 @@ function useConsoleState() {
           api("/api/runtime/ffmpeg"),
           api("/api/runtime/stt"),
         ]);
+        if (sequence < requests.current.applied) return;
+        requests.current.applied = sequence;
         setState({ ...nextState, runtime: { ...(nextState.runtime || {}), ffmpeg: ffmpegRuntime.ffmpeg, stt: sttRuntime.stt } });
         setError("");
       } catch {
+        if (sequence < requests.current.applied) return;
+        requests.current.applied = sequence;
         setState(nextState);
         setError("");
       }
     } catch (e) {
+      if (sequence < requests.current.applied) return;
+      requests.current.applied = sequence;
       setError(e.message);
     }
   }, []);
@@ -503,6 +512,7 @@ function useConsoleState() {
   }, [refresh]);
   const mutate = React.useCallback(async (path, body, method = "POST") => {
     const result = await api(path, { method, body: JSON.stringify(body || {}) });
+    requests.current.applied = ++requests.current.next;
     setState(result.state || result);
     if (result.state) await refresh();
     return result;
@@ -1019,13 +1029,44 @@ function ListRow({ title, sub, right }) {
 }
 
 function latestExecutiveArtifact(state) {
-  const completed = state.workflowRuns?.find((run) => run.status === "completed" && (run.runType === "executive_day" || run.artifact?.runType === "executive_day") && run.artifact);
-  return completed?.artifact || null;
+  // A failed refresh invalidates the previous availability check, even if
+  // yesterday's report is the most recent successful run.
+  const latest = state.workflowRuns?.find((run) => run.runType === "executive_day" || run.artifact?.runType === "executive_day");
+  if (!latest || latest.archivedAt || latest.status !== "completed") return null;
+  return latest.artifact;
 }
 
-function latestCalendarAgenda(state) {
-  const completed = latestExecutiveArtifact(state);
-  return completed?.calendarAgenda || completed?.calendarFetches?.flatMap((fetch) => fetch.events || []) || [];
+function currentPlan(artifact, time) {
+  if (!artifact?.planning || !time.planningRevision || artifact.planning.revision !== time.planningRevision) return false;
+  if (!["current", "no-fit"].includes(artifact.planning.state)) return false;
+  const { expiresAt } = artifact.planning;
+  const generated = Date.parse(artifact.generatedAt);
+  const expires = typeof expiresAt === "number" ? expiresAt : Date.parse(expiresAt);
+  if (!Number.isFinite(generated) || !Number.isFinite(expires) || !(expires > Date.now()) || generated > Date.now()) return false;
+  if (artifact.proposedCalendarBlocks?.some(block => !(Date.parse(block.start) > Date.now()))) return false;
+  const inputs = [time.preferences, ...(time.tasks || []), ...(time.commitments || [])];
+  if (inputs.some(item => Date.parse(item?.updatedAt) > generated)) return false;
+  try {
+    const date = new Intl.DateTimeFormat("sv-SE", { timeZone: time.preferences.timezone });
+    return date.format(generated) === time.todayKey && date.format() === time.todayKey;
+  } catch {
+    return false;
+  }
+}
+
+function ReviewChoice({ checked, onChange }) {
+  return <div className="notice">
+    <label className="check">
+      <input type="checkbox" checked={checked} onChange={event => onChange(event.target.checked)} />
+      Use AI for this run only
+    </label>
+    <span>Optional. Sends selected issue evidence, agenda times without names and proposed time windows to your model, hosted Jev and, if required, an independent CLEF reviewer. Up to 12 model calls may incur charges. With this off, the planner uses no model calls.</span>
+  </div>;
+}
+
+function confirmSetupReview(includeOwner = false) {
+  const details = includeOwner ? "this setup request, owner name and product name" : "this setup request";
+  return window.confirm(`Send ${details} to your model, hosted Jev and, if required, an independent CLEF reviewer? Up to 3 model calls may incur charges. Cancel to skip AI.`);
 }
 
 function todayTime(state) {
@@ -1039,7 +1080,13 @@ function displayCadence(value = "") {
     .join(" ");
 }
 
-function TimeSuggestionCard({ suggestion, mutate, onDismiss }) {
+function canPlanTask(task) {
+  return task && ["manual", "local", "onboarding", "quick-capture", "context-intake"].includes(task.source ?? "manual")
+    && ["inbox", "open", "active", "in_progress", "planned", "todo"].includes(task.status ?? "inbox")
+    && !task.sourceSystem && !task.sourceExternalId && !task.waitingOn && !task.completedAt && !task.recurrence?.type;
+}
+
+function TimeSuggestionCard({ suggestion, mutate, full }) {
   const [message, setMessage] = React.useState("");
   const [expanded, setExpanded] = React.useState(false);
   const accept = async () => {
@@ -1049,6 +1096,7 @@ function TimeSuggestionCard({ suggestion, mutate, onDismiss }) {
         title: suggestion.title,
         notes: suggestion.reason || suggestion.notes || "",
         sourceSuggestionId: suggestion.feedbackKey || suggestion.id,
+        taskRevision: suggestion.taskRevision,
       });
       setMessage("Accepted into Today’s Three.");
     } catch (error) {
@@ -1058,8 +1106,7 @@ function TimeSuggestionCard({ suggestion, mutate, onDismiss }) {
   const feedback = async (value) => {
     setMessage("");
     try {
-      await mutate(`/api/time/suggestions/${encodeURIComponent(suggestion.feedbackKey || suggestion.id || suggestion.title)}/feedback`, { feedback: value });
-      onDismiss?.(suggestion.feedbackKey || suggestion.id || suggestion.title);
+      await mutate(`/api/time/suggestions/${encodeURIComponent(suggestion.feedbackKey || suggestion.id || suggestion.title)}/feedback`, { feedback: value, title: suggestion.title });
       setMessage(value === "notToday" ? "Moved out of today." : "Feedback saved.");
     } catch (error) {
       setMessage(error.message || "Could not save suggestion feedback.");
@@ -1078,159 +1125,47 @@ function TimeSuggestionCard({ suggestion, mutate, onDismiss }) {
     </div>}
     <div className="chips"><span>{suggestion.leverageCategory || "admin"}</span><span>{suggestion.source || "manual"}</span>{suggestion.estimateMinutes && <span>{suggestion.estimateMinutes} min</span>}</div>
     <div className="row tight-row">
-      <Button icon="check" kind="primary" onClick={accept}>Accept</Button>
+      <Button icon="check" kind="primary" disabled={full} title={full ? "Remove a commitment before adding another" : "Add to Today’s Three"} onClick={accept}>Accept</Button>
       <Button icon="clock" onClick={() => feedback("notToday")}>Not Today</Button>
       <Button icon="x" onClick={() => feedback("incorrect")}>Incorrect</Button>
+      <Button onClick={() => feedback("never")}>Never suggest</Button>
     </div>
     {message && <p className={message.includes("Could not") ? "warn-text" : "ok-text"}>{message}</p>}
   </div>;
 }
 
-function toDateTimeLocal(value) {
-  if (!value) return "";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "";
-  const offset = date.getTimezoneOffset();
-  return new Date(date.getTime() - offset * 60000).toISOString().slice(0, 16);
-}
-
-function fromDateTimeLocal(value) {
-  if (!value) return "";
-  const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? "" : date.toISOString();
-}
-
-function minutesBetween(start, end) {
-  const startDate = new Date(start);
-  const endDate = new Date(end);
-  if (Number.isNaN(startDate.getTime()) || Number.isNaN(endDate.getTime())) return 30;
-  return Math.max(15, Math.round((endDate.getTime() - startDate.getTime()) / 60000));
-}
-
-function withBlockDuration(block, minutes) {
-  const start = new Date(block.start);
-  if (Number.isNaN(start.getTime())) return block;
-  const nextMinutes = Math.max(15, Math.min(240, Number(minutes || block.minutes || 30)));
-  return { ...block, minutes: nextMinutes, end: new Date(start.getTime() + nextMinutes * 60000).toISOString() };
-}
-
-function ProposedCalendarTiles({ artifact, approvals = [], mutate, setRoute }) {
-  const blocks = artifact?.proposedCalendarBlocks || [];
-  const proposalApprovals = approvals.filter((approval) => approval.kind === "calendar.proposed_schedule");
-  const artifactApproval = proposalApprovals.find((approval) => approval.payload?.runId === artifact?.runId || approval.runId === artifact?.runId);
-  const fallbackApproval = proposalApprovals.find((approval) => approval.status === "pending") || proposalApprovals[0];
-  const approval = artifactApproval || fallbackApproval;
-  const sourceBlocks = approval?.payload?.blocks?.length ? approval.payload.blocks : blocks;
-  const [draftBlocks, setDraftBlocks] = React.useState(sourceBlocks);
-  React.useEffect(() => {
-    setDraftBlocks(sourceBlocks);
-  }, [approval?.id, JSON.stringify(sourceBlocks)]);
-  const [message, setMessage] = React.useState("");
-  const status = approval?.status || "missing";
-  const needsReconnect = /reconnect google calendar/i.test(`${approval?.resolutionNote || ""} ${message || ""}`);
-  const actionLabel = status === "pending"
-    ? "Approve Calendar"
-    : status === "approved"
-      ? "Retry Calendar Write"
-      : status === "executed"
-        ? "Calendar Added"
-        : status === "rejected"
-          ? "Calendar Rejected"
-          : "No Approval Available";
-  const canExecute = status === "pending" || status === "approved";
-  const canEdit = status === "pending";
-  const approvalDisabledReason = canExecute
-    ? ""
-    : status === "executed"
-      ? "Calendar blocks have already been added"
-      : status === "rejected"
-        ? "This calendar proposal was rejected"
-        : "Generate a day plan with a calendar proposal first";
-  const approve = async () => {
-    if (!approval) {
-      setMessage("No pending calendar approval found.");
-      return;
-    }
-    setMessage("");
-    try {
-      if (approval.status === "pending") await mutate(`/api/approvals/${approval.id}`, { payload: { blocks: draftBlocks } }, "PATCH");
-      if (approval.status === "pending") await mutate(`/api/approvals/${approval.id}`, { status: "approved" }, "PATCH");
-      await mutate(`/api/approvals/${approval.id}/execute`, {}, "POST");
-      setMessage("Calendar blocks were added.");
-    } catch (error) {
-      setMessage(error.message || "Calendar approval failed.");
-    }
-  };
-  const saveDraft = async () => {
-    if (!approval) {
-      setMessage("No pending calendar approval found.");
-      return;
-    }
-    setMessage("");
-    try {
-      await mutate(`/api/approvals/${approval.id}`, { payload: { blocks: draftBlocks } }, "PATCH");
-      setMessage("Calendar proposal saved.");
-    } catch (error) {
-      setMessage(error.message || "Could not save calendar proposal.");
-    }
-  };
-  const reject = async () => {
-    if (!approval) return;
-    if (!window.confirm("Reject this proposed calendar? No blocks will be added to Google Calendar.")) return;
-    setMessage("");
-    try {
-      await mutate(`/api/approvals/${approval.id}`, { status: "rejected", note: "Rejected from Proposed Calendar review." }, "PATCH");
-      setMessage("Calendar proposal rejected.");
-    } catch (error) {
-      setMessage(error.message || "Could not reject calendar proposal.");
-    }
-  };
-  const updateBlock = (index, patch) => {
-    setDraftBlocks((current) => current.map((block, i) => i === index ? { ...block, ...patch } : block));
-  };
-  const updateBlockStart = (index, value) => {
-    setDraftBlocks((current) => current.map((block, i) => {
-      if (i !== index) return block;
-      const start = fromDateTimeLocal(value);
-      if (!start) return block;
-      return withBlockDuration({ ...block, start }, block.minutes || minutesBetween(block.start, block.end));
-    }));
-  };
-  const updateBlockMinutes = (index, minutes) => {
-    setDraftBlocks((current) => current.map((block, i) => i === index ? withBlockDuration(block, minutes) : block));
-  };
-  const removeBlock = (index) => {
-    const block = draftBlocks[index];
-    if (!window.confirm(`Remove "${block?.title || "this block"}" from the proposed calendar?`)) return;
-    setDraftBlocks((current) => current.filter((_, i) => i !== index));
-  };
-  if (!blocks.length && !draftBlocks.length) return null;
+function ProposedCalendarTiles({ artifact, time, current, setRoute }) {
+  const { state, reason, observedAt, expiresAt } = artifact?.planning || {};
+  const [dismissed, setDismissed] = React.useState(null);
+  const hidden = dismissed === artifact?.generatedAt;
+  const blocks = current && state === "current" ? (artifact.proposedCalendarBlocks || []) : [];
+  const safe = blocks.every(block => Date.parse(block.start) >= Date.now() && Date.parse(block.end) > Date.parse(block.start));
+  const format = value => new Date(value).toLocaleString([], { weekday: "short", hour: "numeric", minute: "2-digit", timeZone: time.preferences.timezone });
+  const show = !hidden && safe && blocks.length > 0;
+  const message = !artifact ? "Choose your priorities, then generate a day plan to check your calendars."
+    : state === "unknown" ? reason || "Calendar coverage is unknown. Generate a new day plan."
+    : !current || !safe ? "This check is out of date. Generate a new day plan before relying on a time."
+    : hidden ? "Left open. Nothing was booked."
+    : reason || (show ? "Checked against the selected calendars." : "Availability is unknown. Generate a day plan to check again.");
   return <section className="panel proposed-calendar-panel">
     <div className="proposed-calendar-head">
-      <PanelTitle icon="calendar" title="Proposed Calendar" sub="Approval-gated blocks built around hard calendar commitments." />
+      <PanelTitle icon="calendar" title="Private time suggestions" sub="Nothing is booked. Generate Day Plan to recheck availability." />
       <div className="row tight-row">
-        {canEdit && <Button icon="save" onClick={saveDraft}>Save Proposal</Button>}
-        {canEdit && <Button icon="x" onClick={reject}>Reject</Button>}
-        <Button icon={status === "approved" ? "restart" : "check"} kind="primary" onClick={approve} disabled={!canExecute || !draftBlocks.length} title={approvalDisabledReason || actionLabel}>{actionLabel}</Button>
+        <Button icon="planner" onClick={() => setRoute("planner")}>Priorities and hours</Button>
+        {show && <Button icon="x" onClick={() => setDismissed(artifact.generatedAt)}>Leave open</Button>}
       </div>
     </div>
-    {approval && status !== "pending" && <div className={`approval-state-note ${status === "executed" ? "ok-text" : status === "approved" ? "warn-text" : "muted-text"}`}>
-      {status === "approved" ? `Approved, but not written to Google Calendar${approval.resolutionNote ? `: ${approval.resolutionNote}` : "."}` : `Calendar proposal ${status}.`}
-      {needsReconnect && setRoute && <Button type="button" icon="settings" onClick={() => setRoute("settings")}>Open Settings</Button>}
+    <p role="status">{message}</p>
+    {current && safe && <p className="hint">Checked {format(observedAt || artifact.generatedAt)} · Expires {format(expiresAt)} · {time.preferences.timezone}</p>}
+    {show && <div className="calendar-proposal-list">
+      {blocks.map((block, index) => <ListRow key={block.id || index}
+        title={block.title}
+        sub={[block.reason, block.tradeoff, block.exactNextStep].filter(Boolean).join(" · ")}
+        right={<strong>{format(block.start)} – {format(block.end)}</strong>} />)}
     </div>}
-    <div className="calendar-proposal-list">
-      {draftBlocks.map((block, index) => <div className="calendar-proposal-row" key={block.id || `${block.start}-${block.title}-${index}`}>
-        <Field label="Block" value={block.title || ""} onChange={(title) => updateBlock(index, { title })} disabled={!canEdit} />
-        <Field label="Start" type="datetime-local" value={toDateTimeLocal(block.start)} onChange={(start) => updateBlockStart(index, start)} disabled={!canEdit} />
-        <Field label="Minutes" value={String(block.minutes || minutesBetween(block.start, block.end))} onChange={(minutes) => updateBlockMinutes(index, minutes)} disabled={!canEdit} />
-        <small>{block.category} · {new Date(block.end).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}</small>
-        {canEdit && <Button icon="trash" aria-label={`Remove ${block.title || "calendar block"}`} title={`Remove ${block.title || "calendar block"}`} onClick={() => removeBlock(index)} />}
-      </div>)}
-    </div>
-    {(artifact?.classificationWarnings || []).length > 0 && <ul className="context-warning" aria-label="Calendar planning warnings">
+    {current && (artifact?.classificationWarnings || []).length > 0 && <ul className="context-warning" aria-label="Calendar planning warnings">
       {artifact.classificationWarnings.map((warning, index) => <li key={`${index}-${warning}`}>{warning}</li>)}
     </ul>}
-    {message && <p className={message.includes("added") || message.includes("saved") || message.includes("rejected") ? "ok-text" : "warn-text"}>{message}</p>}
   </section>;
 }
 
@@ -1244,20 +1179,49 @@ function Today({ state, mutate, runWorkflow, setRoute, workflowDisabledReason = 
   const [captureMessage, setCaptureMessage] = React.useState("");
   const [commitmentMessage, setCommitmentMessage] = React.useState("");
   const latestArtifact = latestExecutiveArtifact(state);
-  const agenda = latestCalendarAgenda(state).slice(0, 8);
+  const [, checkAgain] = React.useReducer(value => value + 1, 0);
+  const current = currentPlan(latestArtifact, time);
+  React.useEffect(() => {
+    if (!current) return;
+    const { expiresAt } = latestArtifact.planning;
+    const expiry = typeof expiresAt === "number" ? expiresAt : Date.parse(expiresAt);
+    const next = Math.min(expiry, ...(latestArtifact.proposedCalendarBlocks || []).map(block => Date.parse(block.start)));
+    const timer = setTimeout(checkAgain, Math.max(0, next - Date.now() + 1));
+    document.addEventListener("visibilitychange", checkAgain);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener("visibilitychange", checkAgain);
+    };
+  }, [current, latestArtifact]);
+  const agenda = current ? (latestArtifact.calendarAgenda || []).slice(0, 8) : [];
+  const [reviewAI, setReviewAI] = React.useState(false);
   const activeCommitments = (time.commitments || []).filter((item) => item.status === "active");
-  const [hiddenSuggestionKeys, setHiddenSuggestionKeys] = React.useState(new Set());
+  const undoFeedback = async (item) => {
+    setCommitmentMessage("");
+    try {
+      await mutate(`/api/time/suggestions/${encodeURIComponent(item.key)}/feedback`, { feedback: "undo" });
+    } catch {
+      setCommitmentMessage("Could not undo this choice. Try again.");
+    }
+  };
+  const acceptedTask = suggestion => activeCommitments.find(item =>
+    item.sourceSuggestionId === suggestion.feedbackKey || (!item.sourceSuggestionId && item.title === suggestion.title));
   const suggestions = (time.suggestions || [])
-    .filter((suggestion) => !hiddenSuggestionKeys.has(suggestion.feedbackKey || suggestion.id || suggestion.title))
+    .filter(suggestion => {
+      const task = time.tasks?.find(item => item.id === suggestion.taskId);
+      if (!canPlanTask(task) || task.updatedAt !== suggestion.taskRevision) return false;
+      const accepted = acceptedTask(suggestion);
+      return !accepted || accepted.needsReconfirmation || (accepted.sourceSuggestionId && Date.parse(task.updatedAt) > Date.parse(accepted.updatedAt));
+    })
     .slice(0, 6);
   const missingDayPlanContext = [
     state.connectors?.googleCalendar?.status === "ready" ? "" : "Calendar",
     state.connectors?.linear?.status === "ready" ? "" : "Linear",
-    state.model?.status === "ready" ? "" : "model",
+    !reviewAI || state.model?.status === "ready" ? "" : "model",
   ].filter(Boolean);
   const dayPlanPreflight = missingDayPlanContext.length
     ? `Generate works with available local context. Missing connectors will be reported: ${missingDayPlanContext.join(", ")}.`
-    : "Generate will use Calendar, Linear, model synthesis, and local context.";
+    : "Generate will check Calendar, Linear and your local planning inputs.";
   React.useEffect(() => {
     window.__pillarTimeUnsavedTodayInput = !!capture.trim() || !!contextText.trim();
     return () => {
@@ -1344,7 +1308,7 @@ function Today({ state, mutate, runWorkflow, setRoute, workflowDisabledReason = 
           source: "context-intake",
           leverageCategory: "leadership",
           priority: "normal",
-          estimateMinutes: standingRecurrence.estimateMinutes,
+          estimateMinutes: Number(standingRecurrence.estimateMinutes),
           recurrence: {
             type: "standingCommitment",
             frequency: standingRecurrence.frequency,
@@ -1369,7 +1333,8 @@ function Today({ state, mutate, runWorkflow, setRoute, workflowDisabledReason = 
       const saved = await saveContext();
       if (!saved) return;
     }
-    await runWorkflow();
+    setReviewAI(false);
+    await runWorkflow(reviewAI);
   };
   const generateDayPlan = async () => {
     if (capture.trim()) {
@@ -1384,7 +1349,8 @@ function Today({ state, mutate, runWorkflow, setRoute, workflowDisabledReason = 
       <Icon name={missingDayPlanContext.length ? "help" : "check"} />
       <span>{dayPlanPreflight}</span>
     </div>
-    <ProposedCalendarTiles artifact={latestArtifact} approvals={state.approvals || []} mutate={mutate} setRoute={setRoute} />
+    <ReviewChoice checked={reviewAI} onChange={setReviewAI} />
+    <ProposedCalendarTiles artifact={latestArtifact} time={time} current={current} setRoute={setRoute} />
     <div className="metric-grid">
       <Metric label="Today" value={time.todayKey || "-"} sub={time.preferences?.timezone || "local"} />
       <Metric label="Today’s Three" value={activeCommitments.filter((item) => item.status === "active").length} sub="accepted commitments" />
@@ -1393,13 +1359,16 @@ function Today({ state, mutate, runWorkflow, setRoute, workflowDisabledReason = 
     </div>
     <div className="time-layout">
       <section className="panel">
-        <PanelTitle icon="today" title="Highest Leverage Today" sub="These are offerings, not orders. Change them until they fit the day." />
-        <div className="time-card-list">{suggestions.length ? suggestions.map((suggestion) => <TimeSuggestionCard key={suggestion.id || suggestion.feedbackKey || suggestion.title} suggestion={suggestion} mutate={mutate} onDismiss={(key) => setHiddenSuggestionKeys((current) => new Set([...current, key]))} />) : <Empty icon="planner" title="No ranked suggestions yet" body="Capture a task, add standing commitments, or connect Calendar/Linear." />}</div>
+        <PanelTitle icon="today" title="Suggestions" sub="Accept to add a commitment. Not Today lasts until your next local day." />
+        <div className="time-card-list">{suggestions.length ? suggestions.map((suggestion) => <TimeSuggestionCard key={suggestion.id || suggestion.feedbackKey || suggestion.title} suggestion={suggestion} mutate={mutate} full={activeCommitments.length >= 3 && !acceptedTask(suggestion)} />) : <Empty icon="planner" title="No ranked suggestions yet" body="Capture a local task or assign it a goal in Planner." />}</div>
       </section>
       <section className="panel">
-        <PanelTitle icon="check" title="Today’s Three" sub="The commitments Pillar Time will protect for this date." />
+        <PanelTitle icon="check" title="Today’s Three" sub="Choose up to three private commitments for today. After editing a task, accept it again to plan it." />
+        {(time.dismissed || []).map(item => <ListRow key={item.key} title={item.title || "Dismissed suggestion"}
+          sub={{ notToday: "Not today", incorrect: "Incorrect", never: "Never suggest" }[item.feedback]}
+          right={<Button onClick={() => undoFeedback(item)}>Undo</Button>} />)}
         {commitmentMessage && <p className={commitmentMessage.includes("Could not") ? "warn-text" : "ok-text"}>{commitmentMessage}</p>}
-        {activeCommitments.length ? activeCommitments.map((item) => <ListRow key={item.id} title={item.title} sub={item.notes || item.status} right={<div className="row tight-row"><Button icon="check" aria-label={`Mark ${item.title || "commitment"} done`} title={`Mark ${item.title || "this commitment"} done`} onClick={() => completeDailyCommitment(item)}>Done</Button><Button icon="x" aria-label={`Remove ${item.title || "commitment"} from Today's Three`} title={`Remove ${item.title || "this commitment"} from Today's Three`} onClick={() => removeDailyCommitment(item)}>Remove</Button></div>} />) : <Empty icon="check" title="No commitments selected" body="Accept up to three high-leverage suggestions or add one from Planner." />}
+        {activeCommitments.length ? activeCommitments.map((item) => <ListRow key={item.id} title={item.title} sub={item.needsReconfirmation ? "Task changed. Accept the current suggestion again or remove this commitment." : item.notes || item.status} right={<div className="row tight-row"><Button icon="check" aria-label={`Mark ${item.title || "commitment"} done`} title={`Mark ${item.title || "this commitment"} done`} onClick={() => completeDailyCommitment(item)}>Done</Button><Button icon="x" aria-label={`Remove ${item.title || "commitment"} from Today's Three`} title={`Remove ${item.title || "this commitment"} from Today's Three`} onClick={() => removeDailyCommitment(item)}>Remove</Button></div>} />) : <Empty icon="check" title="No commitments selected" body="Accept up to three high-leverage suggestions or add one from Planner." />}
         <form className="quick-capture" onSubmit={addTask}>
           <input aria-label="Quick capture task or obligation" value={capture} onChange={(event) => setCapture(event.target.value)} placeholder="Quick capture a task or obligation" />
           <Button icon="plus" kind="primary" disabled={!capture.trim()} title={!capture.trim() ? "Type a task or obligation first" : "Capture task or obligation"}>Capture</Button>
@@ -1419,7 +1388,7 @@ function Today({ state, mutate, runWorkflow, setRoute, workflowDisabledReason = 
             <Field label="Start date" type="date" value={standingRecurrence.startDate} onChange={(startDate) => setStandingRecurrence({ ...standingRecurrence, startDate })} />
             <Field label="End date" type="date" value={standingRecurrence.endDate} onChange={(endDate) => setStandingRecurrence({ ...standingRecurrence, endDate })} />
             <Select label="Preferred window" value={standingRecurrence.preferredWindow} onChange={(preferredWindow) => setStandingRecurrence({ ...standingRecurrence, preferredWindow })} options={["morning", "afternoon", "evening", "flexible"]} />
-            <Field label="Estimate minutes" value={String(standingRecurrence.estimateMinutes)} onChange={(estimateMinutes) => setStandingRecurrence({ ...standingRecurrence, estimateMinutes })} />
+            <Field label="Estimate minutes" type="number" min={1} max={1440} required value={String(standingRecurrence.estimateMinutes)} onChange={(estimateMinutes) => setStandingRecurrence({ ...standingRecurrence, estimateMinutes })} />
           </div>}
           <TextArea label="Paste or type context" value={contextText} onChange={setContextText} rows={5} placeholder="Paste a statement, commitment list, or task notes here." />
           <label className="file-context-input"><Upload className="ico" /><span>Import text file</span><input type="file" accept=".txt,.md,.csv,.json,.text" onChange={importContextFile} /></label>
@@ -1441,6 +1410,126 @@ function Today({ state, mutate, runWorkflow, setRoute, workflowDisabledReason = 
       </section>
     </div>
   </Page>;
+}
+
+function PlanningRules({ preferences, mutate }) {
+  const [draft, setDraft] = React.useState(null);
+  const [message, setMessage] = React.useState("");
+  const [busy, setBusy] = React.useState(false);
+  const rules = draft || preferences;
+  const { workHours, protectedHours, timezone, meetingBufferMinutes } = rules;
+  const goals = workHours.goals || [];
+  const weekdays = workHours.weekdays ?? [0, 1, 2, 3, 4, 5, 6];
+  const update = patch => {
+    setDraft({ ...rules, ...patch });
+    setMessage("");
+  };
+  const updateHours = patch => update({ workHours: { ...workHours, ...patch } });
+  const moveGoal = index => {
+    const reordered = [...goals];
+    [reordered[index - 1], reordered[index]] = [reordered[index], reordered[index - 1]];
+    updateHours({ goals: reordered });
+  };
+  const changeProtection = (index, patch) => update({
+    protectedHours: protectedHours.map((row, i) => i === index ? { ...row, ...patch } : row),
+  });
+  React.useEffect(() => {
+    window.__pillarTimeUnsavedRules = Boolean(draft);
+    return () => { window.__pillarTimeUnsavedRules = false; };
+  }, [draft]);
+  const save = async event => {
+    event.preventDefault();
+    if (!draft || busy) return;
+    if (draft.updatedAt !== preferences.updatedAt) {
+      setMessage("Your settings changed. Reset the form to reload them before saving.");
+      return;
+    }
+    try {
+      new Intl.DateTimeFormat("en-US", { timeZone: timezone.trim() });
+    } catch {
+      setMessage("Enter a valid time zone such as America/Denver.");
+      return;
+    }
+    if ([workHours, ...protectedHours].some(row => row.start === row.end)) {
+      setMessage("Start and end must be different.");
+      return;
+    }
+    const chosen = goals.map((goal, index) => {
+      const title = goal.title.trim();
+      const previous = preferences.workHours.goals?.[index];
+      const unchanged = goal.id === previous?.id && title === previous.title;
+      return { ...goal, title, revision: unchanged ? goal.revision : crypto.randomUUID() };
+    });
+    if (chosen.some(g => !g.title) || new Set(chosen.map(g => g.title.toLowerCase())).size !== chosen.length) {
+      setMessage("Give each priority a distinct name or remove the unused row.");
+      return;
+    }
+    setBusy(true);
+    try {
+      await mutate("/api/time/preferences", {
+        updatedAt: draft.updatedAt,
+        timezone: timezone.trim(),
+        workHours: { ...workHours, weekdays, goals: chosen, travelMinutes: Number(workHours.travelMinutes ?? 0), prepMinutes: Number(workHours.prepMinutes ?? 0) },
+        protectedHours,
+        meetingBufferMinutes: Number(meetingBufferMinutes),
+      }, "PATCH");
+      setMessage("Saved. Generate a new day plan in Today to check these hours.");
+      setDraft(null);
+    } catch (error) {
+      setMessage(error.message || "Could not save priorities and hours.");
+    } finally {
+      setBusy(false);
+    }
+  };
+  const minutes = { type: "number", min: 0, max: 1440, step: 1, required: true };
+  return <form className="panel form" onSubmit={save}>
+    <div className="two">
+      <section className="form">
+        <PanelTitle icon="planner" title="My priorities" sub="Today's commitments come first. Choose up to three goals for your other tasks, in order." />
+        {goals.map((goal, index) => <div className="row tight-row" key={goal.id}>
+          <Field label={`Priority ${index + 1}`} value={goal.title} required maxLength={160}
+            onChange={title => updateHours({ goals: goals.map((row, i) => i === index ? { ...row, title } : row) })} />
+          {index > 0 && <Button type="button" onClick={() => moveGoal(index)} aria-label={`Move priority ${index + 1} up`}>Move up</Button>}
+          <Button type="button" onClick={() => updateHours({ goals: goals.filter((_, i) => i !== index) })} aria-label={`Remove priority ${index + 1}`}>Remove</Button>
+        </div>)}
+        {goals.length < 3 && <Button icon="plus" type="button" onClick={() => updateHours({ goals: [...goals, { id: crypto.randomUUID(), title: "" }] })}>Add priority</Button>}
+        <p className="hint">Save priorities before linking a task. Renaming a priority leaves tasks linked by its old title unassigned.</p>
+        <PanelTitle icon="clock" title="Meeting margins" sub="Minutes before and after busy time. Preparation is before only. Enter zero to skip a margin." />
+        <div className="row">
+          <Field {...minutes} label="Buffer" value={meetingBufferMinutes} onChange={value => update({ meetingBufferMinutes: value })} />
+          <Field {...minutes} label="Preparation" value={workHours.prepMinutes ?? 0} onChange={prepMinutes => updateHours({ prepMinutes })} />
+          <Field {...minutes} label="Travel" value={workHours.travelMinutes ?? 0} onChange={travelMinutes => updateHours({ travelMinutes })} />
+        </div>
+      </section>
+      <section className="form">
+        <PanelTitle icon="calendar" title="My workweek" sub="Work only fits on checked days, within these hours. An earlier end means the following day." />
+        <Field label="Time zone" required value={timezone} onChange={value => update({ timezone: value })} />
+        <div className="row" role="group" aria-label="Workdays">
+          {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((day, index) => <label className="check" key={day}>
+            <input type="checkbox" checked={weekdays.includes(index)} onChange={event => updateHours({
+              weekdays: event.target.checked ? [...weekdays, index] : weekdays.filter(day => day !== index),
+            })} />{day}
+          </label>)}
+        </div>
+        <div className="row">
+          <Field label="Start work" type="time" required value={workHours.start} onChange={start => updateHours({ start })} />
+          <Field label="Finish work" type="time" required value={workHours.end} onChange={end => updateHours({ end })} />
+        </div>
+        <PanelTitle icon="clock" title="Protected time" sub="These periods stay unavailable every day." />
+        {protectedHours.map((rule, index) => <div className="row tight-row" key={index}>
+          <Field label={`Protected start ${index + 1}`} type="time" required value={rule.start} onChange={start => changeProtection(index, { start })} />
+          <Field label={`Protected end ${index + 1}`} type="time" required value={rule.end} onChange={end => changeProtection(index, { end })} />
+          <Button type="button" aria-label={`Remove protected period ${index + 1}`} onClick={() => update({ protectedHours: protectedHours.filter((_, i) => i !== index) })}>Remove</Button>
+        </div>)}
+        <Button icon="plus" type="button" onClick={() => update({ protectedHours: [...protectedHours, { start: "", end: "" }] })}>Protect time</Button>
+      </section>
+    </div>
+    <div className="row">
+      <Button icon="save" kind="primary" disabled={!draft || busy}>Save priorities and hours</Button>
+      {draft && <Button type="button" disabled={busy} onClick={() => { setDraft(null); setMessage(""); }}>Reset form</Button>}
+      {message && <span role="status">{message}</span>}
+    </div>
+  </form>;
 }
 
 function Planner({ state, mutate }) {
@@ -1465,7 +1554,11 @@ function Planner({ state, mutate }) {
     if (!task.title.trim()) return;
     setPlannerMessage("");
     try {
-      await mutate("/api/time/tasks", task);
+      if (task.goal && !goalChoices.some(option => option.value === task.goal)) {
+        setPlannerMessage("Choose a current goal or leave the task unassigned.");
+        return;
+      }
+      await mutate("/api/time/tasks", { ...task, estimateMinutes: Number(task.estimateMinutes) });
       setTask(emptyTaskForm);
       setTaskBaseline(emptyTaskForm);
       window.__pillarTimeUnsavedPlannerDraft = false;
@@ -1479,7 +1572,7 @@ function Planner({ state, mutate }) {
     if (!window.confirm(`Archive "${title}"? It will leave the active planning backlog and stop showing as a Today candidate.`)) return;
     setPlannerMessage("");
     try {
-      await mutate(`/api/time/tasks/${item.id}`, { status: "archived" }, "PATCH");
+      await mutate(`/api/time/tasks/${item.id}`, { status: "archived", updatedAt: item.updatedAt }, "PATCH");
       setPlannerMessage(`${title} archived.`);
     } catch (error) {
       setPlannerMessage(error.message || "Could not archive task.");
@@ -1488,10 +1581,19 @@ function Planner({ state, mutate }) {
   const completeTask = async (item) => {
     setPlannerMessage("");
     try {
-      await mutate(`/api/time/tasks/${item.id}`, { status: "done" }, "PATCH");
+      await mutate(`/api/time/tasks/${item.id}`, { status: "done", updatedAt: item.updatedAt }, "PATCH");
       setPlannerMessage(`${item.title || "Task"} marked done.`);
     } catch (error) {
       setPlannerMessage(error.message || "Could not mark task done.");
+    }
+  };
+  const linkTask = async (item, goal) => {
+    setPlannerMessage("");
+    try {
+      await mutate(`/api/time/tasks/${item.id}`, { goal, updatedAt: item.updatedAt }, "PATCH");
+      setPlannerMessage("Goal updated. Confirm this task again if it was a commitment.");
+    } catch (error) {
+      setPlannerMessage(error.message || "Could not update this task.");
     }
   };
   const createDate = async (event) => {
@@ -1544,22 +1646,31 @@ function Planner({ state, mutate }) {
       setPlannerMessage(error.message || "Could not delete important date.");
     }
   };
-  return <Page title="Planner" desc="Capture obligations, map leverage, and keep personal dates beside work context." wide>
+  const goalChoices = [{ value: "", label: "Unassigned" }, ...(time.preferences.workHours.goals || []).map(goal => ({ value: goal.id, label: goal.title }))];
+  return <Page title="Planner" desc="Choose your priorities and the hours you want to keep open." wide>
+    <PlanningRules preferences={time.preferences} mutate={mutate} />
     {plannerMessage && <p className={plannerMessage.includes("Could not") ? "warn-text" : "ok-text"}>{plannerMessage}</p>}
     <div className="split">
       <section className="panel">
         <PanelTitle icon="planner" title="Add Task" sub="Rankable work that can become a Today suggestion." />
         <form className="form" onSubmit={createTask}>
           <Field label="Title" value={task.title} onChange={(title) => setTask({ ...task, title })} />
+          <Select label="Goal" value={task.goal || ""} onChange={goal => setTask({ ...task, goal })} options={goalChoices} />
           <TextArea label="Notes" value={task.notes || ""} rows={3} onChange={(notes) => setTask({ ...task, notes })} />
           <Select label="Leverage" value={task.leverageCategory} onChange={(leverageCategory) => setTask({ ...task, leverageCategory })} options={["unblock", "launchRevenue", "leadership", "deadline", "healthFamilyRecovery", "deepWork", "admin"]} />
-          <div className="row"><Field label="Estimate minutes" value={String(task.estimateMinutes)} onChange={(estimateMinutes) => setTask({ ...task, estimateMinutes })} /><Select label="Priority" value={task.priority} onChange={(priority) => setTask({ ...task, priority })} options={["low", "normal", "high"]} /></div>
+          <div className="row"><Field label="Estimate minutes" type="number" min={1} max={1440} required value={String(task.estimateMinutes)} onChange={(estimateMinutes) => setTask({ ...task, estimateMinutes })} /><Select label="Priority" value={task.priority} onChange={(priority) => setTask({ ...task, priority })} options={["low", "normal", "high"]} /></div>
           <Button icon="plus" kind="primary" disabled={!task.title.trim()} title={!task.title.trim() ? "Add a task title first" : "Add task"}>Add Task</Button>
         </form>
       </section>
       <section className="panel">
-        <PanelTitle icon="check" title="Task Backlog" sub={`${(time.tasks || []).length} captured tasks.`} />
-        {(time.tasks || []).length ? time.tasks.map((item) => <ListRow key={item.id} title={item.title} sub={`${item.leverageCategory || "admin"} · ${item.status || "inbox"} · ${item.estimateMinutes || 30} min`} right={<div className="row tight-row"><Button icon="check" aria-label={`Mark ${item.title || "task"} done`} title={`Mark ${item.title || "this task"} done`} onClick={() => completeTask(item)}>Done</Button><Button icon="x" aria-label={`Archive ${item.title || "task"}`} title={`Archive ${item.title || "this task"}`} onClick={() => archiveTask(item)}>Archive</Button></div>} />) : <Empty icon="planner" title="No tasks captured" body="Add one task to start giving the ranking engine something real to work with." />}
+        <PanelTitle icon="check" title="Task Backlog" sub={`${(time.tasks || []).length} captured tasks. Changing a goal here saves it immediately.`} />
+        {(time.tasks || []).length ? time.tasks.map((item) => <ListRow key={item.id} title={item.title} sub={`${item.leverageCategory || "admin"} · ${item.status || "inbox"} · ${item.estimateMinutes || 30} min`} right={<div className="row tight-row">
+          {canPlanTask(item) && <Select
+            label={`Goal for ${item.title}`}
+            value={time.preferences.workHours.goals?.find(goal => goal.id === item.goal || goal.title === item.goal)?.id || ""}
+            onChange={goal => linkTask(item, goal)} options={goalChoices}
+          />}
+          <Button icon="check" aria-label={`Mark ${item.title || "task"} done`} title={`Mark ${item.title || "this task"} done`} onClick={() => completeTask(item)}>Done</Button><Button icon="x" aria-label={`Archive ${item.title || "task"}`} title={`Archive ${item.title || "this task"}`} onClick={() => archiveTask(item)}>Archive</Button></div>} />) : <Empty icon="planner" title="No tasks captured" body="Add one task to start giving the ranking engine something real to work with." />}
       </section>
     </div>
     <section className="panel time-section">
@@ -2708,6 +2819,10 @@ function Workflow({ state, runWorkflow }) {
   </Page>;
 }
 
+function calendarHistory(approval) {
+  return [approval.kind, approval.payload?.action].some(action => String(action).startsWith("calendar."));
+}
+
 function Approvals({ state, mutate }) {
   const [approvalMessage, setApprovalMessage] = React.useState("");
   const updateApprovalStatus = async (approval, status) => {
@@ -2721,7 +2836,7 @@ function Approvals({ state, mutate }) {
     }
   };
   const executeApproval = async (approval) => {
-    if (!window.confirm(`Execute "${approval.title || "this approved action"}" now? Pillar Time may write to Google Calendar or Linear, then record the result in the audit log.`)) return;
+    if (!window.confirm(`Execute "${approval.title || "this approved action"}" now? This may update Linear and record the result in the audit log.`)) return;
     setApprovalMessage("");
     try {
       await mutate(`/api/approvals/${approval.id}/execute`, {}, "POST");
@@ -2730,9 +2845,9 @@ function Approvals({ state, mutate }) {
       setApprovalMessage(error.message || "Could not execute approval.");
     }
   };
-  return <Page title="Approvals" desc="Human review is the center of the console. Approve first, then execute to write to Calendar or Linear." wide>
+  return <Page title="Approvals" desc="Calendar proposals are historical only. No calendar events can be created." wide>
     {approvalMessage && <p className={approvalMessage.includes("Could not") ? "warn-text" : "ok-text"}>{approvalMessage}</p>}
-    <div className="card table-card">{state.approvals.length ? <table><thead><tr><th>Item</th><th>Risk</th><th>Status</th><th>Run</th><th></th></tr></thead><tbody>{state.approvals.map((a) => <tr key={a.id}><td><strong>{a.title}</strong><small>{a.kind}</small>{a.resolutionNote && <small>{a.resolutionNote}</small>}</td><td><Badge tone={a.risk === "high" ? "err" : a.risk === "medium" ? "warn" : "muted"}>{a.risk}</Badge></td><td><Badge tone={a.status === "approved" || a.status === "executed" ? "ok" : a.status === "rejected" ? "err" : "warn"}>{a.status}</Badge></td><td className="mono">{a.runId || "manual"}</td><td>{a.status === "pending" ? <div className="row"><Button icon="check" aria-label={`Approve ${a.title || "approval item"} for later execution`} title={`Approve ${a.title || "this action"} for later execution`} onClick={() => updateApprovalStatus(a, "approved")}>Approve</Button><Button icon="x" aria-label={`Reject ${a.title || "approval item"} without executing it`} title={`Reject ${a.title || "this action"} without executing it`} onClick={() => updateApprovalStatus(a, "rejected")}>Reject</Button></div> : a.status === "approved" ? <Button icon="run" kind="primary" aria-label={`Execute ${a.title || "approved action"} now`} title={`Execute ${a.title || "this approved action"} now`} onClick={() => executeApproval(a)}>Execute</Button> : null}</td></tr>)}</tbody></table> : <Empty icon="approvals" title="No approvals yet" body="Run the workflow or submit state-changing Telegram requests to create reviewable items." />}</div>
+    <div className="card table-card">{state.approvals.length ? <table><thead><tr><th>Item</th><th>Risk</th><th>Status</th><th>Run</th><th></th></tr></thead><tbody>{state.approvals.map((a) => <tr key={a.id}><td><strong>{a.title}</strong><small>{a.kind}</small>{a.resolutionNote && <small>{a.resolutionNote}</small>}</td><td><Badge tone={a.risk === "high" ? "err" : a.risk === "medium" ? "warn" : "muted"}>{a.risk}</Badge></td><td><Badge tone={a.status === "approved" || a.status === "executed" ? "ok" : a.status === "rejected" ? "err" : "warn"}>{a.status}</Badge></td><td className="mono">{a.runId || "manual"}</td><td>{calendarHistory(a) ? <span>History only</span> : a.status === "pending" ? <div className="row"><Button icon="check" aria-label={`Approve ${a.title || "approval item"} for later execution`} title={`Approve ${a.title || "this action"} for later execution`} onClick={() => updateApprovalStatus(a, "approved")}>Approve</Button><Button icon="x" aria-label={`Reject ${a.title || "approval item"} without executing it`} title={`Reject ${a.title || "this action"} without executing it`} onClick={() => updateApprovalStatus(a, "rejected")}>Reject</Button></div> : a.status === "approved" ? <Button icon="run" kind="primary" aria-label={`Execute ${a.title || "approved action"} now`} title={`Execute ${a.title || "this approved action"} now`} onClick={() => executeApproval(a)}>Execute</Button> : null}</td></tr>)}</tbody></table> : <Empty icon="approvals" title="No approvals yet" body="No actions are waiting for your review." />}</div>
   </Page>;
 }
 
@@ -2763,6 +2878,11 @@ function Briefs({ state, runWorkflow, refresh, workflowDisabledReason = "" }) {
   const [query, setQuery] = React.useState("");
   const [showArchived, setShowArchived] = React.useState(false);
   const [briefMessage, setBriefMessage] = React.useState("");
+  const [reviewAI, setReviewAI] = React.useState(false);
+  const generateBrief = () => {
+    setReviewAI(false);
+    return runWorkflow(reviewAI);
+  };
   const [audioBusy, setAudioBusy] = React.useState(false);
   const [audioMessage, setAudioMessage] = React.useState("");
   const [audioUrl, setAudioUrl] = React.useState("");
@@ -2867,7 +2987,8 @@ function Briefs({ state, runWorkflow, refresh, workflowDisabledReason = "" }) {
     : state.tts?.status !== "ready"
       ? "Set up ElevenLabs in Settings before playing briefs aloud"
       : "";
-  return <Page title="Your briefs" desc="Review past briefings, open a full digest, or generate a fresh one." wide action={<Button icon="run" kind="accent" onClick={runWorkflow} disabled={!!workflowDisabledReason} title={workflowDisabledReason || "Generate brief"}>Generate brief</Button>}>
+  return <Page title="Your briefs" desc="Review past briefings, open a full digest, or generate a fresh one." wide action={<Button icon="run" kind="accent" onClick={generateBrief} disabled={!!workflowDisabledReason} title={workflowDisabledReason || "Generate brief"}>Generate brief</Button>}>
+    <ReviewChoice checked={reviewAI} onChange={setReviewAI} />
     {state.workflowRuns.length ? <div className="briefs-layout">
       <aside className="panel recent-briefs">
         <h2>Recent Briefs</h2>
@@ -2899,6 +3020,7 @@ function Briefs({ state, runWorkflow, refresh, workflowDisabledReason = "" }) {
             {state.tts?.status !== "ready" && <span>Set up ElevenLabs in Settings to play briefs aloud.</span>}
           </div>
           {audioMessage && <p className={audioMessage.includes("generated") ? "ok-text" : "warn-text"}>{audioMessage}</p>}
+          {selected.runType === "executive_day" && <p className="hint">Saved day plan. Check Today for current availability before using any time window.</p>}
           <Markdown text={selected.artifact?.onePageBrief || ""} />
         </> : <Empty icon="briefs" title="No brief selected" body="Choose a brief from the list." />}
       </section>
@@ -2907,7 +3029,7 @@ function Briefs({ state, runWorkflow, refresh, workflowDisabledReason = "" }) {
         <Metric label="Avg signals" value={avgSignals} sub="per brief" />
         <Metric label="Next delivery" value={formatDeliveryTime(state.briefConfig.deliveryTime)} sub={`${state.briefConfig.deliveryFrequency} brief`} />
       </div>
-    </div> : <div className="panel"><Empty icon="briefs" title="No briefs rendered" body="Generate a fresh brief from your connected sources." action={<Button icon="run" kind="accent" onClick={runWorkflow} disabled={!!workflowDisabledReason} title={workflowDisabledReason || "Generate brief"}>Generate brief</Button>} /></div>}
+    </div> : <div className="panel"><Empty icon="briefs" title="No briefs rendered" body="Generate a fresh brief from your connected sources." action={<Button icon="run" kind="accent" onClick={generateBrief} disabled={!!workflowDisabledReason} title={workflowDisabledReason || "Generate brief"}>Generate brief</Button>} /></div>}
   </Page>;
 }
 
@@ -3406,7 +3528,7 @@ function Onboarding({ state, mutate, refresh }) {
   const [draftingBriefSetup, setDraftingBriefSetup] = React.useState(false);
   const [briefDraftMessage, setBriefDraftMessage] = React.useState("");
   const [suggestions, setSuggestions] = React.useState(state.onboarding.sourceSuggestions || []);
-  const [selected, setSelected] = React.useState(() => new Set((state.onboarding.sourceSuggestions || []).map((s) => s.id)));
+  const [selected, setSelected] = React.useState(() => new Set());
   const [pendingSourceIds, setPendingSourceIds] = React.useState(new Set());
   const [sourceMessage, setSourceMessage] = React.useState("");
   const [suggestingSources, setSuggestingSources] = React.useState(false);
@@ -3663,12 +3785,18 @@ function Onboarding({ state, mutate, refresh }) {
     }));
   };
   const generateBriefSetupDraft = async () => {
+    if (!confirmSetupReview(true)) {
+      setBriefDraft(localBriefSetupDraft(briefPrompt, { ...state.briefConfig, ownerName: firstName.trim() || state.briefConfig.ownerName, calendarConnected: googleCalendarConnected }));
+      setBriefDraftMessage("Local starter draft. Review before applying.");
+      setStep("setup");
+      return;
+    }
     setDraftingBriefSetup(true);
     setBriefDraftMessage("Building a brief setup draft...");
     try {
       await mutate("/api/onboarding", { currentStep: "setup", briefPrompt, sourceSuggestions: suggestions, briefConfigDraft: briefDraft }, "PATCH");
       setStep("setup");
-      const result = await api("/api/onboarding/brief-setup-draft", { method: "POST", body: JSON.stringify({ briefPrompt, ownerName: firstName.trim() || state.briefConfig.ownerName }) });
+      const result = await api("/api/onboarding/brief-setup-draft", { method: "POST", body: JSON.stringify({ reviewAI: true, briefPrompt, ownerName: firstName.trim() || state.briefConfig.ownerName }) });
       setBriefDraft(result.draft || state.briefConfig);
       setBriefDraftMessage(result.fallback
         ? `Built a starter setup because the model draft was incomplete. Review and apply ${(result.draft?.sections || []).length} sections.`
@@ -3715,6 +3843,7 @@ function Onboarding({ state, mutate, refresh }) {
     }
   };
   const suggestSources = async () => {
+    if (!confirmSetupReview()) return;
     setStep("sources");
     setSuggestingSources(true);
     setSourceMessage("");
@@ -3732,12 +3861,12 @@ function Onboarding({ state, mutate, refresh }) {
     }, 1400);
     try {
       await mutate("/api/onboarding", { currentStep: "sources", briefPrompt, sourceSuggestions: suggestions, briefConfigDraft: briefDraft }, "PATCH");
-      const result = await api("/api/onboarding/source-suggestions", { method: "POST", body: JSON.stringify({ briefPrompt }) });
+      const result = await api("/api/onboarding/source-suggestions", { method: "POST", body: JSON.stringify({ reviewAI: true, briefPrompt }) });
       const nextSuggestions = result.suggestions || [];
       const suggestionState = result.state || state;
       const blockedCount = nextSuggestions.filter((source) => !sourceReadyForOnboarding(source, suggestionState)).length;
       setSuggestions(nextSuggestions);
-      setSelected(new Set(nextSuggestions.map((s) => s.id)));
+      setSelected(new Set());
       setSourceLoadingText("Sources found.");
       await new Promise((resolve) => {
         let count = 0;
@@ -4331,7 +4460,7 @@ function Onboarding({ state, mutate, refresh }) {
         <div className="setup-card">
           <div className="setup-card-head">
             <BrandLogo name="Calendar" />
-            <div><h3>Google Calendar</h3><p>Pillar Time reads calendar context and only writes approved schedule blocks after explicit approval.</p></div>
+            <div><h3>Google Calendar</h3><p>Pillar Time reads selected calendars to suggest windows. It cannot book events or send invitations.</p></div>
             <Badge tone={googleCalendarConnected ? "ok" : "muted"}>{googleCalendarConnected ? "Connected" : "Optional"}</Badge>
           </div>
           <div className="notice">
@@ -4425,7 +4554,7 @@ function Telegram({ state, mutate, refresh }) {
     }
   };
   const runCmd = async () => {
-    if (!window.confirm(`Run Telegram command "${cmd}" now? This may approve or change local workflow state just like a Telegram message.`)) return;
+    if (!window.confirm(`Run Telegram command "${cmd}" now? This records the result locally. Calendar commands cannot book events.`)) return;
     setTelegramMessage("");
     setResult("");
     try {
@@ -4766,7 +4895,7 @@ function Settings({ state, mutate, refresh, desktopUpdate, onReopenOnboarding })
     setGoogleCalendarModal(false);
   };
   const disconnectGoogleCalendar = async () => {
-    if (!window.confirm("Disconnect Google Calendar? Pillar Time will stop reading your agenda and cannot create approved schedule blocks until you reconnect.")) return;
+    if (!window.confirm("Disconnect Google Calendar? Availability will remain unknown until you reconnect.")) return;
     setGoogleCalendarMessage("");
     try {
       await mutate("/api/google-calendar/disconnect", {}, "POST");
@@ -4878,18 +5007,13 @@ function Settings({ state, mutate, refresh, desktopUpdate, onReopenOnboarding })
   const settingsGoogleCalendarSaveDisabledReason = !googleCalendarSelectionDirty
     ? "Change selected calendars before saving"
     : "";
-  const googleCalendarCanWrite = !!state.connectors?.googleCalendar?.canWrite;
-  const googleCalendarNeedsWriteReconnect = googleCalendarConnected && !googleCalendarCanWrite;
-  const googleCalendarStatusMessage = googleCalendarNeedsWriteReconnect
-    ? "Read access is connected. Choose the calendars that should feed daily planning, then reconnect when you are ready to approve calendar writes."
-    : googleCalendarConnected
-      ? "Read/write access is connected. Choose the calendars that should feed daily planning, then save any selection changes."
-      : "Connect Google, then choose which calendars should feed your daily brief.";
+  const googleCalendarStatusMessage = googleCalendarConnected
+    ? "Choose the calendars to check, then save any selection changes."
+    : "Connect Google, then choose which calendars should feed your daily brief.";
   const telegramConnected = state.telegram?.enabled && state.telegram?.chatId && state.telegram?.botToken;
   const healthWarnings = [
     state.model?.status === "ready" ? "" : "Model connector is not ready; day plans will use deterministic fallback.",
     googleCalendarConnected ? "" : "Google Calendar is not connected; calendar context will be missing.",
-    googleCalendarNeedsWriteReconnect ? "Google Calendar can read, but needs reconnect before approved calendar writes." : "",
     linearConnected ? "" : "Linear is not ready; Linear work will be missing from ranking.",
     state.telegram?.enabled && state.telegram?.lastError ? `Telegram needs attention: ${state.telegram.lastError}` : "",
     ffmpegStatus?.available === false ? "FFmpeg is unavailable; podcast transcription is disabled." : "",
@@ -4901,7 +5025,7 @@ function Settings({ state, mutate, refresh, desktopUpdate, onReopenOnboarding })
   const providerRows = modelProviderRows;
   const researchRows = [
     { service: "X (Twitter)", sub: "Search and monitor posts", type: "Social", logo: "X", status: xConnected ? "Connected" : "Needs token", connected: xConnected, action: "x" },
-    { service: "Google Calendar", sub: "Read agenda and create approved blocks", type: "Calendar", logo: "Calendar", status: googleCalendarNeedsWriteReconnect ? "Read ready · reconnect to write" : googleCalendarConnected ? "Read/write ready" : state.connectors?.googleCalendar?.status === "needs consent" ? "Needs consent" : "Needs OAuth", connected: googleCalendarConnected, needsAttention: googleCalendarNeedsWriteReconnect, action: "googleCalendar" },
+    { service: "Google Calendar", sub: "Read selected calendars for availability", type: "Calendar", logo: "Calendar", status: googleCalendarConnected ? "Connected for planning" : state.connectors?.googleCalendar?.status === "needs consent" ? "Needs consent" : "Needs OAuth", connected: googleCalendarConnected, action: "googleCalendar" },
     { service: "Reddit", sub: "Monitor subreddits and posts", type: "Social", logo: "Reddit", status: redditConnected ? "Connected" : "Needs OAuth", connected: redditConnected, action: "reddit" },
     { service: "Linear", sub: "Read and update TRA issues", type: "Project", logo: "Linear", status: linearConnected ? "Connected" : state.connectors?.linear?.credentialStatus === "missing" ? "Needs key" : "Disabled", connected: linearConnected, action: "linear" },
   ];
@@ -5308,18 +5432,14 @@ function Settings({ state, mutate, refresh, desktopUpdate, onReopenOnboarding })
     </div>}
     {googleCalendarModal && <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) closeGoogleCalendarModal(); }}>
       <form className="modal-card connector-modal form" role="dialog" aria-modal="true" aria-label="Google Calendar setup" data-modal-focus-trap="true" tabIndex="-1" onSubmit={startGoogleCalendarOAuth}>
-        <div className="modal-head"><div><h2>Google Calendar</h2><p>Connect calendar access so Pillar Time can read today's agenda and create approved schedule blocks.</p></div><button type="button" aria-label="Close Google Calendar setup" onClick={closeGoogleCalendarModal} autoFocus><Icon name="x" /></button></div>
+        <div className="modal-head"><div><h2>Google Calendar</h2><p>Choose which calendars to check for busy time.</p></div><button type="button" aria-label="Close Google Calendar setup" onClick={closeGoogleCalendarModal} autoFocus><Icon name="x" /></button></div>
         <div className="notice">
           <strong>Calendar permissions</strong>
-          <span>Pillar Time reads calendar events and calendar names for planning. It only creates calendar blocks after you approve a proposed schedule.</span>
+          <span>Pillar Time reads calendar events and calendar names for planning. It cannot create events or invite anyone.</span>
         </div>
         <p className="hint">Uses the configured Google OAuth client. Tokens stay in this app's local data store.</p>
-        {googleCalendarNeedsWriteReconnect && <div className="notice notice-warn">
-          <strong>Reconnect required for approved calendar writes</strong>
-          <span>Your current Google token can read calendar context, but it does not include the write scope needed to create approved schedule blocks. Reconnect Google Calendar, approve the requested permissions, then retry the calendar proposal.</span>
-        </div>}
         <div className={`notice ${googleCalendarConnected ? "" : "notice-warn"}`}>
-          <strong>{googleCalendarNeedsWriteReconnect ? "Google Calendar read access ready" : googleCalendarConnected ? "Google Calendar read/write ready" : "Google Calendar not connected"}</strong>
+          <strong>{googleCalendarConnected ? "Google Calendar connected" : "Google Calendar not connected"}</strong>
           <span>{state.connectors?.googleCalendar?.lastError || googleCalendarMessage || googleCalendarStatusMessage}</span>
         </div>
         {googleCalendarConnected && <div className="connector-fields">
@@ -5330,7 +5450,7 @@ function Settings({ state, mutate, refresh, desktopUpdate, onReopenOnboarding })
           </label>) : <p className="hint">Refresh calendars to load your available Google calendars.</p>}
         </div>}
         {googleCalendarMessage && <p className={googleCalendarMessage.includes("ready") || googleCalendarMessage.includes("opened") || googleCalendarMessage.includes("disconnected") ? "ok-text" : "warn-text"}>{googleCalendarMessage}</p>}
-        <div className="modal-actions"><Button type="button" onClick={closeGoogleCalendarModal}>Cancel</Button>{googleCalendarConnected && <Button type="button" icon="run" onClick={refreshGoogleCalendars}>Refresh calendars</Button>}{googleCalendarConnected && <Button type="button" icon="save" onClick={saveGoogleCalendarSelection} disabled={!!settingsGoogleCalendarSaveDisabledReason} title={settingsGoogleCalendarSaveDisabledReason || "Save selected calendars"}>Save calendars</Button>}<Button type="button" icon="run" onClick={testGoogleCalendar} disabled={!!settingsGoogleCalendarTestDisabledReason} title={settingsGoogleCalendarTestDisabledReason || "Test Google Calendar"}>Test</Button>{googleCalendarConnected && <Button type="button" icon="trash" onClick={disconnectGoogleCalendar}>Disconnect</Button>}<Button icon="save" kind="primary">{googleCalendarNeedsWriteReconnect ? "Reconnect for Calendar Writes" : googleCalendarConnected ? "Reconnect Google" : "Connect Google"}</Button></div>
+        <div className="modal-actions"><Button type="button" onClick={closeGoogleCalendarModal}>Cancel</Button>{googleCalendarConnected && <Button type="button" icon="run" onClick={refreshGoogleCalendars}>Refresh calendars</Button>}{googleCalendarConnected && <Button type="button" icon="save" onClick={saveGoogleCalendarSelection} disabled={!!settingsGoogleCalendarSaveDisabledReason} title={settingsGoogleCalendarSaveDisabledReason || "Save selected calendars"}>Save calendars</Button>}<Button type="button" icon="run" onClick={testGoogleCalendar} disabled={!!settingsGoogleCalendarTestDisabledReason} title={settingsGoogleCalendarTestDisabledReason || "Test Google Calendar"}>Test</Button>{googleCalendarConnected && <Button type="button" icon="trash" onClick={disconnectGoogleCalendar}>Disconnect</Button>}<Button icon="save" kind="primary">{googleCalendarConnected ? "Reconnect Google" : "Connect Google"}</Button></div>
       </form>
     </div>}
   </Page>;
@@ -5407,6 +5527,12 @@ function App() {
       }
       window.__pillarTimeUnsavedMeetingDraft = false;
     }
+    if (route === "planner" && next !== "planner" && window.__pillarTimeUnsavedRules) {
+      if (!window.confirm("Discard unsaved priorities and working hours?")) {
+        location.hash = "planner";
+        return;
+      }
+    }
     if (route === "planner" && next !== "planner" && window.__pillarTimeUnsavedPlannerDraft) {
       const leave = window.confirm("Discard unsaved planner draft? Task details or important-date edits will not be saved.");
       if (!leave) {
@@ -5455,7 +5581,7 @@ function App() {
     window.addEventListener("hashchange", onHash);
     return () => window.removeEventListener("hashchange", onHash);
   }, [requestRoute]);
-  const runWorkflow = async ({ runType = "executive_day", trigger } = {}) => {
+  const runWorkflow = async ({ runType = "executive_day", trigger, reviewAI = false } = {}) => {
     if (runInFlightRef.current) {
       requestRoute("generating");
       return { run: null, skipped: true };
@@ -5481,7 +5607,7 @@ function App() {
       return nextStatus;
     };
     try {
-      const result = await api("/api/workflow-runs", { method: "POST", body: JSON.stringify({ runType, trigger: trigger || (runType === "executive_day" ? "Manual · Generate executive day plan" : "Manual · Generate and deliver brief") }) });
+      const result = await api("/api/workflow-runs", { method: "POST", body: JSON.stringify({ runType, ...(reviewAI === true ? { reviewAI: true } : {}), trigger: trigger || (runType === "executive_day" ? "Manual · Generate executive day plan" : "Manual · Generate and deliver brief") }) });
       let run = result.run;
       let nextStatus = applyRunState(run);
       const pollStartedAt = Date.now();
@@ -5517,14 +5643,14 @@ function App() {
   if (forceOnboarding || !state.onboarding?.completed) return <Onboarding state={state} mutate={mutate} refresh={refresh} />;
   const workflowDisabledReason = runState.status === "running" ? "A generation run is already in progress" : "";
   const screens = {
-    today: <Today state={state} mutate={mutate} runWorkflow={() => runWorkflow({ runType: "executive_day" })} setRoute={requestRoute} workflowDisabledReason={workflowDisabledReason} />,
+    today: <Today state={state} mutate={mutate} runWorkflow={reviewAI => runWorkflow({ runType: "executive_day", reviewAI })} setRoute={requestRoute} workflowDisabledReason={workflowDisabledReason} />,
     planner: <Planner state={state} mutate={mutate} />,
     reminders: <Reminders state={state} mutate={mutate} />,
     reviews: <Reviews state={state} mutate={mutate} />,
     meetings: <Meetings state={state} mutate={mutate} />,
     documents: <Documents state={state} mutate={mutate} />,
     overview: <Overview state={state} setRoute={requestRoute} runWorkflow={() => runWorkflow({ runType: "executive_day" })} mutate={mutate} />,
-    briefs: <Briefs state={state} runWorkflow={() => runWorkflow({ runType: "intelligence" })} refresh={refresh} workflowDisabledReason={workflowDisabledReason} />,
+    briefs: <Briefs state={state} runWorkflow={reviewAI => runWorkflow({ runType: "intelligence", reviewAI })} refresh={refresh} workflowDisabledReason={workflowDisabledReason} />,
     sources: <Sources state={state} mutate={mutate} />,
     generating: <GeneratingBrief runState={runState} />,
     briefSetup: <BriefSetup state={state} mutate={mutate} />,

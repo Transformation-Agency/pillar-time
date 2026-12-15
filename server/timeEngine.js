@@ -1,15 +1,8 @@
-const leverageWeights = {
-  unblock: 100,
-  launchRevenue: 88,
-  leadership: 78,
-  deadline: 72,
-  healthFamilyRecovery: 66,
-  deepWork: 58,
-  admin: 34,
-};
+import { availability, deadline, freeWindows, instant, planningWindow } from "./timeIntervals.js";
+export { planningWindow };
 
-export const leverageCategories = Object.keys(leverageWeights);
-export const defaultPrimaryCalendarIds = ["pjacooper@gmail.com", "paul@transformationagency.com"];
+export const leverageCategories = ["unblock", "launchRevenue", "leadership", "deadline", "healthFamilyRecovery", "deepWork", "admin"];
+export const defaultPrimaryCalendarIds = ["primary"];
 
 export function localDateKey(date = new Date(), timezone = "America/Denver") {
   const parts = new Intl.DateTimeFormat("en-CA", {
@@ -39,31 +32,6 @@ export function deterministicNumber(seed = "") {
     hash = Math.imul(hash, 16777619);
   }
   return (hash >>> 0) / 4294967295;
-}
-
-export function rankActions(candidates = [], feedback = []) {
-  const feedbackPenalty = new Map();
-  for (const item of feedback) {
-    if (!item?.key) continue;
-    const amount = item.feedback === "never" ? 40 : item.feedback === "incorrect" ? 24 : item.feedback === "notToday" ? 12 : 0;
-    feedbackPenalty.set(item.key, Math.max(feedbackPenalty.get(item.key) || 0, amount));
-  }
-  return candidates.map((item) => {
-    const category = leverageCategories.includes(item.leverageCategory) ? item.leverageCategory : "admin";
-    const deadlineBoost = item.dueAt ? Math.max(0, 28 - Math.floor((new Date(item.dueAt).getTime() - Date.now()) / 3600000)) : 0;
-    const blockerBoost = item.status === "blocked" || item.waitingOn ? 8 : 0;
-    const sourceBoost = item.source === "calendar" ? 4 : item.source === "task" ? 6 : 0;
-    const priorityBoost = item.priority === "high" ? 42 : item.priority === "normal" ? 8 : item.priority === "low" ? -8 : 0;
-    const penalty = feedbackPenalty.get(item.feedbackKey || item.id || item.title) || 0;
-    const score = leverageWeights[category] + deadlineBoost + blockerBoost + sourceBoost + priorityBoost - penalty;
-    return {
-      ...item,
-      leverageCategory: category,
-      score,
-      confidence: item.confidence ?? (item.reason ? 0.78 : 0.58),
-      reason: item.reason || (item.priority === "high" ? `High priority. ${reasonForCategory(category)}` : reasonForCategory(category)),
-    };
-  }).sort((a, b) => b.score - a.score || String(a.title || "").localeCompare(String(b.title || "")));
 }
 
 function cleanCalendarId(value = "") {
@@ -96,20 +64,21 @@ export function classifyCalendarEvents(events = [], options = {}) {
     const organizerEmail = cleanCalendarId(event.organizerEmail || "");
     const isAllDay = isDateOnly(event.start) || String(event.time || "").toLowerCase() === "all day";
     const durationMinutes = eventMinutes(event);
-    const isPrimaryCalendar = primaryIds.has(calendarId) || calendarId === "primary";
+    const isPrimaryCalendar = primaryIds.has(calendarId);
     const isSubscribedCalendar = /holiday|import\.calendar|group\.v\.calendar/i.test(calendarId);
     const isSharedCalendar = !!calendarId && !isPrimaryCalendar;
     const isDeclined = attendeeStatus === "declined" || String(event.status || "").toLowerCase() === "cancelled";
     const isOrganizer = organizerEmail && primaryIds.has(organizerEmail);
     const isAttendee = Array.isArray(event.attendees) ? event.attendees.length > 0 : !!event.attendeeCount;
     const isMine = !isDeclined && (isPrimaryCalendar || attendeeStatus === "accepted" || isOrganizer || !!event.selfAttendee);
+    const transparent = event.transparency === "transparent";
     let visibility = "softContext";
-    if (isDeclined) visibility = "ignore";
-    else if (isAllDay) visibility = /travel|flight|retreat|conference|onsite|offsite/i.test(event.title || "") && isMine ? "softContext" : "backgroundContext";
-    else if (isMine && isPrimaryCalendar) visibility = "hardBlock";
+    if (isDeclined || transparent) visibility = "ignore";
+    else if (isPrimaryCalendar) visibility = "hardBlock";
+    else if (isAllDay) visibility = "backgroundContext";
     else if (isMine) visibility = "softContext";
     else if (isSubscribedCalendar) visibility = "backgroundContext";
-    const blocksTime = visibility === "hardBlock" && !isAllDay;
+    const blocksTime = visibility === "hardBlock";
     const confidence = isDeclined ? 0.95 : isPrimaryCalendar || attendeeStatus ? 0.86 : isSharedCalendar ? 0.62 : 0.55;
     return {
       id: event.id || event.htmlLink || `calendar-${index + 1}`,
@@ -139,189 +108,202 @@ export function classifyCalendarEvents(events = [], options = {}) {
   });
 }
 
-function feedbackPenaltyFor(feedback = []) {
-  const penalties = new Map();
-  for (const item of feedback || []) {
-    if (!item?.key) continue;
-    const amount = item.feedback === "never" ? 140 : item.feedback === "incorrect" ? 112 : item.feedback === "notToday" ? 84 : 0;
-    penalties.set(item.key, Math.max(penalties.get(item.key) || 0, amount));
-  }
-  return penalties;
+// Only the member's saved order or explicit acceptance can confer priority.
+// Unselected intake remains visible as a suggestion, regardless of urgency text.
+const authoredSources = new Set(["manual", "local", "onboarding", "quick-capture", "context-intake"]);
+const openStatuses = new Set(["inbox", "open", "active", "in_progress", "planned", "todo"]);
+const validKey = s => typeof s === "string" && s.trim().length > 0;
+const validRevision = v => validKey(v) || (Number.isSafeInteger(v) && v > 0);
+const titleKey = title => title.normalize("NFKC").trim().toLowerCase().replace(/\s+/g, " ");
+
+export function validatePlanningPreferences(options) {
+  const { preferences, timezone } = options;
+  if (!Array.isArray(preferences?.workHours?.weekdays)
+    || !Array.isArray(preferences.protectedHours)
+    || !Number.isInteger(preferences.meetingBufferMinutes)) throw new RangeError("Check your working days and time preferences.");
+  planningWindow(options);
+  selectedGoals({ preferences });
+  for (const goal of preferences.workHours.goals ?? []) deadline(goal.dueAt, timezone);
 }
 
-export function rankExecutiveCandidates({ tasks = [], commitments = [], calendarClassifications = [], feedback = [], nowDate = new Date() } = {}) {
-  const penalties = feedbackPenaltyFor(feedback);
-  const candidates = [];
-  for (const commitment of commitments || []) {
-    candidates.push({
-      id: `commitment:${commitment.id}`,
-      title: commitment.title,
-      source: "commitment",
-      leverageCategory: "leadership",
-      priority: "high",
-      estimateMinutes: commitment.estimateMinutes || 30,
-      authorityBasis: "Already accepted as a protected commitment.",
-      objectiveServed: commitment.notes || commitment.description || "Keep an explicit commitment from slipping.",
-      constraintRelieved: "Reduces open-loop pressure.",
-      exactNextStep: commitment.nextAction || `Protect time for ${commitment.title}.`,
-      whyThis: "This is already selected as a commitment, so the day should protect it before adding more.",
-      tradeoff: "This may displace lower-leverage admin or shared-calendar noise.",
-      confidence: 0.88,
-      feedbackKey: commitment.id,
-    });
+function selectedGoals(input) {
+  const { goals = [] } = input.goals === undefined ? input.preferences?.workHours ?? {} : input;
+  if (!Array.isArray(goals) || goals.length > 3) throw new RangeError("Check your chosen goals.");
+  const keys = new Set();
+  for (const goal of goals) {
+    if (!validKey(goal?.id) || !validKey(goal.title) || !validRevision(goal.revision)
+      || (goal.status !== undefined && !["active", "paused", "retired"].includes(goal.status))
+      || keys.has(titleKey(goal.id)) || keys.has(titleKey(goal.title))) throw new RangeError("Choose distinct goals with revisions.");
+    keys.add(titleKey(goal.id));
+    keys.add(titleKey(goal.title));
   }
-  for (const task of tasks || []) {
-    const isLinear = task.source === "linear" || task.sourceSystem === "linear";
-    candidates.push({
-      id: `${isLinear ? "linear" : "task"}:${task.id}`,
-      taskId: task.id,
-      title: task.title,
-      notes: task.notes,
-      leverageCategory: task.leverageCategory || "admin",
-      priority: task.priority || "normal",
-      source: isLinear ? "linear" : "task",
-      sourceSystem: task.sourceSystem || task.source || "local",
-      dueAt: task.dueAt,
-      estimateMinutes: task.estimateMinutes || 30,
-      status: task.status,
-      waitingOn: task.waitingOn,
-      feedbackKey: task.id,
-      authorityBasis: isLinear ? "Fresh Linear issue assigned to the user; changes still require explicit approval." : "Local task; user may accept, defer, or archive.",
-      objectiveServed: task.goal || task.project || reasonForCategory(task.leverageCategory || "admin"),
-      constraintRelieved: task.waitingOn ? `Waiting on ${task.waitingOn}; moving this may unblock someone.` : task.dependencies || "Moves captured work toward done.",
-      exactNextStep: task.notes || `Spend ${task.estimateMinutes || 30} minutes moving: ${task.title}.`,
-      whyThis: task.waitingOn ? "This may unblock another person or decision." : isLinear ? "This is live assigned project work that can be protected on the calendar." : reasonForCategory(task.leverageCategory || "admin"),
-      tradeoff: "Choosing this means not using the next block for calendar prep or reactive work.",
-      confidence: task.priority === "high" ? 0.82 : 0.68,
-    });
+  return goals.filter(goal => (goal.status ?? "active") === "active");
+}
+
+function chosenWork(input) {
+  const { tasks = [], commitments = [], dateKey, timezone } = input;
+  const goals = selectedGoals(input);
+  const rows = [];
+  const byId = new Map();
+  for (const task of tasks) {
+    if (!validKey(task.id) || byId.has(task.id)) throw new RangeError("Refresh duplicate or missing task IDs.");
+    byId.set(task.id, task);
   }
-  for (const item of calendarClassifications || []) {
-    if (item.visibility === "ignore" || item.isAllDay || !item.isMine) continue;
-    const needsPrep = /call|huddle|meeting|checkpoint|review|planning|interview|demo|sales|board|investor/i.test(item.title);
-    if (!needsPrep) continue;
-    candidates.push({
-      id: `calendar:${item.id}`,
-      title: `Prepare for ${item.title}`,
-      leverageCategory: item.visibility === "hardBlock" ? "leadership" : "admin",
-      source: "calendar",
-      dueAt: item.start,
-      estimateMinutes: 10,
-      feedbackKey: `calendar:${item.id}`,
-      authorityBasis: item.visibility === "hardBlock" ? "Accepted or primary-calendar timed event." : "Calendar context only; confirm before treating as commitment.",
-      objectiveServed: "Show up prepared for a real meeting rather than reacting in the room.",
-      constraintRelieved: "Reduces meeting ambiguity and follow-up debt.",
-      exactNextStep: `Before ${item.time || item.start}, write the desired outcome, key question, and follow-up owner for ${item.title}.`,
-      whyThis: item.visibility === "hardBlock" ? "This is a timed event that appears to be yours and may need preparation." : "This may matter, but it is softer context than primary commitments.",
-      tradeoff: "Do this only if it beats protected focus work; do not let calendar noise crowd the day.",
-      confidence: Math.min(0.9, item.confidence || 0.65),
-      calendarClassificationId: item.id,
+  const accepted = commitments.filter(c => (c.status ?? "active") === "active"
+    && (!c.localDate || c.localDate === dateKey) && (!c.timezone || c.timezone === timezone))
+    .sort((a, b) => (a.rank ?? 1) - (b.rank ?? 1)).slice(0, 3);
+  const linked = new Set();
+  const add = (task, commitment, order) => {
+    if (task && (!authoredSources.has(task.source ?? "manual") || task.sourceSystem || task.sourceExternalId
+        || !openStatuses.has(task.status ?? "inbox") || task.waitingOn || task.completedAt || task.recurrence?.type)) return;
+    const chosen = commitment ?? task;
+    if (!validKey(chosen.id) || !validKey(chosen.title) || !validRevision(chosen.updatedAt ?? chosen.revision)) return;
+    if (commitment?.updatedAt) instant(commitment.updatedAt);
+    if (task?.updatedAt) instant(task.updatedAt);
+    const goalIndex = goals.findIndex(g => g.id === task?.goal || g.title === task?.goal);
+    const goal = goals[goalIndex];
+    if (!commitment && !goal) return;
+    if (task && !validRevision(task.updatedAt ?? task.revision)) return;
+    if (task && commitment) {
+      // A commitment carries the task title and acceptance time. A later task
+      // revision needs renewed acceptance, even if the label stayed the same.
+      if (task.title !== commitment.title || !task.updatedAt || !commitment.updatedAt
+          || commitment.taskRevision !== task.updatedAt
+          || instant(task.updatedAt) > instant(commitment.acceptedAt ?? commitment.updatedAt)) return;
+    }
+    if (!commitment && input.feedback?.some(f => f.key === task.id && ["notToday", "never", "incorrect"].includes(f.feedback))) return;
+    const minutes = task ? task.estimateMinutes : commitment.estimateMinutes ?? 30;
+    if (!Number.isInteger(minutes) || minutes <= 0 || minutes > 1440) throw new RangeError("Check task duration.");
+    const limit = Math.min(deadline(task?.dueAt, timezone), deadline(goal?.dueAt, timezone), deadline(commitment?.dueAt, timezone));
+    const priority = commitment ? order : accepted.length + goalIndex;
+    const reason = commitment ? "You chose this commitment." : "Matches your goal “" + goal.title + "”.";
+    rows.push({
+      id: (commitment ? "commitment:" : "task:") + chosen.id,
+      source: commitment ? "commitment" : "task",
+      title: chosen.title, feedbackKey: chosen.id, estimateMinutes: minutes,
+      goalId: goal?.id ?? commitment.id, goalRevision: goal?.revision ?? commitment.updatedAt ?? commitment.revision,
+      taskId: task?.id, taskRevision: task?.updatedAt ?? task?.revision,
+      commitmentId: commitment?.id, commitmentRevision: commitment?.updatedAt ?? commitment?.revision,
+      objectiveServed: goal?.title ?? commitment.title, exactNextStep: chosen.title,
+      leverageCategory: task?.leverageCategory ?? "admin", score: 100 - priority,
+      dueAt: Number.isFinite(limit) ? new Date(limit).toISOString() : null,
+      whyThis: reason, reason, tradeoff: "Uses " + minutes + " minutes that would otherwise remain open.",
     });
+  };
+  for (const [i, commitment] of accepted.entries()) {
+    if (!commitment.sourceSuggestionId) {
+      add(null, commitment, i);
+      continue;
+    }
+    const key = commitment.sourceSuggestionId.replace(/^task:/, "");
+    if (linked.has(key)) continue;
+    linked.add(key);
+    if (byId.has(key)) add(byId.get(key), commitment, i);
   }
-  return candidates.map((candidate) => {
-    const category = leverageCategories.includes(candidate.leverageCategory) ? candidate.leverageCategory : "admin";
-    const dueMs = candidate.dueAt ? new Date(candidate.dueAt).getTime() - nowDate.getTime() : Infinity;
-    const urgencyBoost = Number.isFinite(dueMs) ? Math.max(0, Math.min(28, 24 - Math.floor(dueMs / 3600000))) : 0;
-    const authorityBoost = /Already accepted|primary-calendar|Accepted/i.test(candidate.authorityBasis || "") ? 10 : 0;
-    const constraintBoost = /unblock|waiting|constraint|bottleneck/i.test(`${candidate.constraintRelieved || ""} ${candidate.waitingOn || ""}`) ? 12 : 0;
-    const flowBoost = candidate.source === "commitment" ? 14 : candidate.status === "in_progress" ? 10 : 0;
-    const priorityBoost = candidate.priority === "high" ? 28 : candidate.priority === "normal" ? 6 : candidate.priority === "low" ? -8 : 0;
-    const penalty = penalties.get(candidate.feedbackKey || candidate.id || candidate.title) || 0;
+  // Legacy onboarding may have stored a separate unlinked task and
+  // commitment with the same title. Suppress repeats, never infer a link.
+  const titles = new Set(accepted.filter(c => validKey(c.title)).map(c => titleKey(c.title)));
+  for (const task of tasks) {
+    if (!linked.has(task.id) && validKey(task.title) && !titles.has(titleKey(task.title))) add(task, null, 0);
+  }
+  return rows;
+}
+
+function compare(a, b) {
+  return b.score - a.score || (a.dueAt ?? "9999").localeCompare(b.dueAt ?? "9999")
+    || (a.latestStart ?? Infinity) - (b.latestStart ?? Infinity) || a.id.localeCompare(b.id);
+}
+
+// Display-only intake list. Never used as authorization or as a planning input.
+export function rankExecutiveCandidates(input = {}) {
+  try {
+    const chosen = chosenWork(input);
+    const included = new Set(chosen.map(c => c.taskId));
+    const hidden = new Set((input.feedback ?? []).filter(f => ["notToday", "incorrect", "never"].includes(f.feedback)).map(f => f.key));
+    for (const task of input.tasks ?? []) {
+      if (included.has(task.id) || hidden.has(task.id) || !openStatuses.has(task.status ?? "inbox")) continue;
+      const source = task.source === "linear" ? "linear" : "task";
+      chosen.push({
+        id: source + ":" + task.id, taskId: task.id, taskRevision: task.updatedAt ?? task.revision,
+        title: task.title, source, feedbackKey: task.id, estimateMinutes: task.estimateMinutes,
+        leverageCategory: task.leverageCategory, score: 0,
+        whyThis: "Unassigned suggestion. Choose a goal or accept the task to plan it.",
+        exactNextStep: "Review this task.", reason: "Unassigned suggestion.",
+      });
+    }
+    return chosen.sort(compare);
+  } catch {
+    return [];
+  }
+}
+
+export function rankActions(candidates = [], feedback = [], goals = []) {
+  return rankExecutiveCandidates({ tasks: candidates, feedback, goals });
+}
+
+function fit(candidate, windows) {
+  const limit = candidate.dueAt ? instant(candidate.dueAt) : Infinity;
+  const duration = candidate.estimateMinutes * 60000;
+  const possible = [];
+  for (const window of windows) {
+    const start = Math.ceil(window.start / 60000) * 60000;
+    const latestStart = Math.min(limit, window.end) - duration;
+    if (start <= latestStart) possible.push({ start, end: start + duration, latestStart });
+  }
+  return possible;
+}
+
+export function planDay(input = {}) {
+  try {
+    const options = { ...input, nowDate: input.nowDate ?? new Date() };
+    const available = availability(options);
+    let windows = available.windows;
+    const blocks = [];
+    const rankedCandidates = [];
+    const reserved = new Set((options.chosenBlocks ?? []).flatMap(b => [b.sourceCandidateId, b.taskId, b.commitmentId]).filter(Boolean));
+    const reservedTitles = new Set((options.chosenBlocks ?? []).filter(b => validKey(b.exactNextStep ?? b.title)).map(b => titleKey(b.exactNextStep ?? b.title)));
+    const work = chosenWork(options);
+    // Compute hard feasibility first. After each reservation, evaluate the
+    // remaining candidates again against the reduced union of free intervals.
+    while (windows.length && blocks.length < 3) {
+      const feasible = [];
+      for (const item of work) {
+        if (reservedTitles.has(titleKey(item.title)) || [item.id, item.taskId, item.commitmentId].some(key => key && reserved.has(key))) continue;
+        const starts = fit(item, windows);
+        if (starts.length) feasible.push({ ...item, ...starts[0], latestStart: starts.at(-1).latestStart });
+      }
+      if (!feasible.length) break;
+      const { start, end, latestStart, ...best } = feasible.sort(compare)[0];
+      rankedCandidates.push(best);
+      reservedTitles.add(titleKey(best.title));
+      for (const key of [best.id, best.taskId, best.commitmentId]) if (key) reserved.add(key);
+      const category = best.leverageCategory === "deepWork" ? "Deep Work" : "Admin";
+      const prefix = options.categories?.find(c => c.name === category)?.calendarTitlePrefix ?? "";
+      blocks.push({
+        id: "proposed:" + best.id, sourceCandidateId: best.id,
+        title: prefix + best.title, category, minutes: best.estimateMinutes,
+        start: new Date(start).toISOString(), end: new Date(end).toISOString(),
+        reason: best.reason, objectiveServed: best.objectiveServed,
+        tradeoff: best.tradeoff, exactNextStep: best.exactNextStep, approvalRequired: true,
+        goalId: best.goalId, goalRevision: best.goalRevision,
+        taskId: best.taskId, taskRevision: best.taskRevision,
+        commitmentId: best.commitmentId, commitmentRevision: best.commitmentRevision,
+      });
+      windows = freeWindows(windows, [{ start: start - available.buffer, end: end + available.buffer }]);
+    }
     return {
-      ...candidate,
-      leverageCategory: category,
-      score: leverageWeights[category] + urgencyBoost + authorityBoost + constraintBoost + flowBoost + priorityBoost - penalty,
+      state: blocks.length ? "current" : "no-fit", blocks, rankedCandidates,
+      reason: blocks.length ? "Fits the checked calendar and your work rules."
+        : work.length ? available.reason : "Choose a goal with a matching task or confirm a current commitment.",
     };
-  }).sort((a, b) => b.score - a.score || String(a.title || "").localeCompare(String(b.title || "")));
+  } catch (error) {
+    return { state: "unknown", blocks: [], rankedCandidates: [],
+      reason: error instanceof RangeError && !error.message.includes("Invalid time zone") ? error.message : "Check time zone and planning inputs." };
+  }
 }
 
-function minutesToHHMM(total = 0) {
-  const minutes = Math.max(0, Math.min(1439, Math.round(total)));
-  return `${String(Math.floor(minutes / 60)).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
-}
-
-function dateAtLocalTime(dateKey, hhmm, timezone = "America/Denver") {
-  const [hour, minute] = String(hhmm || "09:00").split(":").map(Number);
-  const utcGuess = new Date(`${dateKey}T${String(hour || 0).padStart(2, "0")}:${String(minute || 0).padStart(2, "0")}:00.000Z`);
-  const parts = new Intl.DateTimeFormat("en-CA", { timeZone: timezone, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(utcGuess);
-  const values = Object.fromEntries(parts.map((part) => [part.type, part.value]));
-  const currentMinutes = Number(values.hour) * 60 + Number(values.minute);
-  const targetMinutes = (Number(hour) || 0) * 60 + (Number(minute) || 0);
-  return new Date(utcGuess.getTime() + (targetMinutes - currentMinutes) * 60000);
-}
-
-export function buildProposedCalendarBlocks({ dateKey = localDateKey(new Date()), timezone = "America/Denver", preferences = {}, rankedCandidates = [], calendarClassifications = [], categories = [] } = {}) {
-  const work = preferences.workHours || { start: "09:00", end: "17:00" };
-  const buffer = Math.max(0, Number(preferences.meetingBufferMinutes || 10));
-  const hardBlocks = (calendarClassifications || [])
-    .filter((item) => item.blocksTime && item.start && item.end)
-    .map((item) => ({
-      start: parseEventTime(item.start),
-      end: parseEventTime(item.end),
-      title: item.title,
-    }))
-    .filter((item) => item.start && item.end)
-    .sort((a, b) => a.start - b.start);
-  const windows = [];
-  let cursor = dateAtLocalTime(dateKey, work.start || "09:00", timezone);
-  const dayEnd = dateAtLocalTime(dateKey, work.end || "17:00", timezone);
-  for (const block of hardBlocks) {
-    const paddedStart = new Date(block.start.getTime() - buffer * 60000);
-    if (paddedStart > cursor) windows.push({ start: cursor, end: paddedStart });
-    cursor = new Date(Math.max(cursor.getTime(), block.end.getTime() + buffer * 60000));
-  }
-  if (dayEnd > cursor) windows.push({ start: cursor, end: dayEnd });
-  const categoryByName = new Map((categories || []).map((category) => [String(category.name || "").toLowerCase(), category]));
-  const blocks = [];
-  const candidates = (rankedCandidates || [])
-    .filter((candidate) => candidate.source !== "calendar")
-    .sort((a, b) => {
-      const adminA = (a.leverageCategory || "admin") === "admin" ? 1 : 0;
-      const adminB = (b.leverageCategory || "admin") === "admin" ? 1 : 0;
-      return adminA - adminB || Number(b.score || 0) - Number(a.score || 0);
-    })
-    .slice(0, 6);
-  for (const candidate of candidates) {
-    const minutes = Math.max(15, Math.min(120, Number(candidate.estimateMinutes || (candidate.leverageCategory === "deepWork" ? preferences.focusBlockMinutes || 90 : 45))));
-    const window = windows.find((slot) => (slot.end.getTime() - slot.start.getTime()) / 60000 >= minutes);
-    if (!window) continue;
-    const categoryName = candidate.source === "linear" ? "Linear Execution" : candidate.leverageCategory === "deepWork" ? "Deep Work" : "Admin";
-    const category = categoryByName.get(categoryName.toLowerCase()) || {};
-    const start = window.start;
-    const end = new Date(start.getTime() + minutes * 60000);
-    blocks.push({
-      id: `proposed:${candidate.id}`,
-      title: `${category.calendarTitlePrefix || ""}${candidate.title}`,
-      category: categoryName,
-      sourceCandidateId: candidate.id,
-      start: start.toISOString(),
-      end: end.toISOString(),
-      minutes,
-      reason: candidate.whyThis || candidate.reason || "Protect time for high-leverage work.",
-      approvalRequired: true,
-    });
-    window.start = new Date(end.getTime() + buffer * 60000);
-  }
-  const prepCandidates = (rankedCandidates || []).filter((candidate) => candidate.source === "calendar").slice(0, 4);
-  for (const candidate of prepCandidates) {
-    const due = parseEventTime(candidate.dueAt);
-    if (!due) continue;
-    const minutes = Math.max(10, Math.min(30, Number(candidate.estimateMinutes || 10)));
-    const end = new Date(due.getTime() - buffer * 60000);
-    const start = new Date(end.getTime() - minutes * 60000);
-    if (start < dateAtLocalTime(dateKey, work.start || "09:00", timezone)) continue;
-    blocks.push({
-      id: `proposed:${candidate.id}`,
-      title: `Prep: ${candidate.title.replace(/^Prepare for\s+/i, "")}`,
-      category: "Meeting Prep",
-      sourceCandidateId: candidate.id,
-      start: start.toISOString(),
-      end: end.toISOString(),
-      minutes,
-      reason: candidate.whyThis || "Prepare before the meeting starts.",
-      approvalRequired: true,
-    });
-  }
-  return blocks.sort((a, b) => String(a.start).localeCompare(String(b.start)));
+export function buildProposedCalendarBlocks(options) {
+  return planDay(options).blocks;
 }
 
 export function reasonForCategory(category = "admin") {
